@@ -1,0 +1,42 @@
+---
+title: Lamacos
+seoTitle: "Lamacos: construction company website"
+description: The website for a building contractor in Alba Iulia, where scrolling raises a five-storey block on a working site, from setting out to handing over the keys.
+summary: A builder's website that raises a block as you scroll.
+group: Websites
+order: 3
+years: "2026"
+role: Designed and built end to end
+status: Work in progress
+tech: Astro, three.js, OffscreenCanvas, Web Workers, GSAP, Lenis
+thumb: ../../assets/projects/lamacos-og.png
+shots:
+  - src: ../../assets/projects/lamacos-tour.png
+    video: ../../assets/projects/lamacos-tour.mp4
+    alt: "Scrolling through the works in 3D. First the pointer passes over the chapters of a bill of works, each row turning red as its photographs rise behind it. Then a building site is set out on a grey plan and a five-storey block goes up: the hoarding and the crane, the pit dug by an excavator, the floors cast one by one inside scaffolding, the windows and the render, the roof, then the crane taken down and the block handed over at dusk with its windows lit. Beside it, a card shows the chapter of work the model has reached."
+    caption: "The works in 3D, scrolled from start to finish: 480 days on site, each chapter of the company's work beside the stage it shows."
+  - src: ../../assets/projects/lamacos-hero.png
+    alt: "The opening: the headline 'de la fundație la cheie.' beside a line on what the company builds and three buttons, over a black-and-white photograph of a crew on a large site, their vests in a muted red, with the company in four figures under it."
+    caption: The opening, where the crew's vests are the only colour in the photograph.
+  - src: ../../assets/projects/lamacos-chapter.png
+    alt: "The page for reinforced concrete structures: its title, an account, the number of works and what they cover beside a black-and-white photograph of concrete being pumped into a raft, with every chapter as an index under them."
+    caption: A chapter's own page, with the other chapters as an index under it.
+---
+
+Lamacos Construct is a building contractor in Alba Iulia that takes a building
+from the foundation pit to the keys. Its site shows that rather than says it:
+as you scroll, a five-storey block goes up on a working site over 480 days, from
+setting out in ink on a grey plan to the crane coming down and the windows lit
+at dusk. Beside it, a card presents the chapter of the company's work that the
+model has reached, with a red thread from the card to that part of the
+building.
+
+The rest is Swiss and quiet: one grotesque, labels in a monospace,
+black-and-white photographs, and a single red, kept for what to look at next.
+There was no logo to work from, so I drew one too: a grid with an L built up in
+its corner, which is also the pointer.
+
+The site is generated in code, with no model files: about 190 batches animated
+in the vertex shader, built and drawn in a worker on an OffscreenCanvas, every
+shader compiled before the first frame. Nothing on the page moves or swaps as it
+loads, and it scores 99 on mobile Lighthouse.
