@@ -50,7 +50,8 @@
 	   --text-small  what's about the text: dates, captions, labels, code
 	   --text-field  the characters of the background field, never read
 	   Hierarchy otherwise comes from color and space. The name is the one
-	   bold, and it and those titles the one bigger size. */
+	   bold (600), links are a little heavier (500), and the name and those
+	   titles are the one bigger size. */
 	--text-name: 21px;
 	--text-body: 15.3px;
 	--text-small: 13px;
@@ -243,10 +244,15 @@ h1,
 }
 
 /* The one bold on the site. It leads home. It's bigger than the body, like
-   a project's or a post's title (.headline). */
+   a project's or a post's title (.headline), and keeps its 600 weight over
+   .btn's 500. */
 .name {
 	font-size: var(--text-name);
 	font-weight: 600;
+}
+
+.name .btn {
+	font-weight: inherit;
 }
 
 code,
@@ -310,12 +316,14 @@ kbd {
 
 /* ---- the button ---- */
 
-/* Every link that stands on its own: the side's sections and profiles,
-   a project's links, the pager, a row of a list. No underline, no color
-   of its own. Under the pointer its top-left and bottom-right corners
-   grow a short way along both their edges, the same length on each, and
-   a press carries them on round the box until it has a full border. A
-   full border stays on the button for the page you're on.
+/* Every link on the site: the side's sections and profiles, a project's
+   links, the pager, a row of a list, every link in running text or a table.
+   No underline, no color of its own; set a little heavier (500) than body
+   text so every link reads as one without an underline. Under the pointer
+   its top-left and bottom-right corners grow a short way along both their
+   edges, the same length on each, and a press carries them on round the box
+   until it has a full border. A full border stays on the button for the
+   page you're on.
 
    Each corner is a square of the same side, bordered on two edges, that
    grows from its corner: its width is the arm's length along the top or
@@ -340,6 +348,7 @@ kbd {
 	display: inline-block;
 	padding: var(--pad-block) var(--pad);
 	margin: calc(var(--pad-block) * -1) calc(var(--pad) * -1);
+	font-weight: 500;
 	text-decoration: none;
 	overflow: clip;
 }
@@ -374,12 +383,18 @@ kbd {
 }
 
 /* A row of a list: a block, with the same room all round its content,
-   which is trimmed to its picture and its text. */
+   which is trimmed to its picture and its text. Only its title takes the
+   link weight; the summary, description and date stay regular. */
 .btn.block {
 	--pad: 10px;
 	display: block;
 	padding: var(--pad);
 	margin: calc(var(--pad) * -1);
+	font-weight: 400;
+}
+
+.btn.block .title > :first-child {
+	font-weight: 500;
 }
 
 /* Keyboard focus shows the corners as a hover does, inside the ring. It
@@ -416,18 +431,16 @@ kbd {
 		opacity 0s;
 }
 
-/* A button in running text, every link in a paragraph, is set a little
-   heavier than the words round it, so it's seen as a link without an
-   underline. It's inline, so a long one breaks across lines with the
-   sentence instead of leaving it for a box of its own, and each line of
-   it is a button's box of its own (box-decoration-break), with its own
-   corners and its own border, as the focus ring is. So its corners aren't
-   the two drawn ones, which would take the whole link's box, but four
-   strokes in its background, which the browser repeats on every line:
-   along the top and down the left from one corner, along the bottom and
-   up the right from the other. They grow as the drawn ones do, an arm's
-   length under the pointer or the keys and all the way round when
-   pressed. */
+/* A button in running text, every link in a paragraph, is inline, so a
+   long one breaks across lines with the sentence instead of leaving it for
+   a box of its own, and each line of it is a button's box of its own
+   (box-decoration-break), with its own corners and its own border, as the
+   focus ring is. So its corners aren't the two drawn ones, which would
+   take the whole link's box, but four strokes in its background, which the
+   browser repeats on every line: along the top and down the left from one
+   corner, along the bottom and up the right from the other. They grow as
+   the drawn ones do, an arm's length under the pointer or the keys and all
+   the way round when pressed. */
 @property --corner-x {
 	syntax: "<length-percentage>";
 	inherits: false;
@@ -443,7 +456,6 @@ kbd {
 :is(.prose, .keys dd) .btn {
 	--stroke: linear-gradient(var(--accent-line), var(--accent-line));
 	display: inline;
-	font-weight: 500;
 	-webkit-box-decoration-break: clone;
 	box-decoration-break: clone;
 	background:
@@ -511,9 +523,12 @@ kbd {
 
 /* ---- the hunt's end (src/scripts/finale.ts) ---- */
 
-/* A button that's a <button>: a link's look, all of it from .btn. */
+/* A button that's a <button>: a link's look, all of it from .btn (keeping
+   .btn's 500 weight rather than resetting font-weight with font: inherit). */
 button.btn {
-	font: inherit;
+	font-family: inherit;
+	font-size: inherit;
+	line-height: inherit;
 	color: inherit;
 	background: none;
 	border: 0;
@@ -540,6 +555,7 @@ button.hunt-end {
 	box-sizing: content-box;
 	font-family: var(--mono);
 	font-size: var(--text-field);
+	font-weight: 400;
 	color: transparent;
 }
 
@@ -1301,7 +1317,8 @@ main {
 
 	/* The corners still show, but at once. */
 	.btn::before,
-	.btn::after {
+	.btn::after,
+	:is(.prose, .keys dd) .btn {
 		transition: none !important;
 	}
 

@@ -69,8 +69,10 @@ in lines, so they grow with them.
 - Headings have no size or weight of their own. An `h1`, `h2` or `h3` is body
   text set apart by the space around it. The one exception is a project's or
   a post's title, `.headline`, in the name's size.
-- One weight besides regular: the name in the side, at 600. Nothing else is
-  bold (`strong` and `b` inherit), not even the titles in the name's size.
+- Two weights besides regular: the name in the side at 600, and links (`.btn`,
+  or the title inside `.btn.block`) at 500 so every link reads as one without
+  an underline. Nothing else is bold (`strong` and `b` inherit), not even the
+  titles in the name's size.
 - The name and a project's or a post's title are the only text bigger than
   the body.
 - Hierarchy comes from color (`--ink` over `--muted`) and from space, never
@@ -172,13 +174,15 @@ All in `global.css`, in this order.
 ### The button: `.btn`
 
 Every link is a `.btn`: the side's sections and profiles, a project's links,
-the pager, Back to top, every row of a list, and every link in running text.
-The links in the writing and the projects are made buttons as they're
-written out (`linksAreButtons` in `astro.config.mjs`); a link written by hand
-in a component needs `class="btn"`. A button has no underline and no color,
-weight or background of its own, except in running text (`.prose`, and an
-entry's text on Experience), where it's set a little heavier (500) than the
-words round it, so it's seen as a link without an underline.
+the pager, Back to top, every row of a list, table names that link, and every
+link in running text. The links in the writing and the projects are made
+buttons as they're written out (`linksAreButtons` in `astro.config.mjs`); a
+link written by hand in a component needs `class="btn"`. A button has no
+underline and no color or background of its own; it's set a little heavier
+(500) so every link reads as one without an underline. The exceptions are the
+name in the side (`.name .btn`, which keeps 600), the hidden `button.hunt-end`
+over the field (400), and `.btn.block` list rows, where only the row's title
+takes 500 while the summary, description and date stay regular.
 
 | State                                    | Looks like                                                                                                |
 | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
