@@ -14,12 +14,7 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 const { prev, next } = await getProjectNeighbours(project.id);
 
-const { years, role, links, shots } = project.data;
-/* A list like "Rust · Metal" breaks after a dot, never before one, so a
-   wrapped line doesn't start with it. */
-const keepDots = (list: string) => list.replaceAll(" · ", " · ");
-const status = keepDots(project.data.status);
-const tech = keepDots(project.data.tech);
+const { years, role, status, tech, links, shots } = project.data;
 /* Shots without a src would render placeholder frames; skip them until the
    real screenshots exist. */
 const [cover, ...rest] = (shots ?? []).filter((s) => s.src);
