@@ -292,15 +292,19 @@ It must never get in the way of reading.
   deepest blue in both themes, so what the pointer uncovers can be read. A finger is
   scrolling, so on a phone the field never shows.
 - The characters are symbols, `0` and `1`, `x y z` and brackets, with a
-  whole word every 90 cells or so (code words, the names of the projects,
-  words from the writing), set off by a space either side.
+  whole word every 90 cells or so (words from working with models and from
+  how a product feels, the names of the projects, and the Latin and Greek
+  I live by: eudaimonia, memento mori, amor fati, eleutheria, gnothi seauton…),
+  set off by a space either side.
 - **Things are hidden in it**, each in a clearing of its own where the floor
   is whole, so it reads as one when the pointer uncovers it. New ones are
   picked on every load:
   - two of Seneca's lines, from `src/data/quotes.ts` (the ones of 80
     characters or less), which `Base.astro` hands over on the canvas as
     `data-quotes`;
-  - three formulas from computer science, from `FORMULA_LIST`;
+  - three formulas, from `FORMULA_LIST`: from AI (attention, softmax,
+    gradient descent, KL, LoRA…) and from interface design (Fitts's and
+    Hick's laws, the site's ease, a frame at 60Hz, contrast);
   - a hunt: a hint somewhere says to go to the top left corner, and each
     corner, once the pointer reaches it, says where to go next, round all
     four (`HUNT`). A corner only answers once the hint that sends you there

@@ -40,13 +40,17 @@
 	const PAD = 0.1;
 	const EASE = 0.75;
 	/* Words, one for about every WORDS cells of floor, each with a space
-	   either side so it reads as one. */
+	   either side so it reads as one: what I work with, models on one side
+	   and how a product feels on the other, the Stoics' and the Greeks'
+	   words I live by, and my own projects. */
 	const WORDS = 90;
 	const WORD_LIST = [
-		"hello", "world", "build", "ship", "think", "learn", "paint", "curious",
-		"euthymia", "memento", "mori", "true", "false", "null", "void", "async",
-		"await", "return", "const", "let", "fn", "loop", "rust", "swift",
-		"metal", "quic", "ebpf", "wireguard", "cluj", "atlas", "helio", "asides",
+		"prompt", "token", "agent", "tools", "embed", "vector", "context", "attention",
+		"softmax", "logits", "eval", "infer", "retrieve", "cite", "rerank", "stream",
+		"ease", "spring", "hover", "focus", "pixel", "kerning", "grid", "motion",
+		"feel", "detail", "craft", "flow", "build", "ship", "paint", "curious",
+		"euthymia", "eudaimonia", "memento mori", "amor fati", "eleutheria", "gnothi seauton",
+		"nec aegroto nec valeo", "cluj", "atlas", "helio", "asides", "rust",
 	];
 
 	/* The things hidden in the floor, each in a clearing of its own, where
@@ -56,24 +60,25 @@
 	const QUOTES = 2;
 	const FORMULAS = 3;
 	const FORMULA_LIST = [
-		"T(n) = 2T(n/2) + O(n)  =>  T(n) = O(n log n)",
-		"gcd(a, b) = gcd(b, a mod b)",
-		"c = m^e mod n,  m = c^d mod n",
+		"Attention(Q, K, V) = softmax(QK^T / √d) V",
+		"softmax(z)_i = e^z_i / Σ_j e^z_j",
+		"p(x) = Π_t p(x_t | x_<t)",
+		"θ ← θ - η ∇L(θ)",
+		"L = -Σ y log ŷ",
+		"KL(P ‖ Q) = Σ P log (P / Q)",
+		"max E[r] - β KL(π ‖ π_ref)",
+		"W' = W + BA,  r << d",
+		"cos(a, b) = a·b / (|a| |b|)",
+		"PPL = exp(-1/N Σ log p(x_i))",
 		"H(X) = -Σ p(x) log2 p(x)",
-		"Y = λf.(λx.f (x x)) (λx.f (x x))",
-		"F(n) = F(n-1) + F(n-2)",
-		"1 + 2 + ... + n = n(n+1)/2",
-		"¬(a ∧ b) = ¬a ∨ ¬b",
-		"x ⊕ x = 0",
-		"P = NP ?",
-		"2^10 = 1024",
-		"n! ≈ √(2πn) (n/e)^n",
 		"P(A|B) = P(B|A) P(A) / P(B)",
-		"f(n) = g(n) + h(n)",
-		"S = 1 / ((1 - p) + p/s)",
-		"L = λW",
-		"sorting: Ω(n log n) comparisons",
-		"e^(iπ) + 1 = 0",
+		"T = a + b log2(1 + D/W)",
+		"RT = a + b log2(n + 1)",
+		"cubic-bezier(0.23, 1, 0.32, 1)",
+		"F = -kx - cv",
+		"1 frame = 16.7 ms at 60 Hz",
+		"contrast ≥ 4.5 : 1",
+		"φ = (1 + √5) / 2",
 	];
 	/* The hunt: a hint somewhere in the floor sends the pointer to a
 	   corner, and each corner, once reached, says where to go next, until
