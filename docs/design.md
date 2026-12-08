@@ -276,6 +276,9 @@ words round it, so it's seen as a link without an underline.
 - `.cta`: a row of buttons, a line apart when it wraps. `.pager`: previous
   and next, each a label a line over its title. `.to-top`: the way back up
   where the side scrolls away.
+- On narrower screens (`max-width: 989px`), `main:has(h1)` takes a
+  `min-height` of `calc(100dvh + 2px)` so short sub-pages like Experience can
+  scroll cleanly past `.side` on arrival without clamping halfway through it.
 
 ## The field
 
