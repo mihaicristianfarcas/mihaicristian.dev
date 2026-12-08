@@ -96,9 +96,8 @@ the sizes on either side. Measure it that way too: in a screenshot, from a
 baseline to the capitals under it.
 
 The exceptions to the trim are boxes drawn round their text: the `kbd` and
-inline `code` badges and the placeholder label. A link in running text isn't
-trimmed either, so its focus ring clears the letters below the line. A button
-is trimmed, and its padding gives it a line's height back (see the button).
+inline `code` badges and the placeholder label. A button is trimmed, and its
+padding gives it a line's height back (see the button).
 
 **One size for each relation between two things, five in all, and nothing in
 between:**
@@ -167,9 +166,14 @@ All in `global.css`, in this order.
 
 ### The button: `.btn`
 
-Every link that stands on its own is a `.btn`: the side's sections and
-profiles, a project's links, the pager, Back to top, and every row of a list.
-A button has no underline and no color, weight or background of its own.
+Every link is a `.btn`: the side's sections and profiles, a project's links,
+the pager, Back to top, every row of a list, and every link in running text.
+The links in the writing and the projects are made buttons as they're
+written out (`linksAreButtons` in `astro.config.mjs`); a link written by hand
+in a component needs `class="btn"`. A button has no underline and no color,
+weight or background of its own, except in running text (`.prose`, and an
+entry's text on Experience), where it's set a little heavier (500) than the
+words round it, so it's seen as a link without an underline.
 
 | State                                    | Looks like                                                                                                |
 | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
@@ -214,8 +218,6 @@ A button has no underline and no color, weight or background of its own.
   persisted across navigations, `buttons.ts` sets it again on every
   navigation: as soon as you click, so the new border draws while the page
   changes, and after the swap.
-- Links inside running text are not buttons. They keep the text's color and
-  a faint underline that comes up to full strength on hover.
 
 ### The side
 

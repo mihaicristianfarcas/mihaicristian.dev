@@ -164,13 +164,11 @@
 /* Every box is trimmed to its text, from the top of its capitals to its
    last baseline, so the space between two things is the space you see,
    whatever their sizes. Lines inside a box keep their line. Not the
-   badges, which are boxes drawn round their text, nor a link in running
-   text, whose focus ring would cut through the letters below the line. */
+   badges, which are boxes drawn round their text. */
 * {
 	text-box: trim-both cap alphabetic;
 }
 
-a:not(.btn),
 kbd,
 :not(pre) > code {
 	text-box: normal;
@@ -203,15 +201,11 @@ body {
 	color: var(--on-accent);
 }
 
-/* A link in running text is in the text's weight and color, marked by a
-   faint underline that comes up to full strength on hover. Links that
-   stand on their own are buttons (.btn), with no underline. */
+/* Every link is a button (.btn), in the text's color. The links in the
+   writing and the projects are made buttons as they're written out (see
+   astro.config.mjs). */
 a {
 	color: inherit;
-	text-decoration-line: underline;
-	text-decoration-thickness: 1px;
-	text-decoration-color: color-mix(in srgb, currentColor 25%, transparent);
-	text-underline-offset: 3px;
 }
 
 /* The focus ring is the accent, wide enough to see on white. */
@@ -248,24 +242,11 @@ h1,
 	letter-spacing: -0.01em;
 }
 
-/* The one bold on the site. It leads home, and as the site's title it has
-   no underline. It's bigger than the body, like a project's or a post's
-   title (.headline). */
+/* The one bold on the site. It leads home. It's bigger than the body, like
+   a project's or a post's title (.headline). */
 .name {
 	font-size: var(--text-name);
 	font-weight: 600;
-}
-
-.name a {
-	text-decoration: none;
-}
-
-/* Until Geist is in, its text is held invisible (see `display` in
-   astro.config.mjs) but not the underlines under it, which would show at
-   the fallback's widths and move when the font came in. They wait with the
-   text; Base.astro drops the attribute. */
-:root[data-font-loading] a {
-	text-decoration-color: transparent;
 }
 
 code,
@@ -433,6 +414,84 @@ kbd {
 	transition:
 		width 550ms var(--ease-out),
 		opacity 0s;
+}
+
+/* A button in running text, every link in a paragraph, is set a little
+   heavier than the words round it, so it's seen as a link without an
+   underline. It's inline, so a long one breaks across lines with the
+   sentence instead of leaving it for a box of its own, and each line of
+   it is a button's box of its own (box-decoration-break), with its own
+   corners and its own border, as the focus ring is. So its corners aren't
+   the two drawn ones, which would take the whole link's box, but four
+   strokes in its background, which the browser repeats on every line:
+   along the top and down the left from one corner, along the bottom and
+   up the right from the other. They grow as the drawn ones do, an arm's
+   length under the pointer or the keys and all the way round when
+   pressed. */
+@property --corner-x {
+	syntax: "<length-percentage>";
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --corner-y {
+	syntax: "<length-percentage>";
+	inherits: false;
+	initial-value: 0px;
+}
+
+:is(.prose, .keys dd) .btn {
+	--stroke: linear-gradient(var(--accent-line), var(--accent-line));
+	display: inline;
+	font-weight: 500;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	background:
+		var(--stroke) left top / var(--corner-x) 1px no-repeat,
+		var(--stroke) left top / 1px var(--corner-y) no-repeat,
+		var(--stroke) right bottom / var(--corner-x) 1px no-repeat,
+		var(--stroke) right bottom / 1px var(--corner-y) no-repeat;
+	transition:
+		--corner-x 300ms var(--ease-out),
+		--corner-y 300ms var(--ease-out);
+}
+
+:is(.prose, .keys dd) .btn::before,
+:is(.prose, .keys dd) .btn::after {
+	content: none;
+}
+
+:is(.prose, .keys dd) .btn:focus-visible {
+	--corner-x: 0.6em;
+	--corner-y: 0.6em;
+}
+
+:is(.prose, .keys dd) .btn:is(:active, [data-pressed], [aria-current]) {
+	--corner-x: 100%;
+	--corner-y: 100%;
+	transition:
+		--corner-x 550ms var(--ease-out),
+		--corner-y 550ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	:is(.prose, .keys dd) .btn:hover:not(:active, [data-pressed], [aria-current]) {
+		--corner-x: 0.6em;
+		--corner-y: 0.6em;
+	}
+}
+
+/* Under a finger, as every button: no corners, and a tap that lands shows
+   the whole border at once. */
+@media (hover: none) {
+	:is(.prose, .keys dd) .btn {
+		transition: none !important;
+	}
+
+	:is(.prose, .keys dd) .btn:active:not([data-pressed], [aria-current]) {
+		--corner-x: 0px;
+		--corner-y: 0px;
+	}
 }
 
 /* ---- the field ---- */
@@ -1040,13 +1099,8 @@ figcaption {
 
 /* ---- hover, only where there's a pointer to hover with ---- */
 
-/* A link's underline comes up to full strength under the pointer, and a
-   button's corners grow. */
+/* A button's corners grow under the pointer. */
 @media (hover: hover) and (pointer: fine) {
-	a:hover {
-		text-decoration-color: currentColor;
-	}
-
 	.btn:hover::before,
 	.btn:hover::after {
 		width: var(--arm);
@@ -1064,10 +1118,6 @@ figcaption {
 }
 
 /* ---- under a finger ---- */
-
-a:active {
-	text-decoration-color: currentColor;
-}
 
 /* There's no hover under a finger, so a button shows nothing that looks
    like one: its corners never grow. A tap shows the full border at once

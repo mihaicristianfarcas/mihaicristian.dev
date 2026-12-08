@@ -38,7 +38,9 @@ These are rules, not preferences.
    project's or a post's title), `--text-body`, `--text-small`, and
    `--text-field` for the canvas. Hierarchy comes from `--ink` against
    `--muted` and from space, not from size or weight. The name in the side
-   is the only bold, and it and those titles are the only big text.
+   is the only bold (the links in running text are a little heavier, 500,
+   to be seen without an underline), and it and those titles are the only
+   big text.
 3. **Five kinds of vertical space, measured as you see them**, from a
    baseline to the capitals below (every box is trimmed to its text):
    `--space-line`, `--space-under` (a title or picture and what's under it,
@@ -46,10 +48,12 @@ These are rules, not preferences.
    `--space-block` and `--space-section`. The container sets the space with
    `gap`, and children have no margins. Choose by what the two things are to
    each other (see the table in design.md), never by eye.
-4. **A link that stands on its own is a `.btn`**: no underline, no color of
-   its own, the corner-border animation, and a full border when current
-   (`aria-current`). A link inside running text keeps its faint underline.
-   Don't add other hover, active or current styles.
+4. **Every link is a `.btn`**: no underline, no color of its own, the
+   corner-border animation, and a full border when current
+   (`aria-current`). In running text it's a little heavier (500). The
+   links in MDX are made buttons at build (`astro.config.mjs`); one written
+   by hand needs `class="btn"`. Don't add other hover, active or current
+   styles.
 5. **The accent is `#d1dff6`**, in both themes: focus rings, selection, button
    borders (the deeper `#92b6f0` by day), the field's glow (`#92b6f0`, in both
    themes). No other hues.

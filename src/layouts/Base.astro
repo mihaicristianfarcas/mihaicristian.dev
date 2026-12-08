@@ -182,7 +182,6 @@ const schema = {
       (() => {
         const root = document.documentElement;
         root.dataset.loading = "";
-        root.dataset.fontLoading = "";
 
         const reveal = () => delete root.dataset.loading;
 
@@ -191,7 +190,7 @@ const schema = {
            and that shouldn't hold anything. */
         const fontLoaded = Promise.allSettled(
           [...document.fonts].map((face) => face.load()),
-        ).then(() => delete root.dataset.fontLoading);
+        );
 
         const dark = matchMedia("(prefers-color-scheme: dark)");
 
@@ -365,7 +364,7 @@ const schema = {
           scrollTo({ top: Math.ceil(top), behavior: "instant" });
         });
 
-        /* Safari on iPhone only marks a link :active under a finger, for
+        /* Safari on iPhone only marks a button :active under a finger, for
            the press in global.css, when the page listens for touches. */
         document.addEventListener("touchstart", () => {}, { passive: true });
 

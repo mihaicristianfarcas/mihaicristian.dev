@@ -65,8 +65,6 @@ keep media small (see `src/assets/projects/README.md`).
 - An image is in once it has decoded (or failed). A recording is in at
   `suspend`, which with `preload="auto"` comes after the last byte, or on an
   error. These are events: nothing polls.
-- `data-font-loading` hides link underlines until Geist is in, because they would
-  otherwise show at the fallback's widths.
 - The side and the field don't wait: they show from the first paint.
 - With JavaScript off, the attribute is never set, and the page renders as
   normal.
@@ -168,8 +166,8 @@ letters and the whole floor. A navigation, or a new size, ends it at once.
   shows there.
 - Tap targets in the side, the pager and the CTA rows grow to about 44px
   without taking more room (`pointer: coarse` in `global.css`).
-- A link's underline comes up while it's pressed, as on hover. A passive
-  `touchstart` listener makes Safari apply `:active` at all.
+- A passive `touchstart` listener makes Safari apply `:active` to a button
+  under a finger at all.
 - A button shows a tap at once, its full border, from the click
   (`data-pressed`), and never grows its corners: there's no hover to stand
   for (see the button in design.md).

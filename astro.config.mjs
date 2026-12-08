@@ -8,6 +8,23 @@ import rehypeExternalLinks from "rehype-external-links";
 /** @type {import('rehype-external-links').Options} */
 const externalLinks = { target: "_blank", rel: ["noopener"] };
 
+/* Every link in the writing and the projects is a button (.btn in
+   global.css), like every other link on the site, so they're made one as
+   they're written out. */
+const linksAreButtons = () => (/** @type {any} */ tree) => {
+	const visit = (/** @type {any} */ node) => {
+		if (node.type === "element" && node.tagName === "a") {
+			const names = node.properties.className ?? [];
+			node.properties.className = [...names, "btn"];
+		}
+		node.children?.forEach(visit);
+	};
+	visit(tree);
+};
+
+/** @type {any[]} */
+const rehypePlugins = [[rehypeExternalLinks, externalLinks], linksAreButtons];
+
 export default defineConfig({
 	site: "https://mihaicristian.dev",
 	// Fetch a page when the pointer rests on its link, so the click only
@@ -53,13 +70,11 @@ export default defineConfig({
 	],
 	// MDX doesn't inherit markdown.processor, so pass the plugin directly.
 	integrations: [
-		mdx({ rehypePlugins: [[rehypeExternalLinks, externalLinks]] }),
+		mdx({ rehypePlugins }),
 		sitemap(),
 	],
 	markdown: {
-		processor: unified({
-			rehypePlugins: [[rehypeExternalLinks, externalLinks]],
-		}),
+		processor: unified({ rehypePlugins }),
 		shikiConfig: {
 			theme: "css-variables",
 		},
