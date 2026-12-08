@@ -449,9 +449,9 @@ kbd {
 /* Who, what, and where, the site's parts, and where else to find me, the
    same on every page. On narrower screens it heads the page, as far from
    the top as it is from the side (see --corner), and scrolls away with it.
-   It's as wide as its widest line, the subtitle, on every screen (and never
-   wider than the screen), so its two rows of links span the same width
-   wherever it is. */
+   It's one set width on every screen (and never wider than the screen),
+   wider than any of its lines, so its two rows of links have room to spread
+   out and span the same width wherever it is. */
 .side {
 	--side-width: 18.25em;
 	display: flex;
@@ -572,8 +572,9 @@ main {
 
 	/* A set width, not its text's: until Geist is in, the text is laid out
 	   in the fallback, which runs a little wider, and the hairline would
-	   stand off to the right until the font swapped in. Room for the widest
-	   line, the subtitle, in either, and the space to the hairline. */
+	   stand off to the right until the font swapped in. The side's own
+	   width is wider than any of its lines in either, plus the space to the
+	   hairline. */
 	.side {
 		position: sticky;
 		top: var(--top);

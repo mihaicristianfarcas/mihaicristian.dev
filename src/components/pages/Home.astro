@@ -1,6 +1,7 @@
 ---
 /* The homepage: a few lines about me. */
 import Base from "../../layouts/Base.astro";
+import { projectPath } from "../../data/projects";
 
 const ubb = "https://www.ubbcluj.ro/ro/";
 ---
@@ -8,8 +9,18 @@ const ubb = "https://www.ubbcluj.ro/ro/";
 <Base>
   <div class="prose">
     <p>
-      I build tools for technical work, from network software to AI products.
+      I build AI products end to end, and care as much about how they work and
+      feel as about what the model can do.
     </p>
+    <p>
+      Lately <a href={projectPath("atlas")}>Atlas</a>, cited answers across
+      thousands of technical pages, in daily use at BluePlan; <a
+        href={projectPath("asides")}>asides</a
+      >, for pointing at what's wrong on screen and handing it to your coding
+      agent; and <a href={projectPath("helio")}>Helio</a>, desktop and game
+      streaming through a post-quantum tunnel.
+    </p>
+    <p>Open source, on the web, and native on macOS, Windows and Linux.</p>
     <p>
       Right now I'm studying for an MSc in cloud and network systems at <a
         href={ubb}

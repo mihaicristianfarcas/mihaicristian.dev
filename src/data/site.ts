@@ -5,9 +5,9 @@ type SiteLink = { label: string; href: string };
 export const site = {
 	name: "Mihai-Cristian Farcaș",
 	url: "https://mihaicristian.dev",
-	jobTitle: "Software engineer",
+	jobTitle: "AI product engineer",
 	description:
-		"Mihai-Cristian Farcaș is a software engineer in Cluj-Napoca, Romania, building network software, developer tools, and AI products.",
+		"Mihai-Cristian Farcaș is an AI product engineer in Cluj-Napoca, Romania, building products end to end: open source, on the web, and native on every desktop.",
 	links: [
 		{ label: "X", href: "https://x.com/mihaicristianf" },
 		{

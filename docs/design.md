@@ -219,10 +219,10 @@ A button has no underline and no color, weight or background of its own.
 ### The side
 
 - `.side`: my name, what I do and where (`.who`), then the site's sections
-  (`.tabs`) and my profiles (`.cta`), a paragraph apart. It's as wide as its
-  widest line, the subtitle (`--side-width`, 18.25em, and never wider than
-  the screen), on every screen: beside the page, and over it on narrower
-  screens.
+  (`.tabs`) and my profiles (`.cta`), a paragraph apart. It's one set width
+  (`--side-width`, 18.25em, and never wider than the screen), wider than
+  any of its lines so the rows of links below have room to spread, on every
+  screen: beside the page, and over it on narrower screens.
 - The sections and the profiles are two rows of links, each spread evenly
   across the side's width (`justify-content: space-between`), the first link
   level with its left edge and the last with its right. The sections are a
