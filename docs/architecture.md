@@ -32,6 +32,24 @@ scripts/worker.test.mjs the worker's tests (node --test scripts/)
 Every push to `main` deploys, through Cloudflare Workers Builds. Nothing in
 the repo shows it.
 
+## How a page is found and shared
+
+`Base.astro` writes every page's `<head>` for search engines and for the
+sites a link is shared on, from the page's props and `src/data/site.ts`:
+
+- The title, the description, a canonical link, and the sitemap and feed.
+- A card, the picture a shared link shows: the page's `image` prop, cropped
+  to 1200×630 and written as a JPEG. A project passes its thumbnail (its own
+  card, or else its cover), the same picture as its row on the projects page.
+  Every other page shows the site's card, `src/assets/og.png`.
+- Structured data (JSON-LD): me as a `Person` (what I do, what I work on,
+  where I studied and live, my profiles), the site, the page with its
+  breadcrumbs (the homepage, the page's section, the page), and the page's
+  own thing, passed as `structuredData`: a project as a `CreativeWork`, a
+  post as a `BlogPosting`. Base gives it the card as its `image`.
+
+A `noindex` page (the 404) has no canonical link and no structured data.
+
 ## A page arrives whole
 
 **Nothing loads lazily.** Every page holds its content until its fonts, its

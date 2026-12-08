@@ -4,6 +4,7 @@ import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Pager from "../Pager.astro";
 import { getPostNeighbours, postDateFmt } from "../../data/writing";
+import { person } from "../../data/site";
 
 interface Props {
 	post: CollectionEntry<"writing">;
@@ -19,6 +20,18 @@ const { newer, older } = await getPostNeighbours(post.id);
   description={post.data.description}
   publishedTime={post.data.date}
   section="writing"
+  structuredData={{
+    "@type": "BlogPosting",
+    "@id": `${new URL(Astro.url.pathname, Astro.site).href}#post`,
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished: post.data.date.toISOString(),
+    url: new URL(Astro.url.pathname, Astro.site).href,
+    mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+    inLanguage: "en",
+    author: { "@id": person["@id"] },
+    publisher: { "@id": person["@id"] },
+  }}
 >
   <header class="title">
     <h1 class="headline">{post.data.title}</h1>

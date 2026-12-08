@@ -61,6 +61,13 @@ and colors on the left, and the product on the right, the way
 `supernova-og.png` and `blueplan-og.png` were made. Any other picture is
 cropped from the center to the card's shape.
 
+The same picture is the project's card where a link to its page is shared
+(its `og:image`), at 1200×630, so a project with a card of its own looks
+right there too. Pages that aren't a project share the site's card,
+`src/assets/og.png`, made the same way: my name and what I do on the left,
+and a glow of the field's characters on the right, where the pointer would
+be. If what I do changes, make it again.
+
 ## Shots inside the text
 
 The frontmatter's shots come after the text. To set a picture or a recording

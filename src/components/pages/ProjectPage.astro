@@ -5,6 +5,7 @@ import Base from "../../layouts/Base.astro";
 import Pager from "../Pager.astro";
 import Shot from "../Shot.astro";
 import { getProjectNeighbours } from "../../data/projects";
+import { person } from "../../data/site";
 
 interface Props {
 	project: CollectionEntry<"projects">;
@@ -18,6 +19,12 @@ const { years, role, status, tech, links, shots } = project.data;
 /* Shots without a src would render placeholder frames; skip them until the
    real screenshots exist. */
 const [cover, ...rest] = (shots ?? []).filter((s) => s.src);
+/* Where the page is shared, the project's card, the same picture as its row
+   on the projects page: its own card if it has one, or else its cover. */
+const card = project.data.thumb ?? cover?.src;
+const cardAlt = project.data.thumb
+  ? `${project.data.title}: ${project.data.summary}`
+  : (cover?.alt ?? cover?.caption);
 /* The links sit in a row under the details, in their listed order. */
 const actions = (links ?? []).map((l) => ({
   ...l,
@@ -29,6 +36,17 @@ const actions = (links ?? []).map((l) => ({
   title={project.data.title}
   description={project.data.description}
   section="projects"
+  image={card}
+  imageAlt={cardAlt}
+  structuredData={{
+    "@type": "CreativeWork",
+    "@id": `${new URL(Astro.url.pathname, Astro.site).href}#work`,
+    name: project.data.title,
+    description: project.data.description,
+    url: new URL(Astro.url.pathname, Astro.site).href,
+    creator: { "@id": person["@id"] },
+    keywords: tech,
+  }}
 >
   <header class="title">
     <h1 class="headline">{project.data.title}</h1>

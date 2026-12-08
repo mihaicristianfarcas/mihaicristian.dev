@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
-import { Font } from "astro:assets";
+import { Font, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import "../styles/global.css";
 import { site, person } from "../data/site";
 /* The background field's script, inlined at the top of <body> so the field
@@ -8,6 +9,10 @@ import { site, person } from "../data/site";
 import field from "../scripts/field.js?raw";
 /* Seneca's lines, for the field to hide in its floor. */
 import { quotes } from "../data/quotes";
+/* The site's own card, for pages without a picture of their own: my name
+   and what I do beside a glow of the field (see src/assets/projects/README.md
+   for how a card is made). */
+import siteCard from "../assets/og.png";
 
 interface Props {
   title?: string;
@@ -17,6 +22,10 @@ interface Props {
   structuredData?: Record<string, unknown>;
   /* The part of the site the page belongs to, lit in the side. */
   section?: (typeof sections)[number]["id"];
+  /* The picture a link to the page shows where it's shared, cropped to a
+     card's 1200:630. The site's card by default. */
+  image?: ImageMetadata;
+  imageAlt?: string;
 }
 
 /* The site's three parts, named in the side on every page. */
@@ -32,6 +41,7 @@ const {
   publishedTime,
   structuredData,
   section,
+  image = siteCard,
 } = Astro.props;
 const description = Astro.props.description ?? site.description;
 const pageTitle = title
@@ -47,6 +57,33 @@ const fieldQuotes = JSON.stringify(
 );
 /* The name heads the homepage; every other page has a title of its own. */
 const Name = path === "/" ? "h1" : "p";
+
+/* The card, at the size every site that shows one asks for, as a JPEG,
+   which they all read. */
+const card = await getImage({
+  src: image,
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  format: "jpg",
+});
+const cardUrl = new URL(card.src, Astro.site).href;
+const cardAlt =
+  Astro.props.imageAlt ??
+  (image === siteCard ? `${site.name}, ${site.jobTitle}.` : (title ?? site.name));
+/* Where the page sits, for search results to show above its title: the
+   homepage, then its section, then the page, if it isn't the section's own. */
+const current = sections.find((s) => s.id === section);
+const crumbs = [
+  { name: site.name, url: `${site.url}/` },
+  ...(current ? [{ name: current.label, url: `${site.url}${current.href}` }] : []),
+  ...(current && path !== current.href && title
+    ? [{ name: title, url: canonical.href }]
+    : []),
+];
+
+/* The hunt's end asks to be written to. */
+const email = site.links.find((l) => l.label === "Email")!.href;
 
 const feed = new URL("/rss.xml", Astro.site);
 const websiteId = `${site.url}/#website`;
@@ -70,11 +107,29 @@ const schema = {
       description,
       inLanguage: "en",
       isPartOf: { "@id": websiteId },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: cardUrl,
+        width: 1200,
+        height: 630,
+      },
       ...(path === "/" && {
         mainEntity: { "@id": person["@id"] },
       }),
+      ...(crumbs.length > 1 && {
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: crumbs.map((c, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: c.name,
+            item: c.url,
+          })),
+        },
+      }),
     },
-    ...(structuredData ? [structuredData] : []),
+    /* The page's own thing, a project or a post, pictured by its card. */
+    ...(structuredData ? [{ image: cardUrl, ...structuredData }] : []),
   ],
 };
 ---
@@ -393,6 +448,11 @@ const schema = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={cardUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={cardAlt} />
     {
       publishedTime && (
         <meta
@@ -406,7 +466,8 @@ const schema = {
         <meta property="article:author" content={`${site.url}/`} />
       )
     }
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content={site.x} />
     {
       !noindex && (
         <script
