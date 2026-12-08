@@ -504,10 +504,13 @@ const schema = {
     <div class="wrap shell">
       <header class="side">
         <div class="who">
+          {
+            /* A button home, with the corners under the pointer, but never
+              marked current: a whole border round the name on the homepage
+              would frame it, not show where you are. */
+          }
           <Name class="name">
-            <a href="/" aria-current={path === "/" ? "page" : undefined}
-              >{site.name}</a
-            >
+            <a class="btn" href="/">{site.name}</a>
           </Name>
           <p class="subtitle">AI product engineer.</p>
         </div>

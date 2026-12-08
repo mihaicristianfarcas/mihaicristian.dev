@@ -207,7 +207,8 @@ A button has no underline and no color, weight or background of its own.
   and only a tap that lands shows it (`data-pressed`, set on the click).
   `:active` comes on as soon as a finger lands, to scroll too, so there it
   shows nothing, or every button the page is scrolled by would flash.
-- `aria-current="page"` marks the button for the page you're on, and
+- `aria-current="page"` marks the button for the page you're on (all but
+  the name, which leads home: a whole border round it would frame it), and
   `aria-current="true"` the section the page belongs to (a project lights
   Projects). `Base.astro` renders it. Because the side's sections are
   persisted across navigations, `buttons.ts` sets it again on every
