@@ -1,13 +1,13 @@
 ---
 title: Helio
 seoTitle: "Helio: desktop and game streaming"
-description: Streams a computer's desktop, games included, to another computer inside one post-quantum WireGuard tunnel. In public beta as 0.10.0, and measured against Moonlight on the same two computers.
+description: Streams a computer's desktop, games included, to another computer inside one post-quantum WireGuard tunnel. In public beta as 0.11.0, and measured against Moonlight on the same two computers.
 summary: Low-latency desktop and game streaming, post‑quantum encrypted.
 group: Apps
 order: 1
 years: "2026–present"
 role: Solo build
-status: Public beta, 0.10.0
+status: Public beta, 0.11.0
 tech: Rust, GPUI, WireGuard, NVENC, VideoToolbox
 links:
   - label: Visit the site
@@ -54,15 +54,22 @@ punched from both sides, so there's no relay server in between.
 I measured it against Moonlight, with Sunshine and with Apollo, on the same
 two computers: a MacBook Pro with an M4 Pro as the client, a Windows 11 PC with
 an RTX 3070 Ti as the host, on Ethernet, every stack at the same bitrate on the
-wire. A click in a game reaches the screen as fast as with Moonlight or faster
-at every mode, from 1080p to 4K at 60 and 120 fps. At 120 fps Helio shows
-97–98% of the host's frames to Moonlight's 83–87%, and 96% to 84–85% with 5%
-of the packets lost. A stream starts in 1.1 s, against 2.8–4.3 s.
+wire. A click reaches the screen as fast as with Moonlight or faster at every
+mode, from 1080p to 4K at 60 and 120 fps. Without screen recording, all three
+deliver roughly 100% of frames at 1440p and 120 fps, while Helio uses 14–15% of
+one CPU core on the Mac against Moonlight's 35–36% and less than half the
+memory. With 5% of the packets lost, adaptive FEC keeps Helio at 98% of frames
+to Moonlight's 84–85%; when the link narrows to 20 Mbit/s, Helio adapts down to
+26 Mbit/s with 22 freezes a minute against Moonlight's 47–48 Mbit/s and 40–57.
+A stream starts in 1.0 s (0.34 s returning within a minute on Windows), against
+2.8–4.3 s.
 [The benchmarks](https://github.com/mihaicristianfarcas/helio/blob/main/docs/benchmarks.md)
 have every figure with its conditions.
 
-Agents can use your hosts as clients of their own, from Helio or any MCP
-client, with the host enforcing what each device may do. The clipboard goes
-both ways. Helio is a public beta: it's best tested with a Mac streaming a
-Windows PC with an NVIDIA GPU, and Report a Bug in its settings opens the bug
-form with your version and system already filled in.
+Agents can use your hosts as clients of their own, from Helio (with Claude
+Code, Codex, Antigravity CLI, Ollama or an API key) or any MCP client, with the
+host enforcing what each device may do. The clipboard goes both ways for text,
+images, files and folders. Helio is a public beta, verified on real hardware on
+macOS, Windows 11 and Ubuntu 24.04 on GNOME Wayland with an NVIDIA GPU (NVENC
+and CUDA/NVDEC), and Report a Bug in its settings opens the bug form with your
+version and system already filled in.
