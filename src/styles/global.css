@@ -733,6 +733,26 @@ main {
 		--page-width: 1134px;
 	}
 
+	/* On a wide screen everything is a tenth bigger, as the page looks at
+	   110% zoom: the type, its lines (so every space, which counts in
+	   lines), the margin, the corners and the page. Only from 1200px, so a
+	   small laptop's text column keeps its room. Plain values, not a
+	   multiplier, since field.js reads some of them as numbers. */
+	@media (min-width: 1200px) {
+		:root {
+			--text-name: 23.1px;
+			--text-body: 16.83px;
+			--text-small: 14.3px;
+			--text-field: 12.1px;
+			--line: 28.6px;
+			--line-small: 22px;
+			--gutter: 24.2px;
+			--page-width: 1247.4px;
+			--radius: 11px;
+			--radius-small: 5.5px;
+		}
+	}
+
 	.shell {
 		--top: max(
 			var(--space-block),

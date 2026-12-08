@@ -56,6 +56,11 @@ for Geist rather than showing in a fallback, so nothing changes face.
 | `--text-small` | 13px   | `--line-small` (20px)| what's about the text: dates, captions, detail labels, code, key caps  |
 | `--text-field` | 11px   | (canvas)             | the background field's characters, never read                          |
 
+From 1200px wide every size here, and the lines, the gutter, the radii and
+the page's width, is a tenth bigger (23.1px, 16.83px, 14.3px and 12.1px on
+lines of 28.6px and 22px), as the site looks at 110% zoom. The spaces count
+in lines, so they grow with them.
+
 - So three sizes you read, and one you don't.
 - The line height is the distance between the lines of one paragraph, and
   nothing else: every box is trimmed to its text (see Space), so a line
@@ -128,7 +133,7 @@ Derived, not chosen: `--col` is a list's first column, a third of the page, so
 every two-column list (projects, experience, details) starts its second column
 on the same line. `--corner` is the page's margin above its first line and
 below its last. `--page-width` is the page's width, margins included (936px,
-1134px where the side stands beside the page): `.wrap` is that wide, and the
+1134px where the side stands beside the page, 1247.4px from 1200px): `.wrap` is that wide, and the
 field reads it to find the text column. `--top`, on wide screens, centers the
 side: its height is five lines and about two capitals (the sum is in the CSS).
 

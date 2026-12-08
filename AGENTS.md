@@ -95,7 +95,7 @@ These are rules, not preferences.
 
 ## Traps
 
-- `--line` is the line height (26px). The hairline color is `--rule`. They
+- `--line` is the line height (26px, a tenth more from 1200px wide). The hairline color is `--rule`. They
   were once the same name, and dark mode broke.
 - The side, the field, the edge bands and the tint strips persist across
   navigations. They aren't re-rendered, so per-page state on them is set by
