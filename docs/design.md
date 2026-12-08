@@ -105,7 +105,7 @@ between:**
 
 | Kind      | Token               | Size, as you see it          | Between                                                                                         |
 | --------- | ------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------- |
-| Line      | `--space-line`      | a line less a capital, 15px  | the lines of one thing: a paragraph's lines (its line height), and lines set as boxes of their own: what I do and where, a project's details, the pager's label and title, a post's date under its description on phones |
+| Line      | `--space-line`      | a line less a capital, 15px  | the lines of one thing: a paragraph's lines (its line height), and lines set as boxes of their own: a project's details, the pager's label and title, a post's date under its description on phones |
 | Under     | `--space-under`     | half a paragraph, 20.5px     | a title or a picture and what's under it: my name and what I do, a page's title and its description or date, a row's title and its summary, an experience entry's name and what it stands for on phones, a picture and its caption |
 | Paragraph | `--space-paragraph` | a blank line, 41px           | the items of anything: paragraphs, a list's rows and entries, the side's groups (its two rows of links among them), a heading and its text |
 | Block     | `--space-block`     | two blank lines, 67px        | the blocks of an entry: lede, cover, text, details; a heading or picture inside the text        |
@@ -131,7 +131,7 @@ on the same line. `--corner` is the page's margin above its first line and
 below its last. `--page-width` is the page's width, margins included (936px,
 1134px where the side stands beside the page): `.wrap` is that wide, and the
 field reads it to find the text column. `--top`, on wide screens, centers the
-side: its height is six lines and about two capitals (the sum is in the CSS).
+side: its height is five lines and about two capitals (the sum is in the CSS).
 
 How to apply it:
 
@@ -218,7 +218,7 @@ A button has no underline and no color, weight or background of its own.
 
 ### The side
 
-- `.side`: my name, what I do and where (`.who`), then the site's sections
+- `.side`: my name and what I do (`.who`), then the site's sections
   (`.tabs`) and my profiles (`.cta`), a paragraph apart. It's one set width
   (`--side-width`, 18.25em, and never wider than the screen), wider than
   any of its lines so the rows of links below have room to spread, on every
@@ -235,10 +235,9 @@ A button has no underline and no color, weight or background of its own.
   page's title and description, and for each list row.
 - `.headline`: a project's or a post's title, in `--text-name` but the
   body's weight.
-- `.who`: the side's name, what I do and where, all in ink. The name is a
-  space (`--space-under`) above the other two, as a title is above its
-  description, so it's half as far from them as they are from the sections.
-  The two follow each other a line apart.
+- `.who`: the side's name and what I do, both in ink. The name is a space
+  (`--space-under`) above what I do, as a title is above its description,
+  so it's half as far from it as it is from the sections.
 - `.meta`: small and muted. Dates and labels.
 
 ### Lists

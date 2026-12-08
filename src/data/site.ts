@@ -32,6 +32,10 @@ export const person = {
 	alternateName: ["Mihai-Cristian Farcas", "Mihai Cristian Farcas"],
 	url: `${site.url}/`,
 	jobTitle: site.jobTitle,
+	homeLocation: {
+		"@type": "Place",
+		name: "Cluj-Napoca, Romania",
+	},
 	sameAs: site.links
 		.filter((link) => link.href.startsWith("https://"))
 		.map((link) => link.href),

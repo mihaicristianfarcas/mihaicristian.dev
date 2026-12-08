@@ -446,7 +446,7 @@ kbd {
 
 /* ---- the shell: the side and the page ---- */
 
-/* Who, what, and where, the site's parts, and where else to find me, the
+/* Who and what, the site's parts, and where else to find me, the
    same on every page. On narrower screens it heads the page, as far from
    the top as it is from the side (see --corner), and scrolls away with it.
    It's one set width on every screen (and never wider than the screen),
@@ -549,9 +549,9 @@ main {
 
 /* Wide screens: the side stays put beside the page, centered top to
    bottom, with a hairline down its right, and only the page scrolls.
-   --top centers the side: the name's capitals, a space under it, the two
-   lines under that, a paragraph, the sections, a paragraph and the
-   profiles. That adds up to six lines and half a capital, and the name's
+   --top centers the side: the name's capitals, a space under it, the line
+   under that, a paragraph, the sections, a paragraph and the profiles.
+   That adds up to five lines and half a capital, and the name's
    capitals, which are a little under one and a half of the body's: two
    capitals, to within a pixel of the middle. The page starts level with
    the side and ends as far from the bottom. */
@@ -563,7 +563,7 @@ main {
 	.shell {
 		--top: max(
 			var(--space-block),
-			calc((100dvh - var(--line) * 6 - 2cap) / 2)
+			calc((100dvh - var(--line) * 5 - 2cap) / 2)
 		);
 		display: grid;
 		grid-template-columns: max-content minmax(0, 1fr);
@@ -601,7 +601,7 @@ main {
 
 /* A title with what's under it, a space under it, as one group: a page
    and its description, a post and its date, a row of a list. What's under
-   the title is gray. (The side's name, what I do and where are all in the
+   the title is gray. (The side's name and what I do are both in the
    text's color: they're .who, not a title.) */
 .title {
 	display: flex;
@@ -621,19 +621,12 @@ main {
 	font-size: var(--text-name);
 }
 
-/* The side's name, a space above what I do and where, as a title is above
-   its description, so it's half as far from them as they are from the
-   sections. Those two follow each other as the lines of one thing. */
+/* The side's name, a space above what I do, as a title is above its
+   description, so it's half as far from it as it is from the sections. */
 .who {
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-under);
-}
-
-.who > div {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-line);
 }
 
 /* A row of buttons, a line apart when they wrap. */
