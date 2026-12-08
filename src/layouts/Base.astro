@@ -482,6 +482,7 @@ const schema = {
     <script>
       import "../scripts/scroll";
       import "../scripts/buttons";
+      import "../scripts/finale";
     </script>
   </head>
   <body>
@@ -564,6 +565,50 @@ const schema = {
         <p class="to-top"><a class="btn" href="#top">Back to top</a></p>
       </main>
     </div>
+
+    {
+      /* The hunt's end (see src/scripts/finale.ts): its button, set by script
+        over the last hint's last word, astra, and the screen it opens, built
+        out of this one's characters. Kept through navigations, as the hunt
+        is. `data-part`: built letter by letter, and hidden until it is
+        (`data-build`). */
+    }
+    <button
+      class="btn hunt-end"
+      type="button"
+      hidden
+      transition:persist="hunt-end">astra</button
+    >
+    <section
+      class="finale"
+      hidden
+      aria-labelledby="finale-title"
+      transition:persist="finale"
+    >
+      <div class="finale-frame" aria-hidden="true"></div>
+      <div class="finale-copy">
+        <header class="title">
+          <h2 class="headline" id="finale-title" data-part data-build>
+            You found every corner.
+          </h2>
+          <p data-part data-build>
+            You're curious, and so am I. Let's work together.
+          </p>
+        </header>
+        <div class="cta">
+          <a
+            class="btn"
+            href={email}
+            data-part
+            data-build
+            data-finale-focus>Email</a
+          >
+          <button class="btn" type="button" data-part data-build data-finale-back
+            >Back</button
+          >
+        </div>
+      </div>
+    </section>
 
     {
       /* The page fades out at the screen's top and bottom into copies of the

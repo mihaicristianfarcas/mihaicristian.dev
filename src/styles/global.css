@@ -155,6 +155,12 @@
 	box-sizing: border-box;
 }
 
+/* Hidden means gone, whatever else sets its display: a hidden .btn would
+   otherwise still be there, unseen, and take focus. */
+[hidden] {
+	display: none !important;
+}
+
 /* Every box is trimmed to its text, from the top of its capitals to its
    last baseline, so the space between two things is the space you see,
    whatever their sizes. Lines inside a box keep their line. Not the
@@ -442,6 +448,114 @@ kbd {
 	width: 100vw;
 	height: 100lvh;
 	pointer-events: none;
+}
+
+/* ---- the hunt's end (src/scripts/finale.ts) ---- */
+
+/* A button that's a <button>: a link's look, all of it from .btn. */
+button.btn {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+
+/* What's built out of characters is hidden until it is. */
+[data-build] {
+	opacity: 0;
+}
+
+/* The button that ends the hunt, set by script over astra in the field,
+   as big as the word's cells. The letters are the field's, lit by the
+   pointer like every hint, so it has none of its own, only a button's
+   corners under the pointer. From the keys, where the field shows
+   nothing, it shows its word in the field's glow. A finger never shows
+   the field, so there it isn't there at all. Its box is as far round its
+   word above and below as to the sides, since a row of the field is
+   closer to the next than a line. */
+button.hunt-end {
+	--pad-block: var(--pad);
+	position: fixed;
+	z-index: 3;
+	box-sizing: content-box;
+	font-family: var(--mono);
+	font-size: var(--text-field);
+	color: transparent;
+}
+
+button.hunt-end:focus-visible {
+	color: var(--field-glow);
+}
+
+@media (hover: none) {
+	.hunt-end {
+		display: none;
+	}
+}
+
+/* The screen the hunt opens: a few lines in the middle, framed. While it's
+   open the page under it is hidden, but laid out, to be built again. */
+.finale {
+	position: fixed;
+	inset: 0;
+	z-index: 3;
+	display: grid;
+	place-items: center;
+	padding: var(--gutter);
+}
+
+:root[data-finale] .shell,
+:root[data-finale] .hunt-end {
+	visibility: hidden;
+}
+
+/* The frame, a button's whole border round the screen, the margin in. It
+   takes over from the line the floor's characters build, on the same
+   pixels, once it's drawn all the way round. */
+.finale-frame {
+	position: absolute;
+	inset: var(--gutter);
+	border: 1px solid var(--accent-line);
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.finale[data-framed] .finale-frame {
+	visibility: visible;
+}
+
+/* The title and what's under it, then the buttons, as an entry's blocks. */
+.finale-copy {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-block);
+	max-width: calc(var(--page-width) / 2);
+}
+
+/* Each letter's real self, set over its place as its characters land, and
+   the characters themselves over everything. */
+.finale-layer,
+.finale-canvas {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+}
+
+.finale-layer {
+	z-index: 4;
+}
+
+.finale-layer span {
+	position: absolute;
+	white-space: pre;
+	text-box: normal;
+}
+
+.finale-canvas {
+	z-index: 5;
+	width: 100%;
+	height: 100%;
 }
 
 /* ---- the shell: the side and the page ---- */

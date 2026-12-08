@@ -15,6 +15,7 @@ src/
     field.js            the background field; inlined into <body>, plain JS, no imports
     scroll.ts           Lenis smooth scrolling, and window.glideTo()
     buttons.ts          the buttons' pressed state, and the side's current section
+    finale.ts           the hunt's end: its button, and the screen it opens, built out of characters
   components/
     ProjectList.astro   the projects page's rows, each with its thumbnail
     PostList.astro      the writing page's rows
@@ -103,6 +104,7 @@ These keep their DOM node, and everything in it, across navigations
 | `canvas.edges.top`, `.bottom`      | the edge fades keep their copy of the field                                 |
 | `nav.tabs`                         | the clicked section's border draws on while the page changes                |
 | `.tint.top`, `.bottom`             | Safari's bar colors never change                                            |
+| `.hunt-end`, `.finale`             | the hunt goes on across pages, so its end does too                          |
 
 A persisted element is not re-rendered. Anything on it that depends on the
 page, like the tabs' `aria-current`, has to be set by script on navigation
@@ -116,7 +118,7 @@ again on the next page and do nothing (`field.js` checks
 | -------------------------- | ---------------------------------------------- | -------------------------------------------------------------------- |
 | load gate and router hooks | inline in `Base.astro`'s `<head>`              | once per full load; listens to the router's events after that        |
 | `field.js`                 | inlined after `canvas.field` (`?raw`, `set:html`) | before the first paint, once per full load                           |
-| `scroll.ts`, `buttons.ts`  | bundled module, imported in `Base.astro`       | once per full load; listens to the router's events after that        |
+| `scroll.ts`, `buttons.ts`, `finale.ts` | bundled module, imported in `Base.astro` | once per full load; listens to the router's events after that        |
 
 Module scripts don't run again on client-side navigations. Anything that needs
 to happen per page listens to `astro:before-preparation`,
@@ -128,6 +130,37 @@ events, `matchMedia` changes, `visibilitychange`. A timer is acceptable only
 for a deadline or a cadence that has no event, with a comment saying why. The
 site has one: `buttons.ts` holds a pressed border long enough to finish
 (800ms).
+
+## The hunt's end
+
+`field.js` and `finale.ts` share the floor through the field's canvas, since
+the field's script is inlined and can't be imported:
+
+- When the last hint is found, `field.js` dispatches `hunt:end` on the canvas,
+  with where the button goes (over astra, the hint's last word), and keeps it
+  on the canvas as `canvas.huntEnd` for a script that wasn't listening yet.
+  It does it again after every layout, since the corner moves. It keeps the
+  find in `localStorage` (`hunt`), and on a later load starts the hunt at its
+  end.
+- `canvas.floor()` gives the floor as it is: its grid, every cell's
+  character and its glow. `canvas.hush(true)` takes the field back to paper
+  and stops it following the pointer while the end plays; `hush(false)`
+  lets it follow the pointer again. On the way back the end hands each of
+  the floor's characters back as it lands, `canvas.glow(cells, level)`, and
+  the field fades them as it fades the pointer's trail. The end draws a
+  landed character one frame more and the field draws it from the next, so
+  there's never a frame with neither.
+
+`finale.ts` puts the button over astra. Pressed, it reads every letter on screen (each one's place, font
+and color, through a `Range`) and every cell of the floor, draws them on a
+canvas over everything exactly as they are, and in that same frame hides the
+page (`:root[data-finale]`) and shows the new screen, laid out but unseen
+(`[data-build]`). Then it plays the motion: Tahara's intro, ported to a 2D
+canvas, glyphs copied from an atlas so thousands of characters draw at 60fps.
+The page's letters pour into the new screen's letters, and the floor into its
+frame, whose line the canvas draws until the CSS border takes over. Back
+plays it the other way, from the new screen's letters and frame to the page's
+letters and the whole floor. A navigation, or a new size, ends it at once.
 
 ## Phones
 

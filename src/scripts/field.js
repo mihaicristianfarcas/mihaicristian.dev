@@ -5,6 +5,11 @@
    and a few things are hidden in it to find: lines of Seneca, formulas
    from computer science, and a hunt round the screen's corners.
 
+   The hunt's end is src/scripts/finale.ts: when the last hint is found,
+   this says so ("hunt:end" on the canvas), and the canvas lends it the
+   floor (canvas.floor()), goes quiet while it plays (canvas.hush()), and
+   takes the floor back as it lands on the way back (canvas.glow()).
+
    Inlined at the top of <body> by Base.astro, right after its canvas. The
    canvas persists across navigations (transition:persist), and so does this
    script's state; on a later page the script finds it running and stops.
@@ -75,7 +80,9 @@
 	   the last. Within REACH_CORNER px of a corner counts as there, but
 	   only once the hint that sends you there has been found: FOUND of its
 	   letters lit to at least LIT of the glow. So no hint shows before the
-	   ones before it have been read. */
+	   ones before it have been read. In the last hint, LINK is a button
+	   that ends the hunt (src/scripts/finale.ts). Once it's been found the
+	   browser remembers (FOUND_KEY), and the hunt starts at its end. */
 	const HUNT = [
 		[null, "psst. go to the top left corner."],
 		["top left", "good. now the bottom right."],
@@ -83,6 +90,8 @@
 		["top right", "last one: the bottom left."],
 		["bottom left", "every corner. per aspera ad astra."],
 	];
+	const LINK = "astra";
+	const FOUND_KEY = "hunt";
 	const REACH_CORNER = 90;
 	const FOUND = 0.5;
 	const LIT = 0.35;
@@ -220,9 +229,18 @@
 	   it to count as found. */
 	let step = 0;
 	let hint = null;
+	let hintLines = [];
 	let letters = new Set();
 	const uncovered = new Set();
 	let found = false;
+	try {
+		if (localStorage.getItem(FOUND_KEY)) {
+			step = HUNT.length - 1;
+			found = true;
+		}
+	} catch {}
+	/* Whether the end has been announced for this layout. */
+	let announced = false;
 	/* Write the hunt's hint for this step: the first anywhere, the rest in
 	   the corner just reached. Written again on a new layout, it stays
 	   found if it was. */
@@ -232,6 +250,7 @@
 		if (!corner) hint = hide(text);
 		else {
 			const lines = wrap(text, 28);
+			hintLines = lines;
 			const w = Math.max(...lines.map((l) => l.length)) + 2;
 			const h = lines.length + 2;
 			const r = corner.startsWith("top") ? 1 : Math.max(0, seen - h - 1);
@@ -246,6 +265,29 @@
 				const i = (hint.r + y) * cols + hint.c + x;
 				if (glyphs[i]) letters.add(i);
 			}
+	};
+	/* Say the hunt is over, and where LINK is in the last hint, for the
+	   button over it. Again on every layout, since the corner moves. */
+	const announce = () => {
+		if (announced || !hint || HUNT[step + 1] || !found) return;
+		announced = true;
+		try {
+			localStorage.setItem(FOUND_KEY, "1");
+		} catch {}
+		const line = hintLines.findIndex((l) => l.includes(LINK));
+		if (line < 0) return;
+		const col = hintLines[line].indexOf(LINK);
+		/* Kept on the canvas too, for the end's script, which may not be
+		   listening yet on a load where the hunt starts at its end. */
+		canvas.huntEnd = {
+			x: ((hint.c + 1 + col) * cw) / dpr,
+			y: ((hint.r + 1 + line) * ch) / dpr,
+			w: (LINK.length * cw) / dpr,
+			h: ch / dpr,
+		};
+		canvas.dispatchEvent(
+			new CustomEvent("hunt:end", { bubbles: true, detail: canvas.huntEnd }),
+		);
 	};
 	const near = (corner, x, y) =>
 		(corner.startsWith("top") ? y : innerHeight - y) < REACH_CORNER &&
@@ -309,6 +351,7 @@
 		for (const formula of pick(FORMULA_LIST, FORMULAS)) hide(formula);
 		for (const i of corners) taken[i] = 0;
 		hint = null;
+		announced = false;
 		writeHint();
 
 		const count = Math.round(n / WORDS);
@@ -326,6 +369,7 @@
 
 		sizeEdges();
 		paint();
+		announce();
 	};
 
 	const sizeEdges = () => {
@@ -381,6 +425,7 @@
 				if (!found && f >= LIT && letters.has(i)) {
 					uncovered.add(i);
 					found = uncovered.size >= letters.size * FOUND;
+					if (found) announce();
 				}
 				if (glyphs[i] && f > heat[i]) {
 					heat[i] = f;
@@ -455,11 +500,40 @@
 		else last = 0;
 	}
 
+	/* While the hunt's end plays, the field is quiet: it goes back to paper
+	   and follows no pointer, since the end draws the floor itself. On its
+	   way back the end hands the floor's characters back as they land
+	   (glow), lit to `level`, and the field fades them as it fades the
+	   pointer's trail, quiet or not. */
+	let hushed = false;
+	canvas.hush = (on) => {
+		if (on === hushed) return;
+		hushed = on;
+		pointer = null;
+		trail = null;
+		if (!on) return;
+		for (const i of warm) heat[i] = 0;
+		warm.clear();
+		paint();
+	};
+	canvas.glow = (cells, level) => {
+		for (const i of cells) {
+			if (!glyphs[i] || heat[i] >= level) continue;
+			heat[i] = level;
+			warm.add(i);
+		}
+		/* Fading from now, not from when it last drew. */
+		if (!frameId) last = 0;
+		kick();
+	};
+	/* The floor as it is, for the end to build from. */
+	canvas.floor = () => ({ cols, seen, cw, ch, dpr, glyphs, heat, taken });
+
 	/* Only a mouse or a pen shows the field: a finger is scrolling. */
 	addEventListener(
 		"pointermove",
 		(event) => {
-			if (event.pointerType === "touch") return;
+			if (event.pointerType === "touch" || hushed) return;
 			pointer = { x: event.clientX, y: event.clientY };
 			/* The hunt goes on when the pointer reaches the corner it's
 			   been sent to, once it's found the hint that sent it. */

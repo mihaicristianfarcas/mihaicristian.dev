@@ -304,7 +304,8 @@ It must never get in the way of reading.
     four (`HUNT`). A corner only answers once the hint that sends you there
     has been found, half its letters lit (`FOUND`, `LIT`), so no step shows
     before the ones before it, however the pointer wanders. The corners are
-    kept clear of everything else for it.
+    kept clear of everything else for it. The last hint's last word is the
+    way to its end (see below).
 - The knobs are the constants at the top of `field.js`: `GLYPHS`,
   `WORD_LIST`, `WORDS`, `PAD`, `EASE`, `QUOTES`, `FORMULAS`,
   `FORMULA_LIST`, `HUNT`, `FOUND`, `LIT`, `REACH` and `COOL`. Keep the colors in the tokens,
@@ -315,6 +316,43 @@ It must never get in the way of reading.
 - It costs nothing at rest. Only the cells the pointer warms are drawn,
   frames run only while their warmth fades, and with nothing moving,
   nothing runs.
+
+## The hunt's end
+
+The one place where something on the site is built out of characters, from
+`src/scripts/finale.ts`, after Tahara's intro. Its rule is Tahara's: **build,
+never fade.** Things appear by being built from characters that travel to
+them, and go by coming apart into characters that travel away.
+
+- The last hint, "every corner. per aspera ad astra.", ends on its button:
+  the word **astra** (`.hunt-end`), a button over the field's own letters,
+  with none of its own. It shows only as the field does, under the pointer,
+  and grows a button's corners there. From the keys it shows its word in the
+  glow. Without a pointer that hovers there's no field to find it in, so it
+  isn't there.
+- Finding it is kept in the browser (`localStorage`), so on a later visit the
+  hunt starts at its end, the button already there.
+- Pressed, every character on the screen leaves as it is, in a wave from the
+  button: the page's letters, in their own colors, and the whole floor. They
+  pour into a new screen (`.finale`): the page's letters into its text,
+  letter by letter in reading order, and the floor into a frame round the
+  screen, a button's whole border (`--accent-line`) a margin (`--gutter`) in
+  from its edges. Each letter appears under its characters once they've all
+  landed, and they melt into it. The frame draws from two opposite corners
+  round to the other two, as a button's border does, the characters landing
+  just ahead of the line; once it's closed the border takes over on the
+  same pixels.
+- The screen is a title and what's under it, then a row of buttons, Email
+  and Back, an entry's blocks apart.
+- Back plays it the other way: the frame draws back into its corners, its
+  characters leaving as it uncovers them, the screen comes apart, and the
+  page is built again from its characters, with the whole floor built back
+  as it was.
+- Pictures on the page fade, the one thing that does: they aren't characters.
+- Any key, wheel or press while it plays plays the rest four times as fast.
+  Under reduced motion nothing travels: each screen is there at once.
+- `button.btn` is a link's button in a `<button>`: it takes nothing of its
+  own from the browser.
 
 ## Scrolling
 
