@@ -30,15 +30,18 @@
 
 	/* The floor: a character in every cell round the page, and none over
 	   the middle of the screen, where the page is read. The middle is an
-	   ellipse PAD of the screen's shorter side in from every edge; the floor
-	   comes in over its outer part, from EASE of its radius out, so it has
-	   no hard edge. On a phone, where the text fills the screen's width, the
-	   ellipse is never narrower than the text. Which character is left to
+	   ellipse PAD of the screen's shorter side in from every edge, squared
+	   off a little toward the corners by POWER (2 is a plain ellipse, more
+	   is nearer a rectangle), so it clears a page of text, which has corners.
+	   The floor comes in over its outer part, from EASE of its radius out, so
+	   it has no hard edge. On a phone, where the text fills the screen's
+	   width, the ellipse is never narrower than the text. Which character is left to
 	   chance, so no run of them lines up into a rule; the ones listed twice
 	   come up twice as often. */
 	const GLYPHS = "..::+*/\\|=-#%<>^~0101xyzxyz{}[]();$@&?!";
-	const PAD = 0.1;
-	const EASE = 0.75;
+	const PAD = 0.06;
+	const POWER = 3;
+	const EASE = 0.85;
 	/* Words, one for about every WORDS cells of floor, each with a space
 	   either side so it reads as one: what I work with, models on one side
 	   and how a product feels on the other, the Stoics' and the Greeks'
@@ -336,7 +339,8 @@
 		for (let i = 0; i < n; i++) {
 			const x = (((i % cols) + 0.5) * cw) / dpr - width / 2;
 			const y = ((Math.floor(i / cols) + 0.5) * ch) / dpr - height / 2;
-			density[i] = ease((Math.hypot(x / rx, y / ry) - EASE) / (1 - EASE));
+			const out = (Math.abs(x / rx) ** POWER + Math.abs(y / ry) ** POWER) ** (1 / POWER);
+			density[i] = ease((out - EASE) / (1 - EASE));
 			glyphs[i] = floor(i);
 		}
 

@@ -306,10 +306,11 @@ It must never get in the way of reading.
 
 - **It's a floor of characters round the page.** Every cell holds one,
   except in an ellipse over the middle of the screen, inset from every edge
-  by 10% of the screen's shorter side (`PAD`), which holds none. The floor
-  comes in over the ellipse's outer quarter (from `EASE` of its radius), so
-  the ellipse has no hard edge. On a phone, where the text fills the width,
-  the ellipse is never narrower than the text column (`--page-width` less
+  by 6% of the screen's shorter side (`PAD`), which holds none. It's squared
+  off a little toward the corners (`POWER`), so it clears the homepage's
+  centered story, which has corners where an ellipse doesn't. The floor comes
+  in over its outer part (from `EASE` of its radius), so it has no hard edge.
+  On a phone, where the text fills the width, the ellipse is never narrower than the text column (`--page-width` less
   `--gutter`).
 - **Only the pointer shows it.** At rest every character is the paper's
   color, so nothing is drawn. Under a mouse or a pen, the characters within
@@ -339,7 +340,7 @@ It must never get in the way of reading.
     kept clear of everything else for it. The last hint's last word is the
     way to its end (see below).
 - The knobs are the constants at the top of `field.js`: `GLYPHS`,
-  `WORD_LIST`, `WORDS`, `PAD`, `EASE`, `QUOTES`, `FORMULAS`,
+  `WORD_LIST`, `WORDS`, `PAD`, `POWER`, `EASE`, `QUOTES`, `FORMULAS`,
   `FORMULA_LIST`, `HUNT`, `FOUND`, `LIT`, `REACH` and `COOL`. Keep the colors in the tokens,
   not in the script, which reads them.
 - **Keep it quiet.** Before you raise `--field-glow` or the reach, or let
