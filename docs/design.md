@@ -290,11 +290,11 @@ takes 500 while the summary, description and date stay regular.
 - `.preview`: a project's picture over its link in the story, while the
   pointer or the keys' focus is on the link (`src/scripts/previews.ts`). The
   same picture as its row on the projects page (`ProjectThumb.astro`), and as
-  wide, on a card of paper with a hairline round it. It sits three
+  wide, on a card of paper with a button's whole border round it, square like
+  one, and drawn from its two corners as a pressed button's is. It sits three
   quarters of a line from the link's middle, so it hides the next line whole
   instead of cutting through it, and goes under the link where there's no room
-  above. It grows a little out of the link as it fades in. A new project link
-  in `home.mdx` gets one by itself. Without a pointer that hovers there are
+  above. A new project link in `home.mdx` gets one by itself. Without a pointer that hovers there are
   none, and their pictures aren't downloaded.
 - A project's post is told like the homepage: in the first person, plainly,
   starting from the problem or the wish behind it, then what it does for

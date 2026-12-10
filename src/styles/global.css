@@ -1086,43 +1086,62 @@ main {
 
 /* ---- a project's picture, over its link on the homepage ---- */
 
-/* Put by its link by src/scripts/previews.ts. A card of paper, so it stands
-   off the text it covers, with the picture's corners inside its own. The
-   pointer goes through it, so it's never in the way of the text. */
+/* Put by its link by src/scripts/previews.ts. A card of paper with a
+   button's whole border, square like one, so it stands off the text it
+   covers. The border draws round from two corners as it fades in, as a
+   pressed button's does, with the strokes of a button in running text (see
+   .prose .btn). The pointer goes through it, so it's never in the way of
+   the text. */
 .story {
 	position: relative;
 }
 
 .preview {
+	--stroke: linear-gradient(var(--accent-line), var(--accent-line));
 	position: absolute;
 	top: 0;
 	left: 0;
 	/* As on the projects page. */
 	width: var(--col);
-	padding: calc(var(--radius) - var(--radius-small));
-	background: var(--paper);
-	border: 1px solid var(--rule);
-	border-radius: var(--radius);
+	padding: var(--radius-small);
+	background:
+		var(--stroke) left top / var(--corner-x) 1px no-repeat,
+		var(--stroke) left top / 1px var(--corner-y) no-repeat,
+		var(--stroke) right bottom / var(--corner-x) 1px no-repeat,
+		var(--stroke) right bottom / 1px var(--corner-y) no-repeat,
+		var(--paper);
 	pointer-events: none;
 	opacity: 0;
 	visibility: hidden;
-	transform: scale(0.96);
 	/* It comes and goes with the link's corners, in their time and on their
 	   curve (see .btn), so the two move as one. Hidden once it's faded. */
 	transition:
+		--corner-x 300ms var(--ease-out),
+		--corner-y 300ms var(--ease-out),
 		opacity 300ms var(--ease-out),
-		transform 300ms var(--ease-out),
 		visibility 0s linear 300ms;
 }
 
 .preview[data-open] {
+	--corner-x: 100%;
+	--corner-y: 100%;
 	opacity: 1;
 	visibility: visible;
-	transform: none;
 	transition:
+		--corner-x 550ms var(--ease-out),
+		--corner-y 550ms var(--ease-out),
 		opacity 300ms var(--ease-out),
-		transform 300ms var(--ease-out),
 		visibility 0s;
+}
+
+/* Inside the card's border the picture needs neither corners nor a hairline
+   of its own. */
+.preview .thumb {
+	border-radius: 0;
+}
+
+.preview .thumb::after {
+	content: none;
 }
 
 /* No pointer to hover with, so no pictures (see ProjectThumb.astro). */
@@ -1372,7 +1391,6 @@ main {
 
 	.preview,
 	.preview[data-open] {
-		transform: none;
 		transition: none;
 	}
 

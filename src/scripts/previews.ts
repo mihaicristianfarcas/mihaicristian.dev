@@ -44,11 +44,8 @@ function show(link: HTMLAnchorElement, y?: number) {
 
 	const middle = box.left + box.width / 2 - page.left;
 	const left = Math.max(0, Math.min(middle - width / 2, page.width - width));
-	const above = over >= fade;
 	preview.style.left = `${left}px`;
-	preview.style.top = `${(above ? over : under) - page.top}px`;
-	/* It grows from the link. */
-	preview.style.transformOrigin = `${middle - left}px ${above ? "100%" : "0%"}`;
+	preview.style.top = `${(over >= fade ? over : under) - page.top}px`;
 	preview.dataset.open = "";
 	shown = preview;
 }
