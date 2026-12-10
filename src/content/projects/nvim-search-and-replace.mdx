@@ -25,12 +25,13 @@ shots:
     caption: Marking a range of matches in visual mode, with the change previewed on the right.
 ---
 
-Search and replace across a project never had tooling I fully trusted: read a
-quickfix list like a compiler dump, or fire a `sed` command blind and hope. This
-one shows a before and after for every match while results are still streaming
-in, lets you pick the ones you want, and keeps an undo history that survives a
-restart. Before it writes, it checks each match is still there, so a stale
-result can't corrupt a file.
+I never fully trusted search and replace across a project. Either you read a quickfix
+list like a compiler dump, or you fire a `sed` command blind and hope.
 
-I built it because I wanted it, and I use it every day. Other people found it
-and use it too.
+So I wrote a plugin that shows a before and after for every match, while the results are
+still streaming in. I pick the ones I want. If I change my mind, the undo history is
+still there, even after a restart. And before it writes, it checks that each match is
+still where it was, so a stale result can't corrupt a file.
+
+I built it because I wanted it, and I use it every day. Then other people found it, and
+now they use it too.

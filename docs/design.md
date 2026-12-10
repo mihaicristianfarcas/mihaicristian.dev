@@ -282,6 +282,9 @@ takes 500 while the summary, description and date stay regular.
   I've come, and a little about me. It shows that I care about the details
   instead of saying so. Where I've worked is part of it, not a
   page of its own.
+- A project's post is told like the homepage: in the first person, plainly,
+  starting from the problem or the wish behind it, then what it does for
+  someone, and only then how it's built. Figures stay exact.
 - `.shot`, `.frame`, `figcaption`: a screenshot or recording, with its caption
   a space under it (`src/components/Shot.astro`).
 - `.cta`: a row of buttons, a line apart when it wraps. `.pager`: previous

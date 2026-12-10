@@ -25,12 +25,17 @@ shots:
     caption: What it costs, measured on a laptop and an edge device.
 ---
 
-Traffic recorded today can be decrypted in ten years, once quantum computers
-catch up. My BSc thesis closes that window for WireGuard. It adds ML-KEM-768,
-the FIPS 203 standard, alongside the X25519 handshake already there, so an
-attacker has to break both, and switching early can't cost you the security
-you had.
+I was using Tailscale, which is built on WireGuard, and I got curious about what's
+underneath. It ended up as my BSc thesis.
 
-It costs about 97 µs per handshake on an Apple M4 and 331 µs on a Raspberry
-Pi 5. Both messages still fit in a single packet, and throughput doesn't
-change.
+The problem is that traffic recorded today can be decrypted in ten years, once quantum
+computers catch up. So I added ML-KEM-768, the post-quantum standard in FIPS 203, next
+to the X25519 handshake WireGuard already has. An attacker has to break both. Switching
+early can't cost you the security you had.
+
+It does cost something: about 97 µs per handshake on an Apple M4, and 331 µs on a
+Raspberry Pi 5. Both messages still fit in a single packet, though, and throughput
+doesn't change.
+
+It didn't stop at the thesis. [Helio](/projects/helio/), my streaming app, sends every
+packet through it.

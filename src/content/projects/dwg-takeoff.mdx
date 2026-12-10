@@ -21,15 +21,15 @@ shots:
     caption: "The catalogue the AI chooses from: everything measurable in the drawing, numbered and already measured, and named from its legend, layers and texts."
 ---
 
-Before a construction job can be priced, someone measures its drawings: square
-metres of paving, metres of curb, how many trees. DWG Takeoff takes that request
-in plain words and returns quantities you can check entity by entity. Every
-number comes with its formula, the AutoCAD handles of what was measured, what
-was counted once instead of twice and why, and the geometry highlighted on the
-plan.
+Before anyone can price a construction job, someone has to measure its drawings:
+square metres of paving, metres of curb, how many trees. With this you just ask, in
+plain words, and get numbers you can check.
 
-The AI never produces a number. A deterministic step first breaks the drawing
-into a numbered catalogue of everything measurable. The model only picks the
-entries that answer the request and the factors that apply, a geometry engine
-does the measuring, and the model reviews the result before it's shown. On the
-demo drawing, all eight quantities come back exact, in about 40 seconds.
+I built it so that the AI never produces a number. First, plain code breaks the
+drawing into a numbered catalogue of everything that can be measured. The model only
+picks the entries that answer you, and the factors that apply. A geometry engine does
+the measuring, and the model reviews the result before you see it.
+
+Every number comes with its formula, what was counted once instead of twice and why,
+and the exact shapes it was measured on, highlighted on the plan. On the demo drawing,
+all eight quantities come back exact. It takes about 40 seconds.
