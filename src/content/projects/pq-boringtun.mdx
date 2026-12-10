@@ -15,6 +15,8 @@ links:
     newTab: true
   - label: Source on GitHub
     href: https://github.com/mihaicristianfarcas/pq-boringtun
+thumb: ../../assets/projects/pq-boringtun-og.png
+thumbDark: ../../assets/projects/pq-boringtun-og-dark.png
 shots:
   - src: ../../assets/projects/pq-boringtun-hybrid-handshake.png
     alt: "Sequence diagram of the hybrid handshake. The initiator generates ephemeral X25519 and ML-KEM-768 keys and sends the handshake initiation with the 1,184-byte ML-KEM encapsulation key. The responder encapsulates against it and replies with the 1,088-byte ciphertext; the initiator decapsulates. Both sides feed the four X25519 shared secrets and the ML-KEM secret through sequential HMAC-BLAKE2s into the session key, which stays secure if either X25519 or ML-KEM remains unbroken."

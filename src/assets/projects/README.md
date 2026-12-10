@@ -54,11 +54,14 @@ thumb: ../../assets/projects/atlas-og.png
 thumbDark: ../../assets/projects/atlas-og-dark.png   # optional
 ```
 
-Use the card from the project's own site (its `og:image`) where it has one.
-Where it has none, make one at 1200×630, rendered at 2× in a headless browser:
-the project's name, its headline and a line under it in the site's own font
-and colors on the left, and the product on the right, the way
-`supernova-og.png` and `blueplan-og.png` were made. Any other picture is
+Use the card from the project's own site (its `og:image`) where it has one that
+still reads at 240px wide, the size of a row's thumbnail. Where it doesn't, make
+one at 1200×630, rendered at 2× in a headless browser, from the real thing and
+never a made-up picture of it: `supernova-og.png` is its site's hero in dark
+mode, `atlas-og.png` and `dwg-takeoff-og.png` a headline over the app itself,
+`blueplan-og.png` the studio's name over the house its site builds, and
+`pq-boringtun-og.png` its handshake's two messages, to scale. Keep it to a few
+big things, as small type is lost at a thumbnail's size. Any other picture is
 cropped from the center to the card's shape.
 
 The same picture is the project's card where a link to its page is shared
