@@ -392,6 +392,9 @@ them, and go by coming apart into characters that travel away.
   page is built again from its characters, with the whole floor built back
   as it was.
 - Pictures on the page fade, the one thing that does: they aren't characters.
+  It's the picture's own frame that fades, corners and hairline included. On
+  the way out they go at once. On the way back each comes in slowly, one after
+  another, while the text beside it is built, so none of them flashes.
 - Any key, wheel or press while it plays plays the rest four times as fast.
   Under reduced motion nothing travels: each screen is there at once.
 - `button.btn` is a link's button in a `<button>`: it takes nothing of its

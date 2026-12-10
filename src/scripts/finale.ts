@@ -347,8 +347,10 @@ type Point = {
    the field fades it as it fades its own, rather than melting into
    something. */
 type Group = { reveal: number; show?: () => void; cool?: boolean };
-/* A picture on the page, drawn on the canvas while it goes or comes. */
-type Picture = { el: CanvasImageSource; rect: DOMRect; out: boolean };
+/* A picture on the page, in its frame, which fades from `t0` over `dur`,
+   away (`out`) or in. It's the page's own element that fades, not a copy of
+   it on the canvas, so its corners and its hairline come and go with it. */
+type Picture = { el: HTMLElement; t0: number; dur: number; out: boolean };
 /* The frame's line, drawing round from two corners as a button's border
    does (`grow`), or drawing back into them. */
 type Line = { rect: DOMRect; t0: number; dur: number; grow: boolean };
@@ -357,6 +359,7 @@ const GO = 700; // the letters' arrival is timed from here
 const WAVE = 500; // how long the wave takes to cross the screen
 const MELT = 170; // how long landed characters take to melt into a letter
 const BACK = 1.5; // how much quicker Back plays than the way in
+const FADE = 1300; // how long a picture takes to come in on Back
 const FLOOR_GLOW = 0.6; // how lit the floor's characters land on Back
 const BUDGET = 18000; // characters in flight at most
 
@@ -542,6 +545,7 @@ function plan(
 	}
 	for (const p of points) if (p.reveal) end = Math.max(end, p.reveal + MELT);
 	for (const [t] of events) end = Math.max(end, t);
+	for (const p of pictures) end = Math.max(end, p.t0 + p.dur);
 	events.sort((a, b) => a[0] - b[0]);
 
 	/* Pair the sources with the points along the curve. Where there are
@@ -660,13 +664,11 @@ function draw(m: Motion, Te: number, fr: number) {
 	ctx.setTransform(1, 0, 0, 1, 0, 0);
 	ctx.clearRect(0, 0, canvas.width, canvas.height);
 	for (const p of m.pictures) {
-		const a = p.out ? 1 - smooth(0, GO * 0.8, Te) : smooth(m.end - 500, m.end - 120, Te);
-		if (a <= 0.004) continue;
-		ctx.globalAlpha = a;
-		const r = p.rect;
-		try {
-			ctx.drawImage(p.el, r.left * dpr, r.top * dpr, r.width * dpr, r.height * dpr);
-		} catch {}
+		const a = smooth(p.t0, p.t0 + p.dur, Te);
+		/* Visible on its own account, in a page that's hidden, and at its own
+		   opacity once the text beside it shows the row they're in. */
+		p.el.style.visibility = "visible";
+		p.el.style.opacity = `${p.out ? 1 - a : a}`;
 	}
 	if (m.line) drawLine(m.line, Te);
 	const FA = Math.min(innerWidth, innerHeight) * 0.13;
@@ -784,6 +786,10 @@ function finish() {
 	for (const [, fn] of m.events) fn();
 	ctx.setTransform(1, 0, 0, 1, 0, 0);
 	ctx.clearRect(0, 0, canvas.width, canvas.height);
+	for (const { el } of m.pictures) {
+		el.style.removeProperty("visibility");
+		el.style.removeProperty("opacity");
+	}
 	m.done();
 }
 
@@ -908,12 +914,21 @@ const muted = () => {
 const BLOCKS = "h1, h2, h3, p, li, dt, dd, figcaption, blockquote, td, th, .btn, time";
 
 /* The page's pictures, but for the ones its links show under the pointer
-   (.preview), which are on the page all along without being seen. */
-const picturesIn = (scope: Element, out: boolean): Picture[] =>
-	[...scope.querySelectorAll<HTMLImageElement | HTMLVideoElement>("img, video")]
+   (.preview), which are on the page all along without being seen. All of
+   them go at once. They come in one after another, as the wave from
+   `origin` reaches them, while the text beside them is built. */
+const picturesIn = (scope: Element, origin: { x: number; y: number }, out: boolean): Picture[] =>
+	[...scope.querySelectorAll("img, video")]
 		.filter((el) => !el.closest(".preview"))
-		.map((el) => ({ el, rect: el.getBoundingClientRect(), out }))
-		.filter((p) => inView(p.rect) && p.el.checkVisibility());
+		.map((el) => el.closest<HTMLElement>(".thumb, .frame") ?? (el as HTMLElement))
+		.filter((el) => inView(el.getBoundingClientRect()) && el.checkVisibility())
+		.map((el) => {
+			const { x, y } = middle(el);
+			const wake = (WAVE * Math.hypot(x - origin.x, y - origin.y)) / far();
+			return out
+				? { el, t0: 0, dur: GO * 0.8, out }
+				: { el, t0: GO + wake, dur: FADE, out };
+		});
 
 let open = false;
 const button = () => document.querySelector<HTMLButtonElement>(".hunt-end");
@@ -964,7 +979,7 @@ function enter() {
 	/* Measured before the swap: what's on screen now, and the new screen
 	   laid out, unseen, where it will be. */
 	const from = itemsIn(shell, BLOCKS, tone);
-	const pictures = picturesIn(shell, true);
+	const pictures = picturesIn(shell, o, true);
 	const floor = floorCells(o, 0.6);
 	f.hidden = false;
 	const to = itemsIn(f, "[data-part]", tone);
@@ -1064,7 +1079,7 @@ function leave(instant = false) {
 	   for the field to fade as it fades where the pointer's been. Once
 	   they're all in, the field follows the pointer again. */
 	const to = itemsIn(shell, BLOCKS, tone);
-	const pictures = picturesIn(shell, false);
+	const pictures = picturesIn(shell, o, false);
 	const Df = durFor(innerWidth, innerHeight);
 	const cells = floorCells(o, 0);
 	const floor: Point[] = cells.map((c) => ({
