@@ -821,8 +821,8 @@ main {
 		padding-block: calc(var(--line) * 2);
 	}
 
-	/* Except the homepage's, all on one screen here. */
-	main:has(.story) .to-top {
+	/* The side stays in view here, so there's nothing to go back up to. */
+	.to-top {
 		display: none;
 	}
 }
