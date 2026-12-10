@@ -36,8 +36,11 @@ to the X25519 handshake WireGuard already has. An attacker has to break both. Sw
 early can't cost you the security you had.
 
 It does cost something: about 97 µs per handshake on an Apple M4, and 331 µs on a
-Raspberry Pi 5. Both messages still fit in a single packet, though, and throughput
-doesn't change.
+Raspberry Pi 5. The two handshake messages also grow, from 148 and 92 bytes to 1,332
+and 1,180. That still fits a normal 1,500-byte packet, but once a path's MTU drops
+below about 1,360, the first message gets split into fragments, which some networks
+throw away. Throughput doesn't change.
 
 It didn't stop at the thesis. [Helio](/projects/helio/), my streaming app, sends every
-packet through it.
+packet through it, on a branch where I solved the fragmentation too: the handshake
+splits its own messages into pieces that fit the path, so the network never has to.
