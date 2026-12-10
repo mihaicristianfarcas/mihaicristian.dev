@@ -343,9 +343,7 @@ const schema = {
         /* Where the side heads the page and scrolls away with it, a page
            with a heading of its own, every page but the homepage, which the
            side heads, comes in at its content, not under the side, which is
-           one scroll up. The hairline over the content goes just out of
-           view, so the first line is as far from the top as it was from the
-           hairline. The router has just put the page at its top, and the
+           one scroll up. The router has just put the page at its top, and the
            cross-fade hasn't taken its picture of it yet. Not on the way back
            or forward, which keeps its place, nor to a link with a fragment,
            which goes there. */
@@ -358,9 +356,9 @@ const schema = {
           const side = document.querySelector(".side");
           if (!pastSide || !main.querySelector("h1")) return;
           if (getComputedStyle(side).position === "sticky") return;
-          /* Rounded up: the browser rounds a scroll down, which would leave
-             a sliver of the hairline at the top. */
-          const top = main.getBoundingClientRect().top + scrollY + main.clientTop;
+          /* Rounded up: the browser rounds a scroll down, which would stop
+             a hair short of the page. */
+          const top = main.getBoundingClientRect().top + scrollY;
           scrollTo({ top: Math.ceil(top), behavior: "instant" });
         });
 

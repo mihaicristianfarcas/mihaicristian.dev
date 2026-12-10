@@ -664,23 +664,23 @@ button.hunt-end:focus-visible {
 	gap: var(--space-paragraph) var(--space-inline);
 }
 
-/* The page, under a hairline, as far from the bottom as the side is from
-   the top. */
+/* The page, a block under the side, and as far from the bottom as the side
+   is from the top. The space is the page's own, above its first line, since
+   a sub-page opens scrolled to its top (see Base.astro), where its title
+   has to be clear of the fade at the edge. */
 main {
-	margin-top: var(--space-block);
 	padding-block: var(--space-block) var(--corner);
-	border-top: 1px solid var(--rule);
 }
 
 /* On narrower screens the side heads the page, and a sub-page opens
    scrolled just past it (see Base.astro). A short page, such as a brief
    post, would otherwise stop short of that scroll, clamping halfway through the
-   side and shifting into place on arrival; a viewport's height plus 2px
-   (the 1px hairline and subpixel ceiling rounding) lets every sub-page
-   scroll past the side cleanly. */
+   side and shifting into place on arrival; a viewport's height plus 1px
+   (the scroll is rounded up) lets every sub-page scroll past the side
+   cleanly. */
 @media (max-width: 989px) {
 	main:has(h1) {
-		min-height: calc(100dvh + 2px);
+		min-height: calc(100dvh + 1px);
 	}
 }
 
@@ -808,9 +808,7 @@ main {
 	}
 
 	main {
-		margin: 0;
 		padding: var(--top) 0 var(--top) var(--space-column);
-		border: 0;
 	}
 
 	/* The homepage's story, centered beside the side, so it's all there at
@@ -823,8 +821,8 @@ main {
 		padding-block: calc(var(--line) * 2);
 	}
 
-	/* The side stays in view here, so there's nothing to go back up to. */
-	.to-top {
+	/* Except the homepage's, all on one screen here. */
+	main:has(.story) .to-top {
 		display: none;
 	}
 }

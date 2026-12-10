@@ -304,8 +304,9 @@ takes 500 while the summary, description and date stay regular.
 - `.cta`: a row of buttons, a line apart when it wraps. `.pager`: previous
   and next, each a label a line over its title. `.to-top`: the way back up
   where the side scrolls away.
-- On narrower screens (`max-width: 989px`), `main:has(h1)` takes a
-  `min-height` of `calc(100dvh + 2px)` so short sub-pages, like a brief post, can
+- On narrower screens (`max-width: 989px`), the side heads the page, a block
+  above it, with no line between them. There, `main:has(h1)` takes a
+  `min-height` of `calc(100dvh + 1px)` so short sub-pages, like a brief post, can
   scroll cleanly past `.side` on arrival without clamping halfway through it.
 
 ## The field
