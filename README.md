@@ -33,7 +33,7 @@ src/
   data/         site metadata (site.ts), the quote list (quotes.ts), and queries
   layouts/      Base.astro — the shared <head>, the side, the field, and the load gate
   pages/        index, the 404, /projects, /writing, and the RSS feed
-  scripts/      the background field, smooth scrolling, and the buttons' borders
+  scripts/      the background field, and the buttons' borders
   styles/       global.css — the design tokens and every component
 docs/           the design system and how the site runs
 worker/         the Cloudflare Worker in front of the static files

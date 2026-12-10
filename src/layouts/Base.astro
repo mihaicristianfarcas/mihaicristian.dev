@@ -325,18 +325,16 @@ const schema = {
           };
         });
 
-        /* Back to top glides up (see src/scripts/scroll.ts), unless motion
-           is turned down, and leaves no
-           #top in the address. The router leaves a handled click alone, and
-           without JS the link still goes there itself. Pressed from the
+        /* Back to top leaves no #top in the address. The router leaves a
+           handled click alone, and without JS the link still goes there
+           itself. Pressed from the
            keys, focus goes to the top too, so they carry on from there; a
            tap or a click leaves it, or Safari rings the name. A click from
            the keys is the one with no count. */
         document.addEventListener("click", (event) => {
           if (!event.target.closest?.('a[href="#top"]')) return;
           event.preventDefault();
-          if (window.glideTo) window.glideTo(0);
-          else scrollTo({ top: 0, behavior: "instant" });
+          scrollTo({ top: 0, behavior: "instant" });
           if (event.detail === 0)
             document.querySelector(".side a")?.focus({ preventScroll: true });
         });
@@ -480,7 +478,6 @@ const schema = {
     <meta name="generator" content={Astro.generator} />
     <ClientRouter />
     <script>
-      import "../scripts/scroll";
       import "../scripts/buttons";
       import "../scripts/finale";
     </script>

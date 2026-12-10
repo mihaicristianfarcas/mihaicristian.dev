@@ -63,8 +63,8 @@ These are rules, not preferences.
    `suspend`, the router's `astro:*` events, `matchMedia` changes). A timer is
    allowed only for a deadline or cadence with no event, and its comment says
    why.
-8. **Respect reduced motion.** No fades, no glide and no trail in the field
-   under it. A button's border still shows, at once.
+8. **Respect reduced motion.** No fades and no trail in the field under
+   it. A button's border still shows, at once.
 9. **Keep the field quiet.** At rest it's plain paper, and under the pointer
    it's a soft glow you discover, never something that competes with the
    text it's behind, in either theme.
@@ -112,7 +112,7 @@ These are rules, not preferences.
   together.
 - `field.js` reads `--page-width`, `--gutter`, `--line` and `--text-field` to
   lay out the field. If you rename or restructure those tokens, update it.
-- Don't add `scroll-behavior: smooth` (it fights Lenis) or
+- Scrolling is the browser's own. Don't add smooth scrolling, or
   `overscroll-behavior: none` (it removes the native spring on touch).
 - A `<Shot video>` is matched by file name in `src/assets/projects/`, and a
   missing file fails the build.

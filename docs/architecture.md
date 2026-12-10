@@ -13,7 +13,6 @@ src/
   styles/global.css     the tokens and every component (see docs/design.md)
   scripts/
     field.js            the background field; inlined into <body>, plain JS, no imports
-    scroll.ts           Lenis smooth scrolling, and window.glideTo()
     buttons.ts          the buttons' pressed state, and the side's current section
     finale.ts           the hunt's end: its button, and the screen it opens, built out of characters
   components/
@@ -116,7 +115,7 @@ again on the next page and do nothing (`field.js` checks
 | -------------------------- | ---------------------------------------------- | -------------------------------------------------------------------- |
 | load gate and router hooks | inline in `Base.astro`'s `<head>`              | once per full load; listens to the router's events after that        |
 | `field.js`                 | inlined after `canvas.field` (`?raw`, `set:html`) | before the first paint, once per full load                           |
-| `scroll.ts`, `buttons.ts`, `finale.ts` | bundled module, imported in `Base.astro` | once per full load; listens to the router's events after that        |
+| `buttons.ts`, `finale.ts` | bundled module, imported in `Base.astro` | once per full load; listens to the router's events after that        |
 
 Module scripts don't run again on client-side navigations. Anything that needs
 to happen per page listens to `astro:before-preparation`,

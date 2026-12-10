@@ -162,8 +162,8 @@ How to apply it:
   durations: a button's arms 300ms, its full border 550ms, a page fading in
   400ms, the old page fading out 250ms.
 - Reduced motion turns off every fade and the button transitions (the
-  borders still show, at once), the field's trail (characters show only
-  right under the pointer), and the smooth scrolling.
+  borders still show, at once), and the field's trail (characters show only
+  right under the pointer).
 - Under a finger the button transitions are off too, since there's no hover
   for growing corners to stand for (see the button).
 
@@ -384,12 +384,6 @@ them, and go by coming apart into characters that travel away.
 
 ## Scrolling
 
-`src/scripts/scroll.ts` gives the wheel and the trackpad Lenis's smooth
-scrolling, which eases into the top and bottom of the page instead of stopping
-dead. A finger scrolls natively, with the system's momentum and its spring at
-the ends. Under reduced motion there's no smoothing at all.
-
-- `window.glideTo(top)` glides the page there (Back to top uses it). Without
-  smoothing it doesn't exist, so fall back to `scrollTo`.
-- Don't add `scroll-behavior: smooth` (it fights Lenis) or
-  `overscroll-behavior: none` (it takes away the native spring at the ends).
+The page scrolls as the browser and the system do it, with nothing on top, and
+Back to top jumps there. Don't add smooth scrolling, or
+`overscroll-behavior: none` (it takes away the native spring at the ends).
