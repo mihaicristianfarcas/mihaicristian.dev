@@ -69,8 +69,9 @@ in a clearing of paper that curves round them, and the field's characters
 filling the rest of the right side. As on the page, the clearing's edge
 breaks up into characters and there are gaps in the field. Its words are
 mostly my projects: their names, and what they're made of, with a few of
-the field's own and none of Seneca's lines. If what I do changes, make it
-again.
+the field's own and none of Seneca's lines. `scripts/card.mjs` makes it from
+the site's own name, colors and field, so if what I do changes, run
+`node scripts/card.mjs` again.
 
 ## Shots inside the text
 

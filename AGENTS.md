@@ -20,6 +20,7 @@ bun run build           # to dist/
 bun run preview         # serve dist/
 bun run check           # type-check
 node --test scripts/    # the worker's tests
+node scripts/card.mjs   # the site's card, src/assets/og.png
 ```
 
 If the dev server answers 504 "Outdated Optimize Dep" after a dependency

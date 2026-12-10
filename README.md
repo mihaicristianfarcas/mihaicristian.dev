@@ -21,6 +21,7 @@ Then open http://localhost:4321. Other scripts:
 - `bun run preview` — serve the build locally
 - `bun run check` — type-check the Astro and TypeScript files
 - `node --test scripts/` — test the worker
+- `node scripts/card.mjs` — make the site's card, `src/assets/og.png`
 
 Any recent Node works too if you'd rather use `npm`.
 
