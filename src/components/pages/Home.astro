@@ -1,32 +1,12 @@
 ---
-/* The homepage: a few lines about me. */
+/* The homepage: what I build, for whom, and a little about me, told in
+   src/content/home.mdx. */
 import Base from "../../layouts/Base.astro";
-import { projectPath } from "../../data/projects";
+import { Content as Story } from "../../content/home.mdx";
 ---
 
 <Base>
   <div class="prose">
-    <p>
-      I build AI products end to end, and care as much about how they work and
-      feel as about what the model can do.
-    </p>
-    <p>
-      Lately <a class="btn" href={projectPath("atlas")}>Atlas</a>, cited answers across
-      thousands of technical pages, in daily use at <a
-        class="btn"
-        href={projectPath("blueplan")}>BluePlan</a
-      >; <a
-        class="btn"
-        href={projectPath("asides")}>asides</a
-      >, for pointing at what's wrong on screen and handing it to your coding
-      agent; and <a class="btn" href={projectPath("helio")}>Helio</a>, desktop and game
-      streaming through a post-quantum tunnel.
-    </p>
-    <p>Open source, on the web, and native on macOS, Windows and Linux.</p>
-    <p>
-      Living life thinking about computers, philosophy, history and legends,
-      with a touch of optimism and introspection.
-    </p>
-    <p>Based in Cluj-Napoca, Romania, and open to work.</p>
+    <Story />
   </div>
 </Base>

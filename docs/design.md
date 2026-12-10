@@ -112,7 +112,7 @@ between:**
 | Kind      | Token               | Size, as you see it          | Between                                                                                         |
 | --------- | ------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------- |
 | Line      | `--space-line`      | a line less a capital, 15px  | the lines of one thing: a paragraph's lines (its line height), and lines set as boxes of their own: a project's details, the pager's label and title, a post's date under its description on phones |
-| Under     | `--space-under`     | half a paragraph, 20.5px     | a title or a picture and what's under it: my name and what I do, a page's title and its description or date, a row's title and its summary, an experience entry's name and what it stands for on phones, a picture and its caption |
+| Under     | `--space-under`     | half a paragraph, 20.5px     | a title or a picture and what's under it: my name and what I do, a page's title and its description or date, a row's title and its summary, a picture and its caption |
 | Paragraph | `--space-paragraph` | a blank line, 41px           | the items of anything: paragraphs, a list's rows and entries, the side's groups (its two rows of links among them), a heading and its text |
 | Block     | `--space-block`     | two blank lines, 67px        | the blocks of an entry: lede, cover, text, details; a heading or picture inside the text        |
 | Section   | `--space-section`   | four blank lines, 119px (three, 93px, on phones) | sections: the content under a page's title, the details, the pager, Back to top |
@@ -132,7 +132,7 @@ Horizontal space:
 | `--gutter`       | 22px (18px on phones) | the page's margin from the screen's edge                        |
 
 Derived, not chosen: `--col` is a list's first column, a third of the page, so
-every two-column list (projects, experience, details) starts its second column
+every two-column list (projects, details) starts its second column
 on the same line. `--corner` is the page's margin above its first line and
 below its last. `--page-width` is the page's width, margins included (936px,
 1134px where the side stands beside the page, 1247.4px from 1200px): `.wrap` is that wide, and the
@@ -230,15 +230,15 @@ takes 500 while the summary, description and date stay regular.
 
 ### The side
 
-- `.side`: my name and what I do (`.who`), then the site's sections
-  (`.tabs`) and my profiles (`.cta`), a paragraph apart. It's one set width
-  (`--side-width`, 18.25em, and never wider than the screen), wider than
-  any of its lines so the rows of links below have room to spread, on every
-  screen: beside the page, and over it on narrower screens.
-- The sections and the profiles are two rows of links, each spread evenly
-  across the side's width (`justify-content: space-between`), the first link
-  level with its left edge and the last with its right. The sections are a
-  row beside the page too, so the two rows match.
+- `.side`: my name and what I do (`.who`), then its links (`.tabs`), a
+  paragraph apart. It's one set width (`--side-width`, 18.25em, and never
+  wider than the screen), wider than any of its lines so the links have room
+  to spread, on every screen: beside the page, and over it on narrower
+  screens.
+- The links are one grid, two rows of three, a paragraph apart: the site's
+  sections and my email, then my profiles. The columns are as wide as their
+  links, the first level with the side's left edge and the last ending at its
+  right, and each link starts right under the one above it.
 
 ### Text groups
 
@@ -262,11 +262,9 @@ takes 500 while the summary, description and date stay regular.
   second. The name's capitals line up with the thumbnail's top edge.
 - `.post`: a post row, with its title over its description and the date at
   the end (on phones, a line under the description).
-- `.keys`: entries in two columns, a name and what it stands for, a
-  paragraph apart (experience). On phones the name stacks over what it
-  stands for, a space under it, like a title. `.keys.details` is a project's
-  details, one table with a fact to a line, a line apart, and the names as
-  small labels on the baseline of what they name.
+- `.keys`: a project's details in two columns, a name and what it stands
+  for: one table with a fact to a line, a line apart, and the names as small
+  labels on the baseline of what they name.
 
 ### Pages
 
@@ -275,13 +273,22 @@ takes 500 while the summary, description and date stay regular.
   blocks a block apart.
 - `.prose`: running text, a paragraph between each of its blocks. MDX content
   goes in here, and so do inline `<Shot>`s and `## headings`.
+- The homepage is a `.prose` and nothing else: paragraphs that lead into one
+  another, with no list, title or bigger line. The words are in
+  `src/content/home.mdx`, told in the first person to someone who might hire
+  me, in about 250 words, plainly, as I'd say it out loud: a thought to a
+  paragraph, with long and short sentences and paragraphs mixed. My work
+  comes first, the latest at the top, then what I make for myself, how far
+  I've come, and a little about me. It shows that I care about the details
+  instead of saying so. Where I've worked is part of it, not a
+  page of its own.
 - `.shot`, `.frame`, `figcaption`: a screenshot or recording, with its caption
   a space under it (`src/components/Shot.astro`).
 - `.cta`: a row of buttons, a line apart when it wraps. `.pager`: previous
   and next, each a label a line over its title. `.to-top`: the way back up
   where the side scrolls away.
 - On narrower screens (`max-width: 989px`), `main:has(h1)` takes a
-  `min-height` of `calc(100dvh + 2px)` so short sub-pages like Experience can
+  `min-height` of `calc(100dvh + 2px)` so short sub-pages, like a brief post, can
   scroll cleanly past `.side` on arrival without clamping halfway through it.
 
 ## The field

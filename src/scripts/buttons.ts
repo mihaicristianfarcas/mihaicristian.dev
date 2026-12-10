@@ -20,7 +20,9 @@ document.addEventListener("click", (event) => {
 /* The side's sections, lit for the page at `path`: the one it is, or the
    one it belongs to. Same as Base.astro renders them. */
 function light(path: string) {
-	for (const tab of document.querySelectorAll<HTMLAnchorElement>(".tabs a")) {
+	for (const tab of document.querySelectorAll<HTMLAnchorElement>(
+		'.tabs a[href^="/"]',
+	)) {
 		const href = new URL(tab.href).pathname;
 		if (path === href) tab.setAttribute("aria-current", "page");
 		else if (path.startsWith(href)) tab.setAttribute("aria-current", "true");

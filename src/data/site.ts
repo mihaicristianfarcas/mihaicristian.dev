@@ -11,7 +11,7 @@ export const site = {
 	description:
 		"Mihai-Cristian Farcaș is an AI product engineer in Cluj-Napoca, Romania, building products end to end: open source, on the web, and native on every desktop.",
 	links: [
-		{ label: "X", href: "https://x.com/mihaicristianf" },
+		{ label: "X (Twitter)", href: "https://x.com/mihaicristianf" },
 		{
 			label: "GitHub",
 			href: "https://github.com/mihaicristianfarcas",

@@ -28,10 +28,10 @@ interface Props {
   imageAlt?: string;
 }
 
-/* The site's three parts, named in the side on every page. */
+/* The site's parts, named in the side on every page. Where I've worked isn't
+   one of them: it's told on the homepage, as part of the story. */
 const sections = [
   { id: "projects", href: "/projects/", label: "Projects" },
-  { id: "experience", href: "/experience/", label: "Experience" },
   { id: "writing", href: "/writing/", label: "Writing" },
 ] as const;
 
@@ -82,8 +82,9 @@ const crumbs = [
     : []),
 ];
 
-/* The hunt's end asks to be written to. */
+/* My email, in the side and at the hunt's end, and my profiles elsewhere. */
 const email = site.links.find((l) => l.label === "Email")!.href;
+const profiles = site.links.filter((l) => l.label !== "Email");
 
 const feed = new URL("/rss.xml", Astro.site);
 const websiteId = `${site.url}/#website`;
@@ -516,11 +517,12 @@ const schema = {
         </div>
 
         {
-          /* Kept through navigations, so the border of the section you're
-            going to can finish drawing while the page changes (see
+          /* Two rows of three: the site's parts and my email, then where else
+            to find me. Kept through navigations, so the border of the section
+            you're going to can finish drawing while the page changes (see
             src/scripts/buttons.ts). */
         }
-        <nav class="tabs" aria-label="Sections" transition:persist="tabs">
+        <nav class="tabs" aria-label="Main" transition:persist="tabs">
           {
             sections.map((s) => (
               <a
@@ -534,23 +536,13 @@ const schema = {
               </a>
             ))
           }
-        </nav>
-
-        <nav class="cta" aria-label="Elsewhere">
+          <a class="btn" href={email}>Email</a>
           {
-            site.links.map((l) => {
-              const newTab = l.href.startsWith("http");
-              return (
-                <a
-                  class="btn"
-                  href={l.href}
-                  target={newTab ? "_blank" : undefined}
-                  rel={newTab ? "noopener" : undefined}
-                >
-                  {l.label}
-                </a>
-              );
-            })
+            profiles.map((l) => (
+              <a class="btn" href={l.href} target="_blank" rel="noopener">
+                {l.label}
+              </a>
+            ))
           }
         </nav>
       </header>

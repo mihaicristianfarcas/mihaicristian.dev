@@ -21,12 +21,12 @@ src/
     PostList.astro      the writing page's rows
     Pager.astro         previous and next, at a project's or post's foot
     Shot.astro          a screenshot or recording, with its caption
-    pages/              each page's body: Home, Experience, ProjectsIndex, ProjectPage, ...
-  content/              the projects and the writing, as MDX (schema in src/content.config.ts)
+    pages/              each page's body: Home, ProjectsIndex, ProjectPage, ...
+  content/              the homepage's story (home.mdx), and the projects and the writing, as MDX (schema in src/content.config.ts)
   data/                 site metadata, queries and ordering (projects.ts, writing.ts)
   assets/projects/      screenshots and recordings (see the README there)
-  pages/                routes: /, /projects/, /projects/[slug]/, /writing/..., /experience/, 404, rss.xml
-worker/index.js         www → apex redirect, byte ranges for .mp4, immutable caching of /_astro/
+  pages/                routes: /, /projects/, /projects/[slug]/, /writing/..., 404, rss.xml
+worker/index.js         www → apex and /experience/ → / redirects, byte ranges for .mp4, immutable caching of /_astro/
 scripts/worker.test.mjs the worker's tests (node --test scripts/)
 ```
 

@@ -29,10 +29,10 @@ Any recent Node works too if you'd rather use `npm`.
 ```
 src/
   components/   ProjectList, PostList, Pager, Shot, and pages/ for each page's body
-  content/      the projects and the writing, as Markdown/MDX
+  content/      the homepage's story (home.mdx), the projects and the writing, as Markdown/MDX
   data/         site metadata (site.ts), the quote list (quotes.ts), and queries
   layouts/      Base.astro — the shared <head>, the side, the field, and the load gate
-  pages/        index, the 404, /projects, /writing, /experience, and the RSS feed
+  pages/        index, the 404, /projects, /writing, and the RSS feed
   scripts/      the background field, smooth scrolling, and the buttons' borders
   styles/       global.css — the design tokens and every component
 docs/           the design system and how the site runs

@@ -88,7 +88,7 @@ These are rules, not preferences.
 - Commit straight to `main`, only when asked. Split the work into one commit
   per change, with messages in the repo's style: a plain sentence in the
   imperative that says what changes for someone looking at the site, with no
-  prefix and no period (`Space the experience entries a line apart`).
+  prefix and no period (`Give every link the same medium weight`).
 - **Never push unless asked: a push to `main` deploys** (Cloudflare Workers
   Builds).
 

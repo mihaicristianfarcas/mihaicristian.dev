@@ -453,7 +453,7 @@ kbd {
 	initial-value: 0px;
 }
 
-:is(.prose, .keys dd) .btn {
+.prose .btn {
 	--stroke: linear-gradient(var(--accent-line), var(--accent-line));
 	display: inline;
 	-webkit-box-decoration-break: clone;
@@ -468,17 +468,17 @@ kbd {
 		--corner-y 300ms var(--ease-out);
 }
 
-:is(.prose, .keys dd) .btn::before,
-:is(.prose, .keys dd) .btn::after {
+.prose .btn::before,
+.prose .btn::after {
 	content: none;
 }
 
-:is(.prose, .keys dd) .btn:focus-visible {
+.prose .btn:focus-visible {
 	--corner-x: 0.6em;
 	--corner-y: 0.6em;
 }
 
-:is(.prose, .keys dd) .btn:is(:active, [data-pressed], [aria-current]) {
+.prose .btn:is(:active, [data-pressed], [aria-current]) {
 	--corner-x: 100%;
 	--corner-y: 100%;
 	transition:
@@ -487,7 +487,7 @@ kbd {
 }
 
 @media (hover: hover) and (pointer: fine) {
-	:is(.prose, .keys dd) .btn:hover:not(:active, [data-pressed], [aria-current]) {
+	.prose .btn:hover:not(:active, [data-pressed], [aria-current]) {
 		--corner-x: 0.6em;
 		--corner-y: 0.6em;
 	}
@@ -496,11 +496,11 @@ kbd {
 /* Under a finger, as every button: no corners, and a tap that lands shows
    the whole border at once. */
 @media (hover: none) {
-	:is(.prose, .keys dd) .btn {
+	.prose .btn {
 		transition: none !important;
 	}
 
-	:is(.prose, .keys dd) .btn:active:not([data-pressed], [aria-current]) {
+	.prose .btn:active:not([data-pressed], [aria-current]) {
 		--corner-x: 0px;
 		--corner-y: 0px;
 	}
@@ -639,8 +639,8 @@ button.hunt-end:focus-visible {
    same on every page. On narrower screens it heads the page, as far from
    the top as it is from the side (see --corner), and scrolls away with it.
    It's one set width on every screen (and never wider than the screen),
-   wider than any of its lines, so its two rows of links have room to spread
-   out and span the same width wherever it is. */
+   wider than any of its lines, so its links have room to spread out and
+   span the same width wherever it is. */
 .side {
 	--side-width: 18.25em;
 	display: flex;
@@ -650,18 +650,15 @@ button.hunt-end:focus-visible {
 	padding-top: var(--corner);
 }
 
-/* The site's parts, and where else to find me: two rows of links, each
-   spread evenly across the side, the first and last level with its edges.
-   A line apart if a row wraps. */
-.tabs,
-.side .cta {
-	justify-content: space-between;
-}
-
+/* The site's parts and my email, then where else to find me: two rows of
+   three in one grid, so each link starts right under the one above it. The
+   columns are as wide as their links and spread across the side. */
 .tabs {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-line) var(--space-inline);
+	display: grid;
+	grid-template-columns: repeat(3, max-content);
+	justify-content: space-between;
+	justify-items: start;
+	gap: var(--space-paragraph) var(--space-inline);
 }
 
 /* The page, under a hairline, as far from the bottom as the side is from
@@ -673,8 +670,8 @@ main {
 }
 
 /* On narrower screens the side heads the page, and a sub-page opens
-   scrolled just past it (see Base.astro). A short page such as Experience
-   would otherwise stop short of that scroll, clamping halfway through the
+   scrolled just past it (see Base.astro). A short page, such as a brief
+   post, would otherwise stop short of that scroll, clamping halfway through the
    side and shifting into place on arrival; a viewport's height plus 2px
    (the 1px hairline and subpixel ceiling rounding) lets every sub-page
    scroll past the side cleanly. */
@@ -751,7 +748,7 @@ main {
 /* Wide screens: the side stays put beside the page, centered top to
    bottom, with a hairline down its right, and only the page scrolls.
    --top centers the side: the name's capitals, a space under it, the line
-   under that, a paragraph, the sections, a paragraph and the profiles.
+   under that, a paragraph, and the links' two rows, a paragraph apart.
    That adds up to five lines and half a capital, and the name's
    capitals, which are a little under one and a half of the body's: two
    capitals, to within a pixel of the middle. The page starts level with
@@ -949,22 +946,20 @@ main {
 	white-space: nowrap;
 }
 
-/* Entries in two columns: a name, and what it stands for, a paragraph
-   apart, like the items of anything. The names take the first column, so
-   what they stand for starts where every list's second column does. */
+/* A project's details, in two columns: a name, and what it stands for. One
+   table, a fact to a line, each right under the last as a paragraph's lines
+   are. The names take the first column, so what they stand for starts where
+   every list's second column does. */
 .keys {
 	display: grid;
 	grid-template-columns: var(--col) minmax(0, 1fr);
-	gap: var(--space-paragraph) var(--space-inline);
+	gap: var(--space-line) var(--space-inline);
 }
 
-/* A name and what it stands for, kept together when the columns stack,
-   where the name is a title over what it stands for. */
 .keys > div {
 	display: grid;
 	grid-column: 1 / -1;
 	grid-template-columns: subgrid;
-	row-gap: var(--space-under);
 	align-items: baseline;
 }
 
@@ -972,14 +967,9 @@ main {
 	text-wrap: pretty;
 }
 
-/* A project's details are one table, a fact to a line, each right under
-   the last as a paragraph's lines are. The names are labels, in the small
-   size, on the baseline of what they name. */
-.keys.details {
-	row-gap: var(--space-line);
-}
-
-.keys.details dt {
+/* The names are labels, in the small size, on the baseline of what they
+   name. */
+.keys dt {
 	font-size: var(--text-small);
 	line-height: var(--line-small);
 	color: var(--muted);
@@ -1202,14 +1192,9 @@ figcaption {
 /* ---- smaller screens ---- */
 
 @media (max-width: 576px) {
-	/* The name over what it stands for, a title over its description. */
-	.keys {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
 	/* A project's details are short: they keep their two columns, the
 	   names only as wide as the widest of them. */
-	.keys.details {
+	.keys {
 		grid-template-columns: max-content minmax(0, 1fr);
 	}
 
@@ -1318,7 +1303,7 @@ main {
 	/* The corners still show, but at once. */
 	.btn::before,
 	.btn::after,
-	:is(.prose, .keys dd) .btn {
+	.prose .btn {
 		transition: none !important;
 	}
 

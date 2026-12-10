@@ -98,3 +98,17 @@ test("www redirects preserve the path and query", async () => {
 		"https://mihaicristian.dev/writing/?a=b",
 	);
 });
+
+test("the old experience page leads to the homepage", async () => {
+	for (const path of ["/experience", "/experience/"]) {
+		const response = await worker.fetch(
+			new Request(`https://mihaicristian.dev${path}`),
+			env(),
+		);
+		assert.equal(response.status, 301);
+		assert.equal(
+			response.headers.get("Location"),
+			"https://mihaicristian.dev/",
+		);
+	}
+});
