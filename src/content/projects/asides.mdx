@@ -1,7 +1,7 @@
 ---
 title: asides
 seoTitle: "asides: point at what's wrong while you test"
-description: A macOS, Windows and Linux app that freezes the screen so you can click what's wrong and say why, then types it into your coding agent's chat with the screenshot and measurements.
+description: A macOS, Windows and Linux app that freezes the screen so you can click what's wrong and say why, or records what won't hold still, then types it all into your coding agent's chat.
 summary: Point at bugs, say why, straight to your agent.
 group: Tools
 order: 1
@@ -16,7 +16,7 @@ links:
     href: https://github.com/mihaicristianfarcas/asides
 shots:
   - src: ../../assets/projects/asides-og.png
-    alt: "asides' title card: '[a] asides' and the headline 'Report bugs out loud while you test'. A blue pin marks 'out loud'; a 32 pt gap is measured under the headline; the Download button is circled with a red pin; and a card reads 'Make it a bit bigger'."
+    alt: "asides' title card: '[a] asides' and the headline 'Fix your app without leaving it.' A blue pin marks 'leaving it'; a 32 pt gap is measured under the headline; the Download button is circled with a red pin; and a card reads 'Make it a bit bigger'."
     caption: "Freeze the screen, point at what's wrong, say why: it's in your agent's chat as your own message."
   - src: ../../assets/projects/asides-freeze.png
     alt: "A checkout page's order summary, frozen over a painted landscape under asides' pill, which sends to Claude Code (shop), with the pointer where it stopped and the keys ⌃ ⌥ Space under it."
@@ -24,6 +24,10 @@ shots:
   - src: ../../assets/projects/asides-point.png
     alt: "Pin 1 on the Pay now button, its card reading 'Keep the label on one line', and pin 2 around the order's items; under them, what was said: 'This button 1 wraps, and these rows 2 are cramped.'"
     caption: "Click what's wrong and say why: each pin lands at the word you said as you placed it."
+  - src: ../../assets/projects/asides-clip.png
+    video: ../../assets/projects/asides-clip.mp4
+    alt: "asides recording a checkout page, live under its pill. Pay now is clicked and flashes Declined for a tenth of a second, then the pill's square stops the clip. In the Claude Code terminal below, the clip arrives as three frames at 0.00, 1.40 and 1.50 seconds, the second reading Declined, with a note that it showed for only an instant."
+    caption: "Press K to record what won't hold still: the agent gets a picture of each change, even an error that flashed for a tenth of a second."
   - src: ../../assets/projects/asides-chat.png
     alt: "A Claude Code terminal with the aside as a message: the screenshot with both pins, where it was, the words said with their pin numbers, a measurement, and each pin's element, location and note."
     caption: "It lands in the agent's chat as your own message: the screenshot, what you marked, and what you said."
@@ -39,6 +43,12 @@ and say why. I press it again and it's in my coding agent's chat as my own messa
 with a screenshot around what I marked, the element's name and place, and anything
 I measured. I can also draw an arrow, drag a pin to show where something should go,
 or just type.
+
+Some bugs won't hold still, though: a menu that jumps as it opens, an error that's
+gone before you can read it. So now I can press <kbd>K</kbd> and use my app while
+asides records it, for up to a minute. A coding agent can't watch a video, so it gets
+pictures of what changed, numbered and timed, with anything that flashed for an
+instant among them.
 
 It works on anything on screen, not only the browser, and it sends to the agent
 session you typed into last: Claude Code, Codex, OpenCode, Gemini CLI and others.
