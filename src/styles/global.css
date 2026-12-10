@@ -454,6 +454,9 @@ kbd {
 }
 
 .prose .btn {
+	/* In whole pixels: Chrome rounds where it paints an inline box's text,
+	   and a part of a pixel here sets a link a hair above its sentence. */
+	--pad-block: round(calc((var(--line) - 1cap) / 2), 1px);
 	--stroke: linear-gradient(var(--accent-line), var(--accent-line));
 	display: inline;
 	-webkit-box-decoration-break: clone;
