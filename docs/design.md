@@ -277,8 +277,8 @@ takes 500 while the summary, description and date stay regular.
 - The homepage is a `.prose` and nothing else: paragraphs that lead into one
   another, with no list, title or bigger line. The words are in
   `src/content/home.mdx`, told in the first person to someone who might hire
-  me, in about 200 words, plainly, as I'd say it out loud: a thought to a
-  paragraph, with long and short sentences and paragraphs mixed. My work
+  me, in about 200 words, plainly, as I'd say it out loud: a part of my
+  story to a paragraph, with long and short sentences mixed. My work
   comes first, the latest at the top, then what I make for myself, how far
   I've come, and a little about me. It shows that I care about the details
   instead of saying so. Where I've worked is part of it, not a
