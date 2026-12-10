@@ -65,8 +65,12 @@ The same picture is the project's card where a link to its page is shared
 (its `og:image`), at 1200×630, so a project with a card of its own looks
 right there too. Pages that aren't a project share the site's card,
 `src/assets/og.png`, made the same way: my name and what I do on the left,
-and a glow of the field's characters on the right, where the pointer would
-be. If what I do changes, make it again.
+in a clearing of paper that curves round them, and the field's characters
+filling the rest of the right side. As on the page, the clearing's edge
+breaks up into characters and there are gaps in the field. Its words are
+mostly my projects: their names, and what they're made of, with a few of
+the field's own and none of Seneca's lines. If what I do changes, make it
+again.
 
 ## Shots inside the text
 
