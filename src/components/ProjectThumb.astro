@@ -1,0 +1,59 @@
+---
+/* A project's picture in the shape of an OG card, 1200:630: its social card
+   if it has one, or else its cover. On the projects page's rows, and over the
+   homepage's links under the pointer. */
+import type { CollectionEntry } from "astro:content";
+import { getImage } from "astro:assets";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  /* In px, twice the widest it's shown. */
+  width: number;
+  /* Shown only under a pointer that hovers. Elsewhere, on a phone, it's an
+     empty picture, so the page doesn't wait on one that's never seen. */
+  hoverOnly?: boolean;
+}
+
+const { project, width, hoverOnly = false } = Astro.props;
+
+const crop = {
+  width,
+  height: Math.round((width * 630) / 1200),
+  fit: "cover",
+  format: "webp",
+} as const;
+const EMPTY =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+const { thumb, thumbDark, shots } = project.data;
+const cover = shots?.find((s) => s.src);
+const src = thumb ?? cover?.src;
+const srcDark = thumb ? thumbDark : cover?.srcDark;
+const light = src && (await getImage({ src, ...crop }));
+const dark = srcDark && (await getImage({ src: srcDark, ...crop }));
+---
+
+<span class="thumb">
+  {
+    light && (
+      <picture>
+        {hoverOnly && <source media="(hover: none)" srcset={EMPTY} />}
+        {dark && (
+          <source
+            media="(prefers-color-scheme: dark)"
+            srcset={dark.src}
+            type="image/webp"
+          />
+        )}
+        <img
+          src={light.src}
+          alt=""
+          width={crop.width}
+          height={crop.height}
+          loading="eager"
+          decoding="async"
+        />
+      </picture>
+    )
+  }
+</span>

@@ -920,6 +920,7 @@ main {
 /* In the shape of an OG card, 1200:630, so a project's social card shows
    whole. */
 .thumb {
+	display: block;
 	position: relative;
 	overflow: hidden;
 	aspect-ratio: 1200 / 630;
@@ -1078,6 +1079,54 @@ main {
 
 .prose > .shot + h2 {
 	margin-top: 0;
+}
+
+/* ---- a project's picture, over its link on the homepage ---- */
+
+/* Put by its link by src/scripts/previews.ts. A card of paper, so it stands
+   off the text it covers, with the picture's corners inside its own. The
+   pointer goes through it, so it's never in the way of the text. */
+.story {
+	position: relative;
+}
+
+.preview {
+	position: absolute;
+	top: 0;
+	left: 0;
+	/* As on the projects page. */
+	width: var(--col);
+	padding: calc(var(--radius) - var(--radius-small));
+	background: var(--paper);
+	border: 1px solid var(--rule);
+	border-radius: var(--radius);
+	pointer-events: none;
+	opacity: 0;
+	visibility: hidden;
+	transform: scale(0.96);
+	/* It comes and goes with the link's corners, in their time and on their
+	   curve (see .btn), so the two move as one. Hidden once it's faded. */
+	transition:
+		opacity 300ms var(--ease-out),
+		transform 300ms var(--ease-out),
+		visibility 0s linear 300ms;
+}
+
+.preview[data-open] {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	transition:
+		opacity 300ms var(--ease-out),
+		transform 300ms var(--ease-out),
+		visibility 0s;
+}
+
+/* No pointer to hover with, so no pictures (see ProjectThumb.astro). */
+@media (hover: none) {
+	.preview {
+		display: none;
+	}
 }
 
 /* ---- code ---- */
@@ -1316,6 +1365,12 @@ main {
 	.btn::after,
 	.prose .btn {
 		transition: none !important;
+	}
+
+	.preview,
+	.preview[data-open] {
+		transform: none;
+		transition: none;
 	}
 
 	/* Apart from the rule above: a browser without view transitions drops

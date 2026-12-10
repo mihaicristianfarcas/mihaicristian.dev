@@ -907,8 +907,11 @@ const muted = () => {
 /* What's built letter by letter: the page's text blocks and buttons. */
 const BLOCKS = "h1, h2, h3, p, li, dt, dd, figcaption, blockquote, td, th, .btn, time";
 
+/* The page's pictures, but for the ones its links show under the pointer
+   (.preview), which are on the page all along without being seen. */
 const picturesIn = (scope: Element, out: boolean): Picture[] =>
 	[...scope.querySelectorAll<HTMLImageElement | HTMLVideoElement>("img, video")]
+		.filter((el) => !el.closest(".preview"))
 		.map((el) => ({ el, rect: el.getBoundingClientRect(), out }))
 		.filter((p) => inView(p.rect) && p.el.checkVisibility());
 

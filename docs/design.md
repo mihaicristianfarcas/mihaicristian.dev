@@ -160,7 +160,8 @@ How to apply it:
   `--radius-small` (5px) for thumbnails, badges and the focus ring.
 - One curve, `--ease-out` (`cubic-bezier(0.23, 1, 0.32, 1)`), and these
   durations: a button's arms 300ms, its full border 550ms, a page fading in
-  400ms, the old page fading out 250ms.
+  400ms, the old page fading out 250ms, a homepage picture coming and going
+  300ms, with its link's corners.
 - Reduced motion turns off every fade and the button transitions (the
   borders still show, at once), and the field's trail (characters show only
   right under the pointer).
@@ -286,6 +287,15 @@ takes 500 while the summary, description and date stay regular.
   bottom, as the side is, so it's all on the screen at once. Every other page
   starts level with the side. On a screen too short for it, it starts two
   lines from the top, where the edge's fade ends, and scrolls.
+- `.preview`: a project's picture over its link in the story, while the
+  pointer or the keys' focus is on the link (`src/scripts/previews.ts`). The
+  same picture as its row on the projects page (`ProjectThumb.astro`), and as
+  wide, on a card of paper with a hairline round it. It sits three
+  quarters of a line from the link's middle, so it hides the next line whole
+  instead of cutting through it, and goes under the link where there's no room
+  above. It grows a little out of the link as it fades in. A new project link
+  in `home.mdx` gets one by itself. Without a pointer that hovers there are
+  none, and their pictures aren't downloaded.
 - A project's post is told like the homepage: in the first person, plainly,
   starting from the problem or the wish behind it, then what it does for
   someone, and only then how it's built. Figures stay exact.

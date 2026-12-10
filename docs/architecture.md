@@ -14,9 +14,11 @@ src/
   scripts/
     field.js            the background field; inlined into <body>, plain JS, no imports
     buttons.ts          the buttons' pressed state, and the side's current section
+    previews.ts         a project's picture by its link on the homepage, under the pointer
     finale.ts           the hunt's end: its button, and the screen it opens, built out of characters
   components/
     ProjectList.astro   the projects page's rows, each with its thumbnail
+    ProjectThumb.astro  a project's picture, in those rows and over the homepage's links
     PostList.astro      the writing page's rows
     Pager.astro         previous and next, at a project's or post's foot
     Shot.astro          a screenshot or recording, with its caption
@@ -115,7 +117,7 @@ again on the next page and do nothing (`field.js` checks
 | -------------------------- | ---------------------------------------------- | -------------------------------------------------------------------- |
 | load gate and router hooks | inline in `Base.astro`'s `<head>`              | once per full load; listens to the router's events after that        |
 | `field.js`                 | inlined after `canvas.field` (`?raw`, `set:html`) | before the first paint, once per full load                           |
-| `buttons.ts`, `finale.ts` | bundled module, imported in `Base.astro` | once per full load; listens to the router's events after that        |
+| `buttons.ts`, `previews.ts`, `finale.ts` | bundled module, imported in `Base.astro` | once per full load; listens to the router's events after that        |
 
 Module scripts don't run again on client-side navigations. Anything that needs
 to happen per page listens to `astro:before-preparation`,
