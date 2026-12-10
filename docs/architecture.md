@@ -28,7 +28,7 @@ src/
   assets/projects/      screenshots and recordings (see the README there)
   pages/                routes: /, /projects/, /projects/[slug]/, /writing/..., 404, rss.xml
 worker/index.js         www → apex and /experience/ → / redirects, byte ranges for .mp4, immutable caching of /_astro/
-scripts/worker.test.mjs the worker's tests (node --test scripts/)
+scripts/worker.test.mjs the worker's tests (node --test scripts/*.test.mjs)
 scripts/card.mjs        the site's card, src/assets/og.png, drawn from the site's own name, colors and field
 ```
 
