@@ -282,6 +282,10 @@ takes 500 while the summary, description and date stay regular.
   I've come, and a little about me. It shows that I care about the details
   instead of saying so. Where I've worked is part of it, not a
   page of its own.
+- Beside the side (from 990px), the homepage's story is centered top to
+  bottom, as the side is, so it's all on the screen at once. Every other page
+  starts level with the side. On a screen too short for it, it starts two
+  lines from the top, where the edge's fade ends, and scrolls.
 - A project's post is told like the homepage: in the first person, plainly,
   starting from the problem or the wish behind it, then what it does for
   someone, and only then how it's built. Figures stay exact.

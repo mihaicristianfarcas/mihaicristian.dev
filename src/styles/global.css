@@ -752,7 +752,8 @@ main {
    That adds up to five lines and half a capital, and the name's
    capitals, which are a little under one and a half of the body's: two
    capitals, to within a pixel of the middle. The page starts level with
-   the side and ends as far from the bottom. */
+   the side and ends as far from the bottom, but for the homepage, which is
+   centered beside it. */
 @media (min-width: 990px) {
 	:root {
 		--page-width: 1134px;
@@ -807,6 +808,16 @@ main {
 		margin: 0;
 		padding: var(--top) 0 var(--top) var(--space-column);
 		border: 0;
+	}
+
+	/* The homepage's story, centered beside the side, so it's all there at
+	   once. On a screen too short for it, it starts just clear of the fade
+	   at the edge (see .edges) and scrolls. */
+	main:has(.story) {
+		display: grid;
+		align-content: center;
+		min-height: 100dvh;
+		padding-block: calc(var(--line) * 2);
 	}
 
 	/* The side stays in view here, so there's nothing to go back up to. */
