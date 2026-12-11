@@ -183,7 +183,6 @@ a:focus-visible {
 /* secondary-tone UI links (muted at rest, same soft-blue hover) */
 
 .topnav a,
-.project-links a,
 .post-nav a {
   color: var(--ink-muted);
   font-weight: var(--weight-regular);
@@ -191,7 +190,6 @@ a:focus-visible {
 }
 
 .topnav a:hover,
-.project-links a:hover,
 .post-nav a:hover {
   color: var(--hover-ink);
   background-color: var(--hover-bg);
@@ -255,20 +253,6 @@ footer {
 
 .project + .project {
   margin-top: var(--space-item);
-}
-
-.project-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.35rem 1rem;
-  flex-wrap: wrap;
-}
-
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1rem;
 }
 
 .project p {
