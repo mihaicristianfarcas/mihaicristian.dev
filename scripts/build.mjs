@@ -266,8 +266,9 @@ function renderShell({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
     <meta name="author" content="${SITE_NAME}" />
@@ -386,22 +387,23 @@ const writingIndexHtml = renderShell({
     ],
   },
   body: `
-      <nav class="breadcrumb" aria-label="breadcrumb">
-        <a href="/">← home</a>
-      </nav>
-      <header>
+      <div class="topbar">
+        <a class="topbar-home" href="/">mihai-cristian farcaș</a>
+        <nav class="topnav" aria-label="links">
+          <a href="/">home</a>
+          <a href="/rss.xml">rss</a>
+        </nav>
+      </div>
+      <header class="writing-head">
         <h1>writing</h1>
-        <p class="lede">
-          notes on software, learning, and life. also via
-          <a href="/rss.xml">rss</a>.
-        </p>
+        <p class="lede">notes on software, learning, and life.</p>
       </header>
       <section aria-label="posts">
         <ul class="writing-list">
           ${posts
             .map(
               (p) =>
-                `<li><a href="/writing/${p.slug}/">${escapeHtml(p.title.toLowerCase())}</a><time datetime="${p.date}">${formatDateShort(p.date)}</time></li>`,
+                `<li><a href="/writing/${p.slug}/"><span>${escapeHtml(p.title.toLowerCase())}</span><time datetime="${p.date}">${formatDateShort(p.date)}</time></a></li>`,
             )
             .join("\n          ")}
         </ul>
@@ -465,10 +467,14 @@ for (let idx = 0; idx < posts.length; idx++) {
       ],
     },
     body: `
-      <nav class="breadcrumb" aria-label="breadcrumb">
-        <a href="/writing/">← writing</a>, <a href="/">home</a>
-      </nav>
-      <article>
+      <div class="topbar">
+        <a class="topbar-home" href="/">mihai-cristian farcaș</a>
+        <nav class="topnav" aria-label="links">
+          <a href="/writing/">writing</a>
+          <a href="/rss.xml">rss</a>
+        </nav>
+      </div>
+      <article class="post">
         <header class="post-head">
           <h1>${escapeHtml(post.title)}</h1>
           <time class="post-meta" datetime="${post.date}">${formatDateShort(post.date)}</time>

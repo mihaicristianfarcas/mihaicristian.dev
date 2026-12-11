@@ -6,13 +6,20 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="theme-color"
-      content="#fbfaf8"
+      content="#fdfdfc"
       media="(prefers-color-scheme: light)"
     />
     <meta
       name="theme-color"
-      content="#151413"
+      content="#111111"
       media="(prefers-color-scheme: dark)"
+    />
+    <link
+      rel="preload"
+      href="/fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <title>404 — Mihai-Cristian Farcaș</title>
     <meta name="robots" content="noindex, follow" />
@@ -24,11 +31,14 @@
   <body>
     <main>
       <header>
-        <h1>404</h1>
+        <div class="topbar">
+          <h1>404</h1>
+          <nav class="topnav" aria-label="navigation">
+            <a href="/">home</a>
+            <a href="/writing/">writing</a>
+          </nav>
+        </div>
         <p class="lede">nothing here.</p>
-        <nav class="contact" aria-label="navigation">
-          <a href="/">back home</a>
-        </nav>
       </header>
     </main>
   </body>

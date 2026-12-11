@@ -14,6 +14,7 @@ const PROJECT_REDIRECTS = new Map([
 ]);
 
 const STATIC_EXT = /\.(?:svg|ico|png|jpe?g|webp|pdf|xml|txt)$/i;
+const IMMUTABLE_EXT = /\.woff2$/i;
 
 export default {
   async fetch(request, env) {
@@ -53,7 +54,9 @@ export default {
     }
 
     if (assetResponse.status === 200) {
-      if (STATIC_EXT.test(url.pathname)) {
+      if (IMMUTABLE_EXT.test(url.pathname)) {
+        headers.set("Cache-Control", "public, max-age=31536000, immutable");
+      } else if (STATIC_EXT.test(url.pathname)) {
         headers.set(
           "Cache-Control",
           "public, max-age=604800, stale-while-revalidate=86400",

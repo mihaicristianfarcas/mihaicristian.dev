@@ -6,13 +6,20 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="theme-color"
-      content="#fbfaf8"
+      content="#fdfdfc"
       media="(prefers-color-scheme: light)"
     />
     <meta
       name="theme-color"
-      content="#151413"
+      content="#111111"
       media="(prefers-color-scheme: dark)"
+    />
+    <link
+      rel="preload"
+      href="/fonts/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
 
     <title>Mihai-Cristian Farcaș — Product Engineer</title>
@@ -227,33 +234,35 @@
   <body>
     <main>
       <header>
-        <h1>mihai-cristian farcaș</h1>
+        <div class="topbar">
+          <h1>mihai-cristian farcaș</h1>
+          <nav class="topnav" aria-label="links">
+            <a href="/writing/">writing</a>
+            <a
+              href="https://x.com/mihaicristianf"
+              target="_blank"
+              rel="noopener noreferrer me"
+              >x</a
+            >
+            <a
+              href="https://github.com/mihaicristianfarcas"
+              target="_blank"
+              rel="noopener noreferrer me"
+              >github</a
+            >
+            <a
+              href="https://www.linkedin.com/in/mihai-cristian-farca%C8%99-6660542a6/"
+              target="_blank"
+              rel="noopener noreferrer me"
+              >linkedin</a
+            >
+            <a href="mailto:mihaicristianfarcas@gmail.com">email</a>
+          </nav>
+        </div>
         <p class="lede">
           i build products end to end, starting from a real problem.<br />
           half of them started as my own.
         </p>
-        <nav class="contact" aria-label="contact links">
-          <a href="mailto:mihaicristianfarcas@gmail.com">email</a>,
-          <a
-            href="https://x.com/mihaicristianf"
-            target="_blank"
-            rel="noopener noreferrer me"
-            >x</a
-          >,
-          <a
-            href="https://github.com/mihaicristianfarcas"
-            target="_blank"
-            rel="noopener noreferrer me"
-            >github</a
-          >,
-          <a
-            href="https://www.linkedin.com/in/mihai-cristian-farca%C8%99-6660542a6/"
-            target="_blank"
-            rel="noopener noreferrer me"
-            >linkedin</a
-          >,
-          <a href="/writing/">writing</a>
-        </nav>
       </header>
 
       <section aria-labelledby="story">

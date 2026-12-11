@@ -79,15 +79,25 @@ test("homepage serves fast cache policy and security headers", async () => {
   assert.match(res.headers.get("Strict-Transport-Security") ?? "", /max-age=31536000/);
 });
 
-test("static assets get longer cache lifetime", async () => {
-  const res = await worker.fetch(
+test("static assets get longer cache lifetime and fonts are immutable", async () => {
+  const og = await worker.fetch(
     new Request("https://mihaicristian.dev/og.png"),
     env(200, "image/png"),
   );
-  assert.equal(res.status, 200);
+  assert.equal(og.status, 200);
   assert.equal(
-    res.headers.get("Cache-Control"),
+    og.headers.get("Cache-Control"),
     "public, max-age=604800, stale-while-revalidate=86400",
+  );
+
+  const font = await worker.fetch(
+    new Request("https://mihaicristian.dev/fonts/inter.woff2"),
+    env(200, "font/woff2"),
+  );
+  assert.equal(font.status, 200);
+  assert.equal(
+    font.headers.get("Cache-Control"),
+    "public, max-age=31536000, immutable",
   );
 });
 
