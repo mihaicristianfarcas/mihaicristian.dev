@@ -75,8 +75,13 @@ test("homepage serves fast cache policy and security headers", async () => {
   );
   assert.equal(res.headers.get("X-Content-Type-Options"), "nosniff");
   assert.equal(res.headers.get("X-Frame-Options"), "DENY");
+  assert.equal(res.headers.get("Cross-Origin-Opener-Policy"), "same-origin");
   assert.equal(res.headers.get("Referrer-Policy"), "strict-origin-when-cross-origin");
-  assert.match(res.headers.get("Strict-Transport-Security") ?? "", /max-age=31536000/);
+  assert.match(res.headers.get("Content-Security-Policy") ?? "", /script-src 'none'/);
+  assert.match(
+    res.headers.get("Strict-Transport-Security") ?? "",
+    /max-age=31536000; includeSubDomains; preload/,
+  );
 });
 
 test("static assets get longer cache lifetime and fonts are immutable", async () => {
