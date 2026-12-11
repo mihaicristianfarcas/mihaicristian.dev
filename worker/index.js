@@ -1,62 +1,72 @@
-// Redirects www.mihaicristian.dev to the apex, and the old experience page to
-// the homepage, which tells it now; everything else is served from static
-// assets.
-export default {
-	async fetch(request, env) {
-		const url = new URL(request.url);
-		if (url.hostname.startsWith("www.")) {
-			url.hostname = url.hostname.slice(4);
-			return Response.redirect(url.toString(), 301);
-		}
-		if (/^\/experience\/?$/.test(url.pathname)) {
-			url.pathname = "/";
-			return Response.redirect(url.toString(), 301);
-		}
-		let response = await env.ASSETS.fetch(request);
-		// Safari won't play a video unless its range requests are honoured. If
-		// the asset service sent the whole file anyway, cut out the range asked for.
-		if (url.pathname.endsWith(".mp4")) {
-			response = await withRange(request, response);
-		}
-		// Astro's asset URLs include a content hash. Keep them in the browser
-		// cache across visits; HTML and errors keep the asset service's defaults.
-		if (
-			(response.status === 200 || response.status === 206) &&
-			url.pathname.startsWith("/_astro/")
-		) {
-			const cached = new Response(response.body, response);
-			cached.headers.set(
-				"Cache-Control",
-				"public, max-age=31536000, immutable",
-			);
-			return cached;
-		}
-		return response;
-	},
-};
+const PROJECT_REDIRECTS = new Map([
+  ["/projects/helio", "https://helio.mihaicristian.dev/"],
+  ["/projects/pingpong", "https://helio.mihaicristian.dev/"],
+  ["/projects/asides", "https://asides.mihaicristian.dev/"],
+  ["/projects/atlas", "https://atlas-ai.ro/"],
+  ["/projects/supernova", "https://supernova.mihaicristian.dev/"],
+  ["/projects/bebites", "https://bebites.mihaicristian.dev/"],
+  ["/projects/pq-boringtun", "https://github.com/mihaicristianfarcas/pq-boringtun"],
+  ["/projects/blueplan", "https://blueplan.vercel.app/"],
+  ["/projects/tahara", "https://tahara-kappa.vercel.app/"],
+]);
 
-/* Answers a single `Range: bytes=…` request from a full 200 response. Anything
-   else (no range, several ranges, a 206 already) passes through untouched. */
-async function withRange(request, response) {
-	const match = /^bytes=(\d*)-(\d*)$/.exec(
-		request.headers.get("Range")?.trim() ?? "",
-	);
-	if (!match || response.status !== 200 || (!match[1] && !match[2])) {
-		return response;
-	}
-	const body = await response.arrayBuffer();
-	const size = body.byteLength;
-	const [start, end] = match[1]
-		? [Number(match[1]), Math.min(Number(match[2] || size - 1), size - 1)]
-		: [Math.max(0, size - Number(match[2])), size - 1];
-	const headers = new Headers(response.headers);
-	headers.set("Accept-Ranges", "bytes");
-	if (start >= size || start > end) {
-		headers.set("Content-Range", `bytes */${size}`);
-		headers.delete("Content-Length");
-		return new Response(null, { status: 416, headers });
-	}
-	headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
-	headers.set("Content-Length", String(end - start + 1));
-	return new Response(body.slice(start, end + 1), { status: 206, headers });
-}
+const STATIC_EXT = /\.(?:svg|ico|png|jpe?g|webp|pdf|xml|txt)$/i;
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.hostname.startsWith("www.")) {
+      url.hostname = url.hostname.slice(4);
+      return Response.redirect(url.toString(), 301);
+    }
+
+    const normalized =
+      url.pathname.length > 1 && url.pathname.endsWith("/")
+        ? url.pathname.slice(0, -1)
+        : url.pathname;
+
+    if (normalized === "/experience" || normalized === "/writing" || normalized.startsWith("/writing/")) {
+      return Response.redirect(`https://${url.host}/`, 301);
+    }
+
+    if (PROJECT_REDIRECTS.has(normalized)) {
+      return Response.redirect(PROJECT_REDIRECTS.get(normalized), 301);
+    }
+
+    if (normalized === "/projects" || normalized.startsWith("/projects/")) {
+      return Response.redirect(`https://${url.host}/#work`, 301);
+    }
+
+    const assetResponse = await env.ASSETS.fetch(request);
+    const headers = new Headers(assetResponse.headers);
+
+    headers.set("X-Content-Type-Options", "nosniff");
+    headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    headers.set("X-Frame-Options", "DENY");
+    headers.set("Permissions-Policy", "interest-cohort=()");
+    if (url.protocol === "https:") {
+      headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    }
+
+    if (assetResponse.status === 200) {
+      if (STATIC_EXT.test(url.pathname)) {
+        headers.set(
+          "Cache-Control",
+          "public, max-age=604800, stale-while-revalidate=86400",
+        );
+      } else {
+        headers.set(
+          "Cache-Control",
+          "public, max-age=300, stale-while-revalidate=86400",
+        );
+      }
+    }
+
+    return new Response(assetResponse.body, {
+      status: assetResponse.status,
+      statusText: assetResponse.statusText,
+      headers,
+    });
+  },
+};

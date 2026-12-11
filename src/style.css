@@ -1,0 +1,242 @@
+:root {
+  color-scheme: light dark;
+
+  --bg: #fbfaf8;
+  --text: #1d1c1a;
+  --muted: #66635e;
+  --accent: #d1dff6;
+  --accent-ink: #4a6ea9;
+  --link-line: var(--accent);
+  --link-hover-bg: var(--accent);
+  --link-hover-text: var(--text);
+  --selection: var(--accent);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151413;
+    --text: #e7e5e0;
+    --muted: #94918a;
+    --accent: #d1dff6;
+    --accent-ink: #d1dff6;
+    --link-line: color-mix(in srgb, var(--accent) 38%, transparent);
+    --link-hover-bg: transparent;
+    --link-hover-text: var(--accent);
+    --selection: color-mix(in srgb, var(--accent) 26%, transparent);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.96875rem;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  max-width: 64ch;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vh, 4.5rem) 1.5rem 4.5rem;
+}
+
+/* typography */
+
+h1 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+h2 {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin-bottom: 0.95rem;
+}
+
+h2::before {
+  content: "> ";
+  content: "> " / "";
+  color: var(--accent-ink);
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  margin-bottom: 0.45rem;
+}
+
+p {
+  letter-spacing: -0.005em;
+}
+
+p + p {
+  margin-top: 1rem;
+}
+
+strong {
+  font-weight: 600;
+}
+
+/* links */
+
+a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--link-line);
+  border-radius: 2px;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    text-decoration-color 150ms ease;
+}
+
+a:hover {
+  color: var(--link-hover-text);
+  background-color: var(--link-hover-bg);
+  text-decoration-color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+@media (prefers-color-scheme: dark) {
+  a {
+    text-decoration-thickness: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a {
+    transition: none;
+  }
+}
+
+/* layout rhythm */
+
+.lede {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.contact {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.84375rem;
+  color: var(--muted);
+}
+
+section {
+  margin-top: 2.5rem;
+}
+
+.project + .project {
+  margin-top: 1.35rem;
+}
+
+.project-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  flex-wrap: wrap;
+}
+
+.project-head h3 {
+  margin-bottom: 0;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.project p {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.more {
+  margin-top: 1.6rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* writing (hidden until first post is live) */
+
+.writing-list {
+  list-style: none;
+  padding: 0;
+}
+
+.writing-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.writing-list li + li {
+  margin-top: 0.5rem;
+}
+
+.writing-list time {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+footer {
+  margin-top: 2.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 480px) {
+  main {
+    padding-top: 2rem;
+  }
+
+  section,
+  footer {
+    margin-top: 2.25rem;
+  }
+}
