@@ -34,7 +34,7 @@ function minifyCss(css) {
     .replace(/\s*([{}:;,])\s*/g, "$1")
     .replace(/;}/g, "}")
     .replace(/\band\(/g, "and (")
-    .replace(/\bnot\(/g, "not (")
+    .replace(/(?<!:)\bnot\(/g, "not (")
     .trim();
 }
 

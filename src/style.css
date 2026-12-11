@@ -387,15 +387,14 @@ footer {
 :root {
   --enter-duration: 700ms;
   --enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --enter-step: 90ms; /* between top-level blocks */
-  --enter-substep: 45ms; /* between projects inside "my work" */
+  --enter-step: 60ms; /* between top-level blocks */
 }
 
 @keyframes enter {
   from {
     opacity: 0;
     transform: translateY(8px);
-    filter: blur(4px);
+    filter: blur(2px);
   }
   to {
     opacity: 1;
@@ -404,27 +403,11 @@ footer {
   }
 }
 
-main > *,
-.row:has(.project) > h2,
-.project {
+/* the name is there from the first frame; only the nav fades in */
+main > :not(.topbar),
+.topnav {
   animation: enter var(--enter-duration) var(--enter-ease) both;
   animation-delay: calc(var(--i, 0) * var(--enter-step));
-}
-
-/* the projects row stages its label and each project instead of itself */
-main > .row:has(.project) {
-  animation: none;
-}
-
-.project {
-  animation-delay: calc(
-    var(--i, 0) * var(--enter-step) + var(--j, 1) * var(--enter-substep)
-  );
-}
-
-/* blocks after the projects wait for the list to finish */
-main > .row:has(.project) ~ * {
-  animation-delay: calc(var(--i, 0) * var(--enter-step) + 8 * var(--enter-substep));
 }
 
 main > :nth-child(2) { --i: 1; }
@@ -435,18 +418,9 @@ main > :nth-child(6) { --i: 5; }
 main > :nth-child(7) { --i: 6; }
 main > :nth-child(n + 8) { --i: 7; }
 
-.project:nth-child(2) { --j: 2; }
-.project:nth-child(3) { --j: 3; }
-.project:nth-child(4) { --j: 4; }
-.project:nth-child(5) { --j: 5; }
-.project:nth-child(6) { --j: 6; }
-.project:nth-child(7) { --j: 7; }
-.project:nth-child(n + 8) { --j: 8; }
-
 @media (prefers-reduced-motion: reduce) {
-  main > *,
-  .row:has(.project) > h2,
-  .project {
+  main > :not(.topbar),
+  .topnav {
     animation: none;
   }
 }
