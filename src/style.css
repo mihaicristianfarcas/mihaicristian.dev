@@ -181,8 +181,7 @@ a:focus-visible {
 /* secondary-tone UI links (muted at rest, same soft-blue hover) */
 
 .topnav a,
-.post-nav a,
-.rail-back {
+.post-nav a {
   color: var(--ink-muted);
   font-weight: var(--weight-regular);
   letter-spacing: var(--tracking);
@@ -194,8 +193,7 @@ a:focus-visible {
 }
 
 .topnav a:hover,
-.post-nav a:hover,
-.rail-back:hover {
+.post-nav a:hover {
   color: var(--hover-ink);
   background-color: var(--hover-bg);
 }
@@ -311,53 +309,6 @@ footer {
    articles & footer
    ========================================================================== */
 
-.post-rail {
-  position: sticky;
-  top: 3rem;
-  align-self: start;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-
-.progress {
-  width: 72px;
-  height: 2px;
-  background: var(--border);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.progress[hidden] {
-  display: none;
-}
-
-.progress-fill {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--accent-ink);
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-
-@keyframes read-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@supports (animation-timeline: scroll()) {
-  .progress-fill {
-    animation: read-progress linear both;
-    animation-timeline: scroll(root block);
-  }
-}
-
 .read-time {
   color: var(--ink-muted);
   font-weight: var(--weight-regular);
@@ -439,20 +390,10 @@ footer {
     display: block;
   }
 
-  .row > h2 {
+  .row > h2,
+  .post > .post-meta {
+    display: block;
     margin-bottom: 0.65rem;
-  }
-
-  .post-rail {
-    position: static;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 1rem;
-  }
-
-  .progress {
-    display: none;
   }
 
   .more-list li,
