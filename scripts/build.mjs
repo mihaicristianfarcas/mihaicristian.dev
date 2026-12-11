@@ -245,6 +245,17 @@ function formatDateShort(iso) {
     .toLowerCase();
 }
 
+function formatMonthDay(iso) {
+  const date = new Date(`${iso}T00:00:00Z`);
+  return date
+    .toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC",
+    })
+    .toLowerCase();
+}
+
 function formatRssDate(iso) {
   return new Date(`${iso}T00:00:00Z`).toUTCString();
 }
@@ -356,9 +367,20 @@ const posts = existsSync(writingDir)
       .sort((a, b) => b.date.localeCompare(a.date))
   : [];
 
-// 4. Build /writing/ index
+// 4. Build /writing/ index (grouped by year, matching homepage left/right split)
 const writingIndexDir = resolve(distDir, "writing");
 mkdirSync(writingIndexDir, { recursive: true });
+
+const byYear = [];
+for (const post of posts) {
+  const year = post.date.slice(0, 4);
+  let group = byYear.find((g) => g.year === year);
+  if (!group) {
+    group = { year, posts: [] };
+    byYear.push(group);
+  }
+  group.posts.push(post);
+}
 
 const writingIndexHtml = renderShell({
   title: `Writing — ${SITE_NAME}`,
@@ -387,27 +409,32 @@ const writingIndexHtml = renderShell({
     ],
   },
   body: `
-      <div class="topbar">
+      <header class="topbar">
         <a class="topbar-home" href="/">mihai-cristian farcaș</a>
         <nav class="topnav" aria-label="links">
           <a href="/">home</a>
           <a href="/rss.xml">rss</a>
         </nav>
-      </div>
-      <header class="writing-head">
-        <h1>writing</h1>
-        <p class="lede">notes on software, learning, and life.</p>
       </header>
-      <section aria-label="posts">
-        <ul class="writing-list">
-          ${posts
-            .map(
-              (p) =>
-                `<li><a href="/writing/${p.slug}/"><span>${escapeHtml(p.title.toLowerCase())}</span><time datetime="${p.date}">${formatDateShort(p.date)}</time></a></li>`,
-            )
-            .join("\n          ")}
-        </ul>
-      </section>
+      <h1 class="sr-only">writing</h1>
+      ${byYear
+        .map(
+          ({ year, posts: yearPosts }) => `
+      <section class="row" aria-labelledby="y-${year}">
+        <h2 id="y-${year}" class="year">${year}</h2>
+        <div class="row-body">
+          <ul class="writing-list">
+            ${yearPosts
+              .map(
+                (p) =>
+                  `<li><a href="/writing/${p.slug}/">${escapeHtml(p.title.toLowerCase())}</a><time datetime="${p.date}">${formatMonthDay(p.date)}</time></li>`,
+              )
+              .join("\n            ")}
+          </ul>
+        </div>
+      </section>`,
+        )
+        .join("\n")}
     `,
 });
 writeFileSync(resolve(writingIndexDir, "index.html"), writingIndexHtml, "utf8");
@@ -484,8 +511,8 @@ for (let idx = 0; idx < posts.length; idx++) {
         </div>
       </article>
       <nav class="post-nav" aria-label="more posts">
-        <span>${older ? `<a href="/writing/${older.slug}/">← ${escapeHtml(older.title.toLowerCase())}</a>` : ""}</span>
-        <span>${newer ? `<a href="/writing/${newer.slug}/">${escapeHtml(newer.title.toLowerCase())} →</a>` : ""}</span>
+        <span>${older ? `<a href="/writing/${older.slug}/">‹ ${escapeHtml(older.title.toLowerCase())}</a>` : ""}</span>
+        <span>${newer ? `<a href="/writing/${newer.slug}/">${escapeHtml(newer.title.toLowerCase())} ›</a>` : ""}</span>
       </nav>
     `,
   });
