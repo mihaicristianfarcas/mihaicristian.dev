@@ -367,6 +367,19 @@ const posts = existsSync(writingDir)
       .sort((a, b) => b.date.localeCompare(a.date))
   : [];
 
+function renderTopbar(active = "") {
+  return `<header class="topbar">
+        <a class="topbar-home" href="/">mihai-cristian farcaș</a>
+        <nav class="topnav" aria-label="links">
+          <a href="/writing/"${active === "writing" ? ' aria-current="page"' : ""}>writing</a>
+          <a href="https://x.com/mihaicristianf" target="_blank" rel="noopener noreferrer me">x</a>
+          <a href="https://github.com/mihaicristianfarcas" target="_blank" rel="noopener noreferrer me">github</a>
+          <a href="https://www.linkedin.com/in/mihai-cristian-farca%C8%99-6660542a6/" target="_blank" rel="noopener noreferrer me">linkedin</a>
+          <a href="mailto:mihaicristianfarcas@gmail.com">email</a>
+        </nav>
+      </header>`;
+}
+
 // 4. Build /writing/ index (grouped by year, matching homepage left/right split)
 const writingIndexDir = resolve(distDir, "writing");
 mkdirSync(writingIndexDir, { recursive: true });
@@ -409,13 +422,7 @@ const writingIndexHtml = renderShell({
     ],
   },
   body: `
-      <header class="topbar">
-        <a class="topbar-home" href="/">mihai-cristian farcaș</a>
-        <nav class="topnav" aria-label="links">
-          <a href="/">home</a>
-          <a href="/rss.xml">rss</a>
-        </nav>
-      </header>
+      ${renderTopbar("writing")}
       <h1 class="sr-only">writing</h1>
       ${byYear
         .map(
@@ -435,6 +442,10 @@ const writingIndexHtml = renderShell({
       </section>`,
         )
         .join("\n")}
+      <footer class="row">
+        <span aria-hidden="true"></span>
+        <p class="row-body"><a href="/rss.xml">rss</a></p>
+      </footer>
     `,
 });
 writeFileSync(resolve(writingIndexDir, "index.html"), writingIndexHtml, "utf8");
@@ -494,26 +505,20 @@ for (let idx = 0; idx < posts.length; idx++) {
       ],
     },
     body: `
-      <div class="topbar">
-        <a class="topbar-home" href="/">mihai-cristian farcaș</a>
-        <nav class="topnav" aria-label="links">
-          <a href="/writing/">writing</a>
-          <a href="/rss.xml">rss</a>
-        </nav>
-      </div>
-      <article class="post">
-        <header class="post-head">
+      ${renderTopbar()}
+      <article class="post row">
+        <time class="post-meta" datetime="${post.date}">${formatDateShort(post.date)}</time>
+        <div class="row-body">
           <h1>${escapeHtml(post.title)}</h1>
-          <time class="post-meta" datetime="${post.date}">${formatDateShort(post.date)}</time>
-        </header>
-        <div class="prose">
-          ${post.html}
+          <div class="prose">
+            ${post.html}
+          </div>
+          <nav class="post-nav" aria-label="more posts">
+            <span>${older ? `<a href="/writing/${older.slug}/">‹ ${escapeHtml(older.title.toLowerCase())}</a>` : ""}</span>
+            <span>${newer ? `<a href="/writing/${newer.slug}/">${escapeHtml(newer.title.toLowerCase())} ›</a>` : ""}</span>
+          </nav>
         </div>
       </article>
-      <nav class="post-nav" aria-label="more posts">
-        <span>${older ? `<a href="/writing/${older.slug}/">‹ ${escapeHtml(older.title.toLowerCase())}</a>` : ""}</span>
-        <span>${newer ? `<a href="/writing/${newer.slug}/">${escapeHtml(newer.title.toLowerCase())} ›</a>` : ""}</span>
-      </nav>
     `,
   });
 

@@ -187,6 +187,11 @@ a:focus-visible {
   letter-spacing: var(--tracking);
 }
 
+.topnav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+}
+
 .topnav a:hover,
 .post-nav a:hover {
   color: var(--hover-ink);
@@ -304,16 +309,8 @@ footer {
    articles & footer
    ========================================================================== */
 
-.post-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.4rem 1.25rem;
-  flex-wrap: wrap;
-}
-
 .prose {
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   color: var(--ink);
 }
 
@@ -388,8 +385,10 @@ footer {
     display: block;
   }
 
-  .row > h2 {
-    margin-bottom: 0.85rem;
+  .row > h2,
+  .post > .post-meta {
+    display: block;
+    margin-bottom: 0.65rem;
   }
 
   .more-list li,
