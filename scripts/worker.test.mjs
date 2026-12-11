@@ -57,7 +57,7 @@ test("legacy experience path redirects to homepage while writing serves directly
     assert.equal(res.headers.get("Location"), "https://mihaicristian.dev/", path);
   }
 
-  for (const path of ["/writing/", "/writing/be-curious/", "/rss.xml"]) {
+  for (const path of ["/writing/", "/writing/be-curious/"]) {
     const res = await worker.fetch(
       new Request(`https://mihaicristian.dev${path}`),
       env(),

@@ -27,10 +27,6 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-function escapeXml(str) {
-  return escapeHtml(str).replace(/'/g, "&apos;");
-}
-
 function minifyCss(css) {
   return css
     .replace(/\/\*[\s\S]*?\*\//g, "")
@@ -256,10 +252,6 @@ function formatMonthDay(iso) {
     .toLowerCase();
 }
 
-function formatRssDate(iso) {
-  return new Date(`${iso}T00:00:00Z`).toUTCString();
-}
-
 function renderShell({
   title,
   description,
@@ -288,7 +280,6 @@ function renderShell({
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="alternate" type="application/rss+xml" title="${SITE_NAME}" href="${SITE_URL}/rss.xml" />
     <meta property="og:type" content="${ogType}" />
     <meta property="og:site_name" content="${SITE_NAME}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
@@ -445,10 +436,6 @@ const writingIndexHtml = renderShell({
       </section>`,
         )
         .join("\n")}
-      <footer class="row">
-        <span aria-hidden="true"></span>
-        <p class="row-body"><a href="/rss.xml">rss</a></p>
-      </footer>
     `,
 });
 writeFileSync(resolve(writingIndexDir, "index.html"), writingIndexHtml, "utf8");
@@ -546,29 +533,4 @@ ${sitemapEntries
 </urlset>
 `;
 writeFileSync(resolve(distDir, "sitemap.xml"), sitemapXml, "utf8");
-
-// 7. Generate dist/rss.xml
-const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>${escapeXml(SITE_NAME)}</title>
-    <link>${SITE_URL}/</link>
-    <description>${escapeXml(`Notes on software, learning, and life by ${SITE_NAME}.`)}</description>
-    <language>en-us</language>
-    <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
-${posts
-  .map(
-    (p) => `    <item>
-      <title>${escapeXml(p.title)}</title>
-      <link>${p.url}</link>
-      <guid isPermaLink="true">${p.url}</guid>
-      <pubDate>${formatRssDate(p.date)}</pubDate>
-      <description>${escapeXml(p.description)}</description>
-    </item>`,
-  )
-  .join("\n")}
-  </channel>
-</rss>
-`;
-writeFileSync(resolve(distDir, "rss.xml"), rssXml, "utf8");
-console.log(`built dist/sitemap.xml (${sitemapEntries.length} URLs) and dist/rss.xml`);
+console.log(`built dist/sitemap.xml (${sitemapEntries.length} URLs)`);
