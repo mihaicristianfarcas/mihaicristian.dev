@@ -251,7 +251,7 @@ footer {
 }
 
 /* ==========================================================================
-   work & compact two-sided lists (more + writing)
+   work & writing list
    ========================================================================== */
 
 .project + .project {
@@ -263,13 +263,11 @@ footer {
   color: var(--ink-muted);
 }
 
-.more-list,
 .writing-list {
   list-style: none;
   padding: 0;
 }
 
-.more-list li,
 .writing-list li {
   display: flex;
   align-items: baseline;
@@ -277,25 +275,8 @@ footer {
   gap: 0.35rem 1.25rem;
 }
 
-.more-list li + li,
 .writing-list li + li {
   margin-top: var(--space-row);
-}
-
-.more-name {
-  color: var(--ink);
-  font-weight: var(--weight-medium);
-  letter-spacing: -0.014em;
-  white-space: nowrap;
-}
-
-.more-list a {
-  white-space: nowrap;
-}
-
-.more-list li > span:last-child {
-  color: var(--ink-muted);
-  text-align: right;
 }
 
 .writing-list time,
@@ -396,12 +377,10 @@ footer {
     margin-bottom: 0.65rem;
   }
 
-  .more-list li,
   .writing-list li {
     display: block;
   }
 
-  .more-list li > span:last-child,
   .writing-list time {
     display: block;
     margin-top: 0.15rem;
