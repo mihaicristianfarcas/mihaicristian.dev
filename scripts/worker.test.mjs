@@ -44,14 +44,22 @@ test("legacy project paths 301 redirect to live destinations", async () => {
   }
 });
 
-test("legacy experience and writing paths redirect to homepage", async () => {
-  for (const path of ["/experience", "/experience/", "/writing", "/writing/be-curious/"]) {
+test("legacy experience path redirects to homepage while writing serves directly", async () => {
+  for (const path of ["/experience", "/experience/"]) {
     const res = await worker.fetch(
       new Request(`https://mihaicristian.dev${path}`),
       env(),
     );
     assert.equal(res.status, 301, path);
     assert.equal(res.headers.get("Location"), "https://mihaicristian.dev/", path);
+  }
+
+  for (const path of ["/writing/", "/writing/be-curious/", "/rss.xml"]) {
+    const res = await worker.fetch(
+      new Request(`https://mihaicristian.dev${path}`),
+      env(),
+    );
+    assert.equal(res.status, 200, path);
   }
 });
 

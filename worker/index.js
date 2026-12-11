@@ -26,7 +26,7 @@ export default {
         ? url.pathname.slice(0, -1)
         : url.pathname;
 
-    if (normalized === "/experience" || normalized === "/writing" || normalized.startsWith("/writing/")) {
+    if (normalized === "/experience") {
       return Response.redirect(`https://${url.host}/`, 301);
     }
 
