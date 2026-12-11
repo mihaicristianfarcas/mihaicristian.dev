@@ -379,3 +379,74 @@ footer {
     text-align: left;
   }
 }
+
+/* ==========================================================================
+   page-load entrance: staggered fade, rise, and unblur, top to bottom
+   ========================================================================== */
+
+:root {
+  --enter-duration: 700ms;
+  --enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --enter-step: 90ms; /* between top-level blocks */
+  --enter-substep: 45ms; /* between projects inside "my work" */
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+main > *,
+.row:has(.project) > h2,
+.project {
+  animation: enter var(--enter-duration) var(--enter-ease) both;
+  animation-delay: calc(var(--i, 0) * var(--enter-step));
+}
+
+/* the projects row stages its label and each project instead of itself */
+main > .row:has(.project) {
+  animation: none;
+}
+
+.project {
+  animation-delay: calc(
+    var(--i, 0) * var(--enter-step) + var(--j, 1) * var(--enter-substep)
+  );
+}
+
+/* blocks after the projects wait for the list to finish */
+main > .row:has(.project) ~ * {
+  animation-delay: calc(var(--i, 0) * var(--enter-step) + 8 * var(--enter-substep));
+}
+
+main > :nth-child(2) { --i: 1; }
+main > :nth-child(3) { --i: 2; }
+main > :nth-child(4) { --i: 3; }
+main > :nth-child(5) { --i: 4; }
+main > :nth-child(6) { --i: 5; }
+main > :nth-child(7) { --i: 6; }
+main > :nth-child(n + 8) { --i: 7; }
+
+.project:nth-child(2) { --j: 2; }
+.project:nth-child(3) { --j: 3; }
+.project:nth-child(4) { --j: 4; }
+.project:nth-child(5) { --j: 5; }
+.project:nth-child(6) { --j: 6; }
+.project:nth-child(7) { --j: 7; }
+.project:nth-child(n + 8) { --j: 8; }
+
+@media (prefers-reduced-motion: reduce) {
+  main > *,
+  .row:has(.project) > h2,
+  .project {
+    animation: none;
+  }
+}
