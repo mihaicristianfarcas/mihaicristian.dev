@@ -469,9 +469,9 @@ for (let idx = 0; idx < posts.length; idx++) {
         <a href="/writing/">← writing</a>, <a href="/">home</a>
       </nav>
       <article>
-        <header>
+        <header class="post-head">
           <h1>${escapeHtml(post.title)}</h1>
-          <p class="post-meta"><time datetime="${post.date}">${formatDateShort(post.date)}</time></p>
+          <time class="post-meta" datetime="${post.date}">${formatDateShort(post.date)}</time>
         </header>
         <div class="prose">
           ${post.html}
