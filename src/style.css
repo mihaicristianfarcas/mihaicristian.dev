@@ -78,6 +78,10 @@ main {
   padding: clamp(4rem, 12vh, 7rem) 1.5rem 5.5rem;
 }
 
+main.home {
+  max-width: 680px;
+}
+
 /* typography */
 
 h1 {
@@ -192,14 +196,39 @@ a:focus-visible {
   color: var(--muted);
 }
 
-/* sections & work */
+/* sections & benji-style left/right split */
 
 section {
   margin-top: 3.5rem;
 }
 
+.row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  column-gap: 2.25rem;
+  align-items: baseline;
+}
+
+.row > h2 {
+  margin-bottom: 0;
+  font-size: 0.84375rem;
+  color: var(--subtle);
+}
+
+.row-body > p {
+  color: var(--muted);
+}
+
+.row-body > p.intro {
+  color: var(--text);
+}
+
+.row-body > p.now {
+  font-size: 0.875rem;
+}
+
 .project + .project {
-  margin-top: 1.6rem;
+  margin-top: 1.5rem;
 }
 
 .project-head {
@@ -228,15 +257,44 @@ section {
 }
 
 .project p {
-  margin-top: 0.3rem;
+  margin-top: 0.25rem;
   color: var(--muted);
   font-size: 0.90625rem;
 }
 
-.more {
-  margin-top: 2rem;
+.more-list {
+  list-style: none;
+  padding: 0;
+}
+
+.more-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1.25rem;
+}
+
+.more-list li + li {
+  margin-top: 0.65rem;
+}
+
+.more-list a,
+.more-name {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.more-list a:hover {
+  color: var(--link-hover-text);
+  background-color: var(--link-hover-bg);
+}
+
+.more-list li > span:last-child {
   color: var(--muted);
   font-size: 0.875rem;
+  text-align: right;
 }
 
 /* writing index (rauchg-style hairline rows) */
@@ -374,7 +432,7 @@ footer {
   font-size: 0.875rem;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   body {
     line-height: 1.68;
   }
@@ -387,8 +445,12 @@ footer {
     gap: 0.65rem 1.25rem;
   }
 
-  .lede {
-    margin-top: 1.5rem;
+  .row {
+    display: block;
+  }
+
+  .row > h2 {
+    margin-bottom: 0.85rem;
   }
 
   section,
@@ -397,7 +459,21 @@ footer {
   }
 
   .project + .project {
-    margin-top: 1.75rem;
+    margin-top: 1.6rem;
+  }
+
+  .more-list li {
+    display: block;
+  }
+
+  .more-list li + li {
+    margin-top: 0.85rem;
+  }
+
+  .more-list li > span:last-child {
+    display: block;
+    margin-top: 0.15rem;
+    text-align: left;
   }
 
   .writing-list a {

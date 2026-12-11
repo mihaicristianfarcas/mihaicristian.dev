@@ -232,210 +232,220 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <main>
-      <header>
-        <div class="topbar">
-          <h1>mihai-cristian farcaș</h1>
-          <nav class="topnav" aria-label="links">
-            <a href="/writing/">writing</a>
-            <a
-              href="https://x.com/mihaicristianf"
-              target="_blank"
-              rel="noopener noreferrer me"
-              >x</a
-            >
-            <a
-              href="https://github.com/mihaicristianfarcas"
-              target="_blank"
-              rel="noopener noreferrer me"
-              >github</a
-            >
-            <a
-              href="https://www.linkedin.com/in/mihai-cristian-farca%C8%99-6660542a6/"
-              target="_blank"
-              rel="noopener noreferrer me"
-              >linkedin</a
-            >
-            <a href="mailto:mihaicristianfarcas@gmail.com">email</a>
-          </nav>
-        </div>
-        <p class="lede">
-          i build products end to end, starting from a real problem.<br />
-          half of them started as my own.
-        </p>
+    <main class="home">
+      <header class="topbar">
+        <h1>mihai-cristian farcaș</h1>
+        <nav class="topnav" aria-label="links">
+          <a href="/writing/">writing</a>
+          <a
+            href="https://x.com/mihaicristianf"
+            target="_blank"
+            rel="noopener noreferrer me"
+            >x</a
+          >
+          <a
+            href="https://github.com/mihaicristianfarcas"
+            target="_blank"
+            rel="noopener noreferrer me"
+            >github</a
+          >
+          <a
+            href="https://www.linkedin.com/in/mihai-cristian-farca%C8%99-6660542a6/"
+            target="_blank"
+            rel="noopener noreferrer me"
+            >linkedin</a
+          >
+          <a href="mailto:mihaicristianfarcas@gmail.com">email</a>
+        </nav>
       </header>
 
-      <section aria-labelledby="story">
+      <section class="row" aria-labelledby="story">
         <h2 id="story">story</h2>
-        <p>
-          in 2023 i didn't know what a terminal was. three years later i left my
-          master's to build full-time. i'm betting that shipping in the open
-          beats waiting for permission.<br />
-          a lot of optimism and a little delusion help.
-        </p>
-        <p>
-          now, december 2026: launching helio and asides on hacker news,
-          onboarding atlas's first users, and taking on freelance and remote
-          product work.
-        </p>
+        <div class="row-body">
+          <p class="intro">
+            i build products end to end, starting from a real problem. half of
+            them started as my own.
+          </p>
+          <p>
+            in 2023 i didn't know what a terminal was. three years later i left
+            my master's to build full-time, betting that shipping in the open
+            beats waiting for permission. a lot of optimism and a little
+            delusion help.
+          </p>
+          <p class="now">
+            now, december 2026: launching helio and asides on hacker news,
+            onboarding atlas's first users, and taking on freelance and remote
+            work.
+          </p>
+        </div>
       </section>
 
-      <section aria-labelledby="work">
+      <section class="row" aria-labelledby="work">
         <h2 id="work">work</h2>
+        <div class="row-body">
+          <article class="project">
+            <div class="project-head">
+              <h3>helio</h3>
+              <span class="project-links">
+                <a
+                  href="https://helio.mihaicristian.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >try the beta</a
+                >
+                <a
+                  href="https://github.com/mihaicristianfarcas/helio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >github</a
+                >
+              </span>
+            </div>
+            <p>
+              open-source pc streaming over my
+              <a
+                href="https://github.com/mihaicristianfarcas/pq-boringtun/tree/pq-mtu-and-static-mlkem-auth"
+                target="_blank"
+                rel="noopener noreferrer"
+                >post-quantum wireguard tunnel</a
+              >, with no third-party relay.
+            </p>
+          </article>
 
-        <article class="project">
-          <div class="project-head">
-            <h3>helio</h3>
-            <span class="project-links">
-              <a
-                href="https://helio.mihaicristian.dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                >try the beta</a
-              >
-              <a
-                href="https://github.com/mihaicristianfarcas/helio"
-                target="_blank"
-                rel="noopener noreferrer"
-                >github</a
-              >
-            </span>
-          </div>
-          <p>
-            stream your pc to any screen through a
-            <a
-              href="https://github.com/mihaicristianfarcas/pq-boringtun/tree/pq-mtu-and-static-mlkem-auth"
-              target="_blank"
-              rel="noopener noreferrer"
-              >post-quantum wireguard tunnel</a
-            >
-            from my thesis. no third-party relay. open source, public beta.
-          </p>
-        </article>
+          <article class="project">
+            <div class="project-head">
+              <h3>asides</h3>
+              <span class="project-links">
+                <a
+                  href="https://asides.mihaicristian.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >try it</a
+                >
+                <a
+                  href="https://github.com/mihaicristianfarcas/asides"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >github</a
+                >
+              </span>
+            </div>
+            <p>
+              i love speed, so i freeze my screen, pin a ui bug, and speak
+              what's wrong straight to my coding agent.
+            </p>
+          </article>
 
-        <article class="project">
-          <div class="project-head">
-            <h3>asides</h3>
-            <span class="project-links">
+          <article class="project">
+            <div class="project-head">
+              <h3>atlas</h3>
+              <span class="project-links">
+                <a
+                  href="https://atlas-ai.ro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >book a demo</a
+                >
+              </span>
+            </div>
+            <p>
+              cited answers from thousands of pages of eurocodes in seconds,
+              built with
               <a
-                href="https://asides.mihaicristian.dev"
+                href="https://blueplan.vercel.app"
                 target="_blank"
                 rel="noopener noreferrer"
-                >try it</a
+                >blueplan's</a
               >
-              <a
-                href="https://github.com/mihaicristianfarcas/asides"
-                target="_blank"
-                rel="noopener noreferrer"
-                >github</a
-              >
-            </span>
-          </div>
-          <p>
-            i love speed, so i freeze my screen, pin a ui bug, and say what's
-            wrong. transcribed locally with whisper and sent straight to my
-            coding agent. open source, mac/windows/linux. most of my apps were
-            built with it.
-          </p>
-        </article>
+              structural engineer and architect.
+            </p>
+          </article>
 
-        <article class="project">
-          <div class="project-head">
-            <h3>atlas</h3>
-            <span class="project-links">
+          <article class="project">
+            <div class="project-head">
+              <h3>baseline studio</h3>
+              <span class="project-links">
+                <a
+                  href="https://x.com/StudioBaseline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >@studiobaseline</a
+                >
+              </span>
+            </div>
+            <p>
+              full-stack product engineer working directly with clients to ship
               <a
-                href="https://atlas-ai.ro"
+                href="https://www.stratosphere.vip"
                 target="_blank"
                 rel="noopener noreferrer"
-                >book a demo</a
-              >
-            </span>
-          </div>
-          <p>
-            answers from eurocodes in seconds, built with
-            <a
-              href="https://blueplan.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              >blueplan's</a
-            >
-            structural engineer and architect. searches thousands of pages (even
-            scans) and jumps straight to the paragraph, or says when it isn't
-            sure. launching soon.
-          </p>
-        </article>
-
-        <article class="project">
-          <div class="project-head">
-            <h3>baseline studio</h3>
-            <span class="project-links">
+                >stratosphere</a
+              >,
               <a
-                href="https://x.com/StudioBaseline"
+                href="https://www.kabu.xyz"
                 target="_blank"
                 rel="noopener noreferrer"
-                >@studiobaseline</a
-              >
-            </span>
-          </div>
-          <p>
-            full-stack engineer on a product team, working directly with clients
-            and shipping
-            <a
-              href="https://www.stratosphere.vip"
-              target="_blank"
-              rel="noopener noreferrer"
-              >stratosphere</a
-            >,
-            <a
-              href="https://www.kabu.xyz"
-              target="_blank"
-              rel="noopener noreferrer"
-              >kabu</a
-            >,
-            <a
-              href="https://esoftplus-landing.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              >esoftplus</a
-            >, and
-            <a
-              href="https://www.pursuitofx.org"
-              target="_blank"
-              rel="noopener noreferrer"
-              >pursuit&nbsp;of&nbsp;x</a
-            >
-            to prod.
-          </p>
-        </article>
-
-        <p class="more">
-          more:
-          <a
-            href="https://supernova.mihaicristian.dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            >supernova</a
-          >
-          (live wallpaper engine for mac),
-          <a
-            href="https://bebites.mihaicristian.dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            >bebites</a
-          >
-          (my first ios app, a quiet calorie tracker), design &amp; ui/ux with
-          <a
-            href="https://tahara-kappa.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            >tahara</a
-          >
-          (an ngo in cluj), and an ai wireframing canvas at geodraw.
-        </p>
+                >kabu</a
+              >,
+              <a
+                href="https://esoftplus-landing.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                >esoftplus</a
+              >, and
+              <a
+                href="https://www.pursuitofx.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                >pursuit&nbsp;of&nbsp;x</a
+              >.
+            </p>
+          </article>
+        </div>
       </section>
 
-      <footer>
-        <p>
+      <section class="row" aria-labelledby="more">
+        <h2 id="more">more</h2>
+        <div class="row-body">
+          <ul class="more-list">
+            <li>
+              <a
+                href="https://supernova.mihaicristian.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                >supernova</a
+              >
+              <span>live wallpaper engine for mac</span>
+            </li>
+            <li>
+              <a
+                href="https://bebites.mihaicristian.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                >bebites</a
+              >
+              <span>quiet calorie tracker for ios</span>
+            </li>
+            <li>
+              <a
+                href="https://tahara-kappa.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                >tahara</a
+              >
+              <span>design &amp; ui/ux with a cluj ngo</span>
+            </li>
+            <li>
+              <span class="more-name">geodraw</span>
+              <span>ai wireframing canvas for a german client</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="row">
+        <span aria-hidden="true"></span>
+        <p class="row-body">
           working on something interesting?
           <a href="mailto:mihaicristianfarcas@gmail.com">let's&nbsp;talk.</a>
         </p>
