@@ -5,7 +5,10 @@ const PROJECT_REDIRECTS = new Map([
   ["/projects/atlas", "https://atlas-ai.ro/"],
   ["/projects/supernova", "https://supernova.mihaicristian.dev/"],
   ["/projects/bebites", "https://bebites.mihaicristian.dev/"],
-  ["/projects/pq-boringtun", "https://github.com/mihaicristianfarcas/pq-boringtun"],
+  [
+    "/projects/pq-boringtun",
+    "https://github.com/mihaicristianfarcas/pq-boringtun/tree/pq-mtu-and-static-mlkem-auth",
+  ],
   ["/projects/blueplan", "https://blueplan.vercel.app/"],
   ["/projects/tahara", "https://tahara-kappa.vercel.app/"],
 ]);
