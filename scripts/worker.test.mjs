@@ -85,13 +85,13 @@ test("homepage serves fast cache policy and security headers", async () => {
 });
 
 test("static assets get longer cache lifetime and fonts are immutable", async () => {
-  const og = await worker.fetch(
-    new Request("https://mihaicristian.dev/og.png"),
+  const icon = await worker.fetch(
+    new Request("https://mihaicristian.dev/apple-touch-icon.png"),
     env(200, "image/png"),
   );
-  assert.equal(og.status, 200);
+  assert.equal(icon.status, 200);
   assert.equal(
-    og.headers.get("Cache-Control"),
+    icon.headers.get("Cache-Control"),
     "public, max-age=604800, stale-while-revalidate=86400",
   );
 

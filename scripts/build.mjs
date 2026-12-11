@@ -285,23 +285,16 @@ function renderShell({
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:url" content="${canonical}" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:image" content="${SITE_URL}/og.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="${escapeHtml(title)}" />${
+    <meta property="og:locale" content="en_US" />${
       publishedIso
         ? `\n    <meta property="article:published_time" content="${publishedIso}T00:00:00Z" />\n    <meta property="article:author" content="${SITE_URL}/" />`
         : ""
     }
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:site" content="${X_HANDLE}" />
     <meta name="twitter:creator" content="${X_HANDLE}" />
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${escapeHtml(description)}" />
-    <meta name="twitter:image" content="${SITE_URL}/og.png" />
-    <meta name="twitter:image:alt" content="${escapeHtml(title)}" />
     <script type="application/ld+json">${jsonLd}</script>
     <style>${css}</style>
   </head>
@@ -470,7 +463,6 @@ for (let idx = 0; idx < posts.length; idx++) {
           inLanguage: "en",
           url: post.url,
           mainEntityOfPage: post.url,
-          image: `${SITE_URL}/og.png`,
           author: {
             "@type": "Person",
             "@id": `${SITE_URL}/#person`,
