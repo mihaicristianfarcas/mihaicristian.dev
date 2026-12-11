@@ -13,11 +13,10 @@
 :root {
   color-scheme: light dark;
 
-  /* palette */
+  /* palette (2 neutrals + 1 accent) */
   --bg: #fdfdfc;
   --ink: #141414;
   --ink-muted: #666664;
-  --ink-subtle: #969693;
   --border: #ecece8;
   --accent: #d1dff6;
   --accent-ink: #3b63a8;
@@ -57,7 +56,6 @@
     --bg: #111111;
     --ink: #ededec;
     --ink-muted: #8e8e8b;
-    --ink-subtle: #636360;
     --border: #222220;
     --accent: #d1dff6;
     --accent-ink: #d1dff6;
@@ -139,7 +137,7 @@ strong {
 
 h2 {
   font-weight: var(--weight-regular);
-  color: var(--ink-subtle);
+  color: var(--ink-muted);
 }
 
 p + p {
@@ -232,7 +230,7 @@ footer {
 }
 
 .row > h2 {
-  color: var(--ink-subtle);
+  color: var(--ink-muted);
 }
 
 .row > h2.year {
@@ -298,7 +296,7 @@ footer {
 .writing-list time,
 .post-meta {
   font-variant-numeric: tabular-nums;
-  color: var(--ink-subtle);
+  color: var(--ink-muted);
   white-space: nowrap;
 }
 
@@ -316,7 +314,7 @@ footer {
 
 .prose {
   margin-top: 2rem;
-  color: var(--ink-muted);
+  color: var(--ink);
 }
 
 .prose strong,
