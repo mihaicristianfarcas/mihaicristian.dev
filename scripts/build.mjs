@@ -372,7 +372,7 @@ const posts = existsSync(writingDir)
 
 function renderTopbar(active = "") {
   return `<header class="topbar">
-        <a class="topbar-home" href="/">mihai-cristian farcaș</a>
+        <a class="topbar-home" href="/">Mihai-Cristian Farcaș</a>
         <nav class="topnav" aria-label="links">
           <a href="/writing/"${active === "writing" ? ' aria-current="page"' : ""}>writing</a>
           <a href="https://x.com/mihaicristianf" target="_blank" rel="noopener noreferrer me">x</a>
