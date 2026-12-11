@@ -19,11 +19,10 @@
   --ink-muted: #666664;
   --border: #ecece8;
   --accent: #d1dff6;
-  --accent-ink: #3b63a8;
+  --accent-ink: #4a74bd;
 
   /* interactive tokens (shared across every link & button) */
-  --hover-ink: var(--ink);
-  --hover-bg: var(--accent);
+  --hover-ink: var(--accent-ink);
   --selection-bg: var(--accent);
   --focus-ring: 2px solid var(--accent-ink);
 
@@ -61,7 +60,6 @@
     --accent-ink: #d1dff6;
 
     --hover-ink: var(--accent);
-    --hover-bg: transparent;
     --selection-bg: color-mix(in srgb, var(--accent) 24%, transparent);
   }
 }
@@ -154,16 +152,11 @@ a {
   letter-spacing: -0.014em;
   text-decoration: none;
   border-radius: var(--radius);
-  padding: 0.05em 0.18em;
-  margin: -0.05em -0.18em;
-  transition:
-    color var(--duration) var(--ease),
-    background-color var(--duration) var(--ease);
+  transition: color var(--duration) var(--ease);
 }
 
 a:hover {
   color: var(--hover-ink);
-  background-color: var(--hover-bg);
 }
 
 a:focus-visible {
@@ -195,7 +188,6 @@ a:focus-visible {
 .topnav a:hover,
 .post-nav a:hover {
   color: var(--hover-ink);
-  background-color: var(--hover-bg);
 }
 
 /* ==========================================================================
