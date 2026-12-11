@@ -19,7 +19,7 @@
   --ink-muted: #666664;
   --border: #ecece8;
   --accent: #d1dff6;
-  --accent-ink: #4a74bd;
+  --accent-ink: #92b6f0;
 
   /* interactive tokens (shared across every link & button) */
   --hover-ink: var(--accent-ink);
