@@ -23,7 +23,6 @@
   --accent-ink: #3b63a8;
 
   /* interactive tokens (shared across every link & button) */
-  --link-line: rgba(20, 20, 20, 0.2);
   --hover-ink: var(--ink);
   --hover-bg: var(--accent);
   --selection-bg: var(--accent);
@@ -63,7 +62,6 @@
     --accent: #d1dff6;
     --accent-ink: #d1dff6;
 
-    --link-line: rgba(237, 237, 236, 0.2);
     --hover-ink: var(--accent);
     --hover-bg: transparent;
     --selection-bg: color-mix(in srgb, var(--accent) 24%, transparent);
@@ -154,23 +152,20 @@ p + p {
 
 a {
   color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--link-line);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.014em;
+  text-decoration: none;
   border-radius: var(--radius);
   padding: 0.05em 0.18em;
   margin: -0.05em -0.18em;
   transition:
     color var(--duration) var(--ease),
-    background-color var(--duration) var(--ease),
-    text-decoration-color var(--duration) var(--ease);
+    background-color var(--duration) var(--ease);
 }
 
 a:hover {
   color: var(--hover-ink);
   background-color: var(--hover-bg);
-  text-decoration-color: var(--accent);
 }
 
 a:focus-visible {
@@ -185,41 +180,19 @@ a:focus-visible {
   }
 }
 
-/* un-underlined UI links (share the exact same hover, focus, padding & motion) */
-
-.topbar-home,
-.topnav a,
-.project-links a,
-.more-list a,
-.writing-list a,
-.post-nav a {
-  text-decoration: none;
-}
-
-/* primary-tone UI links */
-
-.topbar-home,
-.more-list a,
-.writing-list a {
-  color: var(--ink);
-  font-weight: var(--weight-medium);
-  letter-spacing: -0.014em;
-}
-
-/* secondary-tone UI links (consistent muted ink at rest, unified accent hover) */
+/* secondary-tone UI links (muted at rest, same soft-blue hover) */
 
 .topnav a,
 .project-links a,
 .post-nav a {
   color: var(--ink-muted);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking);
 }
 
 .topnav a:hover,
 .project-links a:hover,
-.post-nav a:hover,
-.topbar-home:hover,
-.more-list a:hover,
-.writing-list a:hover {
+.post-nav a:hover {
   color: var(--hover-ink);
   background-color: var(--hover-bg);
 }
