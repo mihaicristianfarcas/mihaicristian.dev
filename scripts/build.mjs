@@ -354,11 +354,14 @@ const posts = existsSync(writingDir)
         const raw = readFileSync(resolve(writingDir, file), "utf8");
         const { data, body } = parseFrontmatter(raw);
         if (data.draft === "true") return null;
+        const words = body.split(/\s+/).filter(Boolean).length;
+        const readMins = Math.max(1, Math.round(words / 220));
         return {
           slug,
           title: data.title,
           description: data.description,
           date: data.date,
+          readMins,
           html: renderMarkdown(body),
           url: `${SITE_URL}/writing/${slug}/`,
         };
@@ -507,9 +510,13 @@ for (let idx = 0; idx < posts.length; idx++) {
     body: `
       ${renderTopbar()}
       <article class="post row">
-        <time class="post-meta" datetime="${post.date}">${formatDateShort(post.date)}</time>
+        <aside class="post-rail" aria-label="article info">
+          <time class="post-meta" datetime="${post.date}">${formatDateShort(post.date)}</time>
+          <div class="progress" aria-hidden="true"><span class="progress-fill"></span></div>
+          <a class="rail-back" href="/writing/">‹ writing</a>
+        </aside>
         <div class="row-body">
-          <h1>${escapeHtml(post.title)}</h1>
+          <h1>${escapeHtml(post.title)}<span class="read-time">, ${post.readMins} min read</span></h1>
           <div class="prose">
             ${post.html}
           </div>
@@ -519,6 +526,7 @@ for (let idx = 0; idx < posts.length; idx++) {
           </nav>
         </div>
       </article>
+      <script>(()=>{const f=document.querySelector(".progress-fill"),p=f&&f.parentElement;if(!f||!p)return;const c=()=>{const m=document.documentElement.scrollHeight-innerHeight;p.hidden=m<=24;if(!CSS.supports("animation-timeline","scroll()")&&m>24)f.style.transform="scaleX("+Math.min(1,Math.max(0,scrollY/m))+")"};c();addEventListener("scroll",c,{passive:true});addEventListener("resize",c,{passive:true});})();</script>
     `,
   });
 
