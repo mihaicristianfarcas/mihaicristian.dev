@@ -1,3 +1,7 @@
+/* ==========================================================================
+   mihaicristian.dev — centralized design tokens & primitives
+   ========================================================================== */
+
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -9,38 +13,66 @@
 :root {
   color-scheme: light dark;
 
+  /* palette */
   --bg: #fdfdfc;
-  --text: #141414;
-  --muted: #666664;
-  --subtle: #969693;
+  --ink: #141414;
+  --ink-muted: #666664;
+  --ink-subtle: #969693;
   --border: #ecece8;
   --accent: #d1dff6;
   --accent-ink: #3b63a8;
-  --link-line: rgba(20, 20, 20, 0.2);
-  --link-hover-bg: var(--accent);
-  --link-hover-text: var(--text);
-  --selection: var(--accent);
 
+  /* interactive tokens (shared across every link & button) */
+  --link-line: rgba(20, 20, 20, 0.2);
+  --hover-ink: var(--ink);
+  --hover-bg: var(--accent);
+  --selection-bg: var(--accent);
+  --focus-ring: 2px solid var(--accent-ink);
+
+  /* typography (single unified size) */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
     Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --text-size: 0.9375rem;
+  --leading: 1.68;
+  --tracking: -0.011em;
+  --weight-regular: 400;
+  --weight-medium: 500;
+
+  /* layout & rhythm */
+  --measure: 680px;
+  --gutter-label: 112px;
+  --gutter-gap: 2.25rem;
+  --space-section: 3.5rem;
+  --space-item: 1.5rem;
+  --space-row: 0.65rem;
+
+  /* shape & motion */
+  --radius: 3px;
+  --duration: 140ms;
+  --ease: ease;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #111111;
-    --text: #ededec;
-    --muted: #8e8e8b;
-    --subtle: #636360;
+    --ink: #ededec;
+    --ink-muted: #8e8e8b;
+    --ink-subtle: #636360;
     --border: #222220;
     --accent: #d1dff6;
     --accent-ink: #d1dff6;
+
     --link-line: rgba(237, 237, 236, 0.2);
-    --link-hover-bg: transparent;
-    --link-hover-text: var(--accent);
-    --selection: color-mix(in srgb, var(--accent) 24%, transparent);
+    --hover-ink: var(--accent);
+    --hover-bg: transparent;
+    --selection-bg: color-mix(in srgb, var(--accent) 24%, transparent);
   }
 }
+
+/* ==========================================================================
+   base & reset
+   ========================================================================== */
 
 *,
 *::before,
@@ -56,11 +88,11 @@ html {
 
 body {
   background: var(--bg);
-  color: var(--text);
+  color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  line-height: 1.68;
-  letter-spacing: -0.011em;
+  font-size: var(--text-size);
+  line-height: var(--leading);
+  letter-spacing: var(--tracking);
   font-optical-sizing: auto;
   font-feature-settings:
     "ss03" 1,
@@ -71,7 +103,7 @@ body {
 }
 
 main {
-  max-width: 680px;
+  max-width: var(--measure);
   margin: 0 auto;
   padding: clamp(4rem, 12vh, 7rem) 1.5rem 5.5rem;
 }
@@ -85,7 +117,13 @@ main {
   white-space: nowrap;
 }
 
-/* typography: one unified font size across the entire site */
+::selection {
+  background: var(--selection-bg);
+}
+
+/* ==========================================================================
+   typography
+   ========================================================================== */
 
 h1,
 h2,
@@ -94,58 +132,51 @@ h3 {
   line-height: inherit;
 }
 
-h1 {
-  font-weight: 500;
+h1,
+h3,
+strong {
+  font-weight: var(--weight-medium);
   letter-spacing: -0.014em;
 }
 
 h2 {
-  font-weight: 400;
-  color: var(--subtle);
-}
-
-h3 {
-  font-weight: 500;
-  letter-spacing: -0.012em;
+  font-weight: var(--weight-regular);
+  color: var(--ink-subtle);
 }
 
 p + p {
   margin-top: 1rem;
 }
 
-strong {
-  font-weight: 500;
-}
-
-/* links: whisper-quiet underlines in prose, none on UI chrome */
+/* ==========================================================================
+   unified interactive primitive (all links, actions, nav items)
+   ========================================================================== */
 
 a {
-  color: var(--text);
+  color: var(--ink);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   text-decoration-color: var(--link-line);
-  border-radius: 2px;
+  border-radius: var(--radius);
+  padding: 0.05em 0.18em;
+  margin: -0.05em -0.18em;
   transition:
-    color 140ms ease,
-    background-color 140ms ease,
-    text-decoration-color 140ms ease;
+    color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease),
+    text-decoration-color var(--duration) var(--ease);
 }
 
 a:hover {
-  color: var(--link-hover-text);
-  background-color: var(--link-hover-bg);
+  color: var(--hover-ink);
+  background-color: var(--hover-bg);
   text-decoration-color: var(--accent);
 }
 
 a:focus-visible {
-  outline: 2px solid var(--accent-ink);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-::selection {
-  background: var(--selection);
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -154,7 +185,48 @@ a:focus-visible {
   }
 }
 
-/* top bar */
+/* un-underlined UI links (share the exact same hover, focus, padding & motion) */
+
+.topbar-home,
+.topnav a,
+.project-links a,
+.more-list a,
+.writing-list a,
+.post-nav a {
+  text-decoration: none;
+}
+
+/* primary-tone UI links */
+
+.topbar-home,
+.more-list a,
+.writing-list a {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.014em;
+}
+
+/* secondary-tone UI links (consistent muted ink at rest, unified accent hover) */
+
+.topnav a,
+.project-links a,
+.post-nav a {
+  color: var(--ink-muted);
+}
+
+.topnav a:hover,
+.project-links a:hover,
+.post-nav a:hover,
+.topbar-home:hover,
+.more-list a:hover,
+.writing-list a:hover {
+  color: var(--hover-ink);
+  background-color: var(--hover-bg);
+}
+
+/* ==========================================================================
+   layout: top bar & left/right split rows
+   ========================================================================== */
 
 .topbar {
   display: flex;
@@ -164,54 +236,32 @@ a:focus-visible {
   flex-wrap: wrap;
 }
 
-.topbar-home {
-  font-weight: 500;
-  letter-spacing: -0.014em;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.topbar-home:hover {
-  color: var(--muted);
-  background-color: transparent;
-}
-
 .topnav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1rem;
 }
 
-.topnav a {
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.topnav a:hover {
-  color: var(--text);
-  background-color: transparent;
-}
-
 .lede {
   margin-top: 1.5rem;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
-/* sections & benji-style left/right split */
-
-section {
-  margin-top: 3.5rem;
+section,
+article.post,
+footer {
+  margin-top: var(--space-section);
 }
 
 .row {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  column-gap: 2.25rem;
+  grid-template-columns: var(--gutter-label) minmax(0, 1fr);
+  column-gap: var(--gutter-gap);
   align-items: baseline;
 }
 
 .row > h2 {
-  color: var(--subtle);
+  color: var(--ink-subtle);
 }
 
 .row > h2.year {
@@ -219,15 +269,19 @@ section {
 }
 
 .row-body > p {
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .row-body > p.intro {
-  color: var(--text);
+  color: var(--ink);
 }
 
+/* ==========================================================================
+   work & compact two-sided lists (more + writing)
+   ========================================================================== */
+
 .project + .project {
-  margin-top: 1.5rem;
+  margin-top: var(--space-item);
 }
 
 .project-head {
@@ -241,25 +295,13 @@ section {
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 0.9rem;
-}
-
-.project-links a {
-  color: var(--subtle);
-  text-decoration: none;
-}
-
-.project-links a:hover {
-  color: var(--text);
-  background-color: transparent;
+  gap: 0.35rem 1rem;
 }
 
 .project p {
   margin-top: 0.25rem;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
-
-/* shared two-sided compact lists (more + writing) */
 
 .more-list,
 .writing-list {
@@ -277,45 +319,35 @@ section {
 
 .more-list li + li,
 .writing-list li + li {
-  margin-top: 0.65rem;
+  margin-top: var(--space-row);
 }
 
-.more-list a,
-.more-name,
-.writing-list a {
-  color: var(--text);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.more-list a,
 .more-name {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.014em;
   white-space: nowrap;
 }
 
-.more-list a:hover,
-.writing-list a:hover {
-  color: var(--link-hover-text);
-  background-color: var(--link-hover-bg);
+.more-list a {
+  white-space: nowrap;
 }
 
 .more-list li > span:last-child {
-  color: var(--muted);
+  color: var(--ink-muted);
   text-align: right;
 }
 
 .writing-list time,
 .post-meta {
   font-variant-numeric: tabular-nums;
-  color: var(--subtle);
+  color: var(--ink-subtle);
   white-space: nowrap;
 }
 
-/* articles */
-
-article.post {
-  margin-top: 3.5rem;
-}
+/* ==========================================================================
+   articles & footer
+   ========================================================================== */
 
 .post-head {
   display: flex;
@@ -327,22 +359,21 @@ article.post {
 
 .prose {
   margin-top: 2rem;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
-.prose strong {
-  color: var(--text);
+.prose strong,
+.prose h2,
+.prose h3 {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
 }
 
 .prose h2 {
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  color: var(--text);
   margin: 2rem 0 0.75rem;
 }
 
 .prose h3 {
-  color: var(--text);
   margin: 1.5rem 0 0.5rem;
 }
 
@@ -350,7 +381,7 @@ article.post {
   margin: 1.25rem 0;
   padding-left: 1rem;
   border-left: 1px solid var(--border);
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .prose ol,
@@ -375,22 +406,21 @@ article.post {
   flex-wrap: wrap;
 }
 
-.post-nav a {
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.post-nav a:hover {
-  color: var(--text);
-  background-color: transparent;
-}
-
 footer {
-  margin-top: 3.5rem;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
+
+/* ==========================================================================
+   mobile
+   ========================================================================== */
 
 @media (max-width: 640px) {
+  :root {
+    --space-section: 2.75rem;
+    --space-item: 1.6rem;
+    --space-row: 0.85rem;
+  }
+
   main {
     padding: 3rem 1.75rem 5rem;
   }
@@ -407,24 +437,9 @@ footer {
     margin-bottom: 0.85rem;
   }
 
-  section,
-  article.post,
-  footer {
-    margin-top: 2.75rem;
-  }
-
-  .project + .project {
-    margin-top: 1.6rem;
-  }
-
   .more-list li,
   .writing-list li {
     display: block;
-  }
-
-  .more-list li + li,
-  .writing-list li + li {
-    margin-top: 0.85rem;
   }
 
   .more-list li > span:last-child,
