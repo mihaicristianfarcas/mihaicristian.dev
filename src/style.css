@@ -255,6 +255,27 @@ footer {
   color: var(--ink-muted);
 }
 
+/* the whole project is its title's link; the links in its line stay their own */
+.project {
+  position: relative;
+}
+
+.project h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.project p a {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project:hover h3 a {
+    color: var(--hover-ink);
+  }
+}
+
 .writing-list {
   list-style: none;
   padding: 0;
