@@ -48,6 +48,25 @@
   --radius: 3px;
   --duration: 140ms;
   --ease: ease;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* a project's pictures, rising from behind it on hover */
+  --peek-height: 4.5rem;
+  --peek-gap: 0.3rem;
+  --peek-rise: 750ms;
+  --peek-fall: 500ms;
+  --peek-lift: 0.4rem;
+
+  /* a picture opened from there */
+  --zoom-close: 220ms;
+  --zoom-slide: 420ms;
+  /* the viewer is one fixed grid: edge, gap, count and close, gap, picture, gap,
+     caption, gap, edge; and across: edge, gap, arrow, gap, picture, gap, arrow,
+     gap, edge. every gap is the same size, so nothing moves between pictures */
+  --zoom-gap: 1.5rem;
+  --zoom-arrow: 1.5rem;
+  --zoom-max: 1600px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -276,27 +295,329 @@ footer {
   }
 }
 
-.writing-list {
-  list-style: none;
+/*
+ * a project's pictures, in a line just over it: the line's foot is a hair above the project's title and
+ * nothing shows below it, so a picture let down by its own height waits behind the project (mouse only)
+ */
+.peek {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .peek {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + var(--peek-lift));
+    display: flex;
+    height: var(--peek-height);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /*
+   * once they're up, the pointer can go over to them (across the hair between) and they stay; down,
+   * they're clipped away, so they can't catch it
+   */
+  .project:hover::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: var(--peek-lift);
+  }
+
+  .peek > button {
+    --k: 0;
+    flex: none;
+    box-sizing: content-box;
+    height: 100%;
+    aspect-ratio: 16 / 10;
+    /* the gap to the next picture is part of this one: the text behind doesn't show through it, and
+       the pointer never falls through it */
+    padding: 0 var(--peek-gap) 0 0;
+    border: 0;
+    background: var(--bg);
+    cursor: zoom-in;
+    pointer-events: auto;
+    transform: translate3d(0, 101%, 0);
+    /* they go back down together, a touch faster */
+    transition: transform var(--peek-fall) var(--ease-in-out) calc(var(--k) * 30ms);
+  }
+
+  .peek > :nth-child(2) { --k: 1; }
+  .peek > :nth-child(3) { --k: 2; }
+  .peek > :nth-child(4) { --k: 3; }
+
+  .peek picture {
+    display: contents;
+  }
+
+  .peek img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: var(--border);
+  }
+
+  /* the line clips anything outside it, so the ring goes inside the picture */
+  .peek > button:focus-visible {
+    outline: none;
+  }
+
+  .peek > button:focus-visible img {
+    outline: var(--focus-ring);
+    outline-offset: -2px;
+  }
+
+  /* and rise one after another (and stay while one of them is open) */
+  .project:hover .peek > button,
+  .project:has(:focus-visible) .peek > button,
+  .project:has(.zoom[open]) .peek > button {
+    transform: none;
+    transition: transform var(--peek-rise) var(--ease-out) calc(var(--k) * 60ms);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .peek > button,
+  .project:hover .peek > button,
+  .project:has(:focus-visible) .peek > button,
+  .project:has(.zoom[open]) .peek > button {
+    transform: none;
+    transition: opacity 200ms var(--ease);
+  }
+
+  .peek > button {
+    opacity: 0;
+  }
+
+  .project:hover .peek > button,
+  .project:has(:focus-visible) .peek > button,
+  .project:has(.zoom[open]) .peek > button {
+    opacity: 1;
+  }
+}
+
+/*
+ * a project's pictures, opened over the page at the one clicked, side by side in a row that slides to
+ * the one chosen (so it comes in from the side it's on): the arrows at the sides, or the arrow keys, go
+ * round them; a click anywhere else, or esc, puts them away
+ */
+.zoom {
+  /* pinned to the window while it fades out too, when the browser no longer treats it as modal */
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
   padding: 0;
-}
-
-.writing-list li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.35rem 1.25rem;
-}
-
-.writing-list li + li {
-  margin-top: var(--space-row);
-}
-
-.writing-list time,
-.post-meta {
-  font-variant-numeric: tabular-nums;
+  border: 0;
+  background: none;
   color: var(--ink-muted);
-  white-space: nowrap;
+  container-type: size;
+  /* the picture's box is 16:10, as large as the gaps allow */
+  /* one and two lines of text, in rem so the arrows' bigger type doesn't change them */
+  --row: calc(var(--text-size) * var(--leading));
+  --cap: calc(2 * var(--row));
+  --pic-w: min(100cqw - 4 * var(--zoom-gap) - 2 * var(--zoom-arrow), (100cqh - 4 * var(--zoom-gap) - var(--row) - var(--cap)) * 1.6, var(--zoom-max));
+  --pic-h: calc(var(--pic-w) / 1.6);
+  /* whatever room is left over is shared out evenly between the gaps */
+  --gap-y: calc((100cqh - var(--row) - var(--pic-h) - var(--cap)) / 4);
+  --gap-x: calc((100cqw - 2 * var(--zoom-arrow) - var(--pic-w)) / 4);
+  --pic-x: calc(2 * var(--gap-x) + var(--zoom-arrow));
+  /* the text above and below the picture keeps to the page's column, at its text edges */
+  --col-x: max(var(--zoom-gap), 50cqw - var(--measure) / 2 + 1.5rem);
+  /* the pictures either side stay laid out, so they load before they slide in */
+  overflow: visible;
+  /* it shows at once and its parts make the page's entrance; it fades as a whole to close */
+  opacity: 0;
+  transition:
+    opacity var(--zoom-close) var(--ease-out),
+    overlay var(--zoom-close) allow-discrete,
+    display var(--zoom-close) allow-discrete;
+}
+
+.zoom[open] {
+  opacity: 1;
+}
+
+/* the page's entrance, top to bottom: count and close, then the picture and its arrows,
+   then the caption. it runs each time the viewer opens, never when the picture changes */
+.zoom[open] *:is(.count, .zoom-close span, .nav label, .slide img, .slide figcaption) {
+  animation: enter var(--enter-duration) var(--enter-ease) both;
+  animation-delay: calc(var(--i, 0) * var(--enter-step));
+}
+
+.zoom[open] *:is(.count, .zoom-close span) { --i: 0; }
+.zoom[open] *:is(.nav label, .slide img) { --i: 1; }
+.zoom[open] .slide figcaption { --i: 2; }
+
+.zoom::backdrop {
+  background: var(--bg);
+  opacity: 0;
+  transition:
+    opacity var(--zoom-close) var(--ease-out),
+    overlay var(--zoom-close) allow-discrete,
+    display var(--zoom-close) allow-discrete;
+}
+
+.zoom[open]::backdrop {
+  opacity: 1;
+  transition-duration: var(--enter-duration);
+  transition-timing-function: var(--enter-ease);
+}
+
+@starting-style {
+  .zoom[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* the whole view puts them away, the pictures too; it says so in the corner, where tab brings it */
+.zoom-close {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: var(--gap-y) var(--col-x);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: zoom-out;
+}
+
+.zoom-close:focus-visible {
+  outline: none;
+}
+
+.zoom-close:focus-visible span {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  pointer-events: none;
+  transform: translate3d(calc(var(--at, 0) * -100%), 0, 0);
+  transition: transform var(--zoom-slide) var(--ease-out);
+}
+
+.zoom:has(> input:nth-of-type(2):checked) .track { --at: 1; }
+.zoom:has(> input:nth-of-type(3):checked) .track { --at: 2; }
+.zoom:has(> input:nth-of-type(4):checked) .track { --at: 3; }
+
+.slide {
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-rows: calc(2 * var(--gap-y) + var(--row)) var(--pic-h) var(--gap-y) var(--cap);
+  justify-items: center;
+}
+
+.slide picture {
+  display: contents;
+}
+
+.slide img {
+  grid-row: 2;
+  align-self: center;
+  display: block;
+  /* as big as the box lets it be, whatever its shape (--r is its width over height) */
+  width: min(var(--pic-w), var(--pic-h) * var(--r, 1.6));
+  height: auto;
+  border-radius: var(--radius);
+  /* the thumbnail is already here, so it stands in until the full picture arrives */
+  background: var(--border) var(--ph, none) center top / cover no-repeat;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 12px 40px rgb(0 0 0 / 12%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .slide img {
+    background-image: var(--ph-dark, var(--ph, none));
+  }
+}
+
+/* what the picture shows, in a fixed two-line row under it, going with it;
+   its last line is as far from the bottom as the count is from the top */
+.slide figcaption {
+  grid-row: 4;
+  max-width: calc(100cqw - 2 * var(--col-x));
+  align-content: end;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* the arrows and the count stay where they are; only the current picture's are there */
+.nav {
+  display: contents;
+}
+
+.nav > * {
+  visibility: hidden;
+}
+
+:checked + .nav > * {
+  visibility: visible;
+}
+
+.nav label {
+  position: absolute;
+  /* the whole strip beside the picture clicks; the arrow sits midway, level with the picture */
+  top: calc(2 * var(--gap-y) + var(--row));
+  bottom: calc(2 * var(--gap-y) + var(--cap));
+  z-index: 3;
+  width: var(--pic-x);
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--duration) var(--ease);
+}
+
+.nav label:hover {
+  color: var(--hover-ink);
+}
+
+.prev {
+  left: 0;
+}
+
+.next {
+  right: 0;
+}
+
+.count {
+  position: absolute;
+  top: var(--gap-y);
+  left: var(--col-x);
+  z-index: 3;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* only the fade is left: nothing rises or blurs */
+  .zoom[open] *:is(.count, .zoom-close span, .nav label, .slide img, .slide figcaption) {
+    animation-name: enter-fade;
+  }
+
+  .track {
+    transition: none;
+  }
 }
 
 /* ==========================================================================
@@ -376,6 +697,10 @@ footer {
     padding: 3.5rem 1.75rem;
   }
 
+  .zoom {
+    --col-x: 1.75rem;
+  }
+
   .topbar {
     gap: 0.65rem 1.25rem;
   }
@@ -409,6 +734,12 @@ footer {
   --enter-duration: 700ms;
   --enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --enter-step: 60ms; /* between top-level blocks */
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes enter {
