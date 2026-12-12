@@ -47,7 +47,7 @@ export default {
 
     headers.set(
       "Content-Security-Policy",
-      "default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; require-trusted-types-for 'script'",
+      "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; require-trusted-types-for 'script'",
     );
     headers.set("Cross-Origin-Opener-Policy", "same-origin");
     headers.set("X-Content-Type-Options", "nosniff");

@@ -328,7 +328,7 @@ footer {
     height: var(--peek-lift);
   }
 
-  .peek > button {
+  .peek > a {
     --k: 0;
     flex: none;
     box-sizing: content-box;
@@ -337,7 +337,7 @@ footer {
     /* the gap to the next picture is part of this one: the text behind doesn't show through it, and
        the pointer never falls through it */
     padding: 0 var(--peek-gap) 0 0;
-    border: 0;
+    border-radius: 0;
     background: var(--bg);
     cursor: zoom-in;
     pointer-events: auto;
@@ -364,40 +364,40 @@ footer {
   }
 
   /* the line clips anything outside it, so the ring goes inside the picture */
-  .peek > button:focus-visible {
+  .peek > a:focus-visible {
     outline: none;
   }
 
-  .peek > button:focus-visible img {
+  .peek > a:focus-visible img {
     outline: var(--focus-ring);
     outline-offset: -2px;
   }
 
   /* and rise one after another (and stay while one of them is open) */
-  .project:hover .peek > button,
-  .project:has(:focus-visible) .peek > button,
-  .project:has(.zoom[open]) .peek > button {
+  .project:hover .peek > a,
+  .project:has(:focus-visible) .peek > a,
+  .project:has(.zoom[open]) .peek > a {
     transform: none;
     transition: transform var(--peek-rise) var(--ease-out) calc(var(--k) * 60ms);
   }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
-  .peek > button,
-  .project:hover .peek > button,
-  .project:has(:focus-visible) .peek > button,
-  .project:has(.zoom[open]) .peek > button {
+  .peek > a,
+  .project:hover .peek > a,
+  .project:has(:focus-visible) .peek > a,
+  .project:has(.zoom[open]) .peek > a {
     transform: none;
     transition: opacity 200ms var(--ease);
   }
 
-  .peek > button {
+  .peek > a {
     opacity: 0;
   }
 
-  .project:hover .peek > button,
-  .project:has(:focus-visible) .peek > button,
-  .project:has(.zoom[open]) .peek > button {
+  .project:hover .peek > a,
+  .project:has(:focus-visible) .peek > a,
+  .project:has(.zoom[open]) .peek > a {
     opacity: 1;
   }
 }
@@ -449,13 +449,13 @@ footer {
 
 /* the page's entrance, top to bottom: count and close, then the picture and its arrows,
    then the caption. it runs each time the viewer opens, never when the picture changes */
-.zoom[open] *:is(.count, .zoom-close span, .nav label, .slide img, .slide figcaption) {
+.zoom[open] *:is(.count, .zoom-close span, .nav button, .slide img, .slide figcaption) {
   animation: enter var(--enter-duration) var(--enter-ease) both;
   animation-delay: calc(var(--i, 0) * var(--enter-step));
 }
 
 .zoom[open] *:is(.count, .zoom-close span) { --i: 0; }
-.zoom[open] *:is(.nav label, .slide img) { --i: 1; }
+.zoom[open] *:is(.nav button, .slide img) { --i: 1; }
 .zoom[open] .slide figcaption { --i: 2; }
 
 .zoom::backdrop {
@@ -471,6 +471,14 @@ footer {
   opacity: 1;
   transition-duration: var(--enter-duration);
   transition-timing-function: var(--enter-ease);
+}
+
+/* viewer.js fades it out first and closes it after, so every browser gets the fade */
+.zoom[open].closing,
+.zoom[open].closing::backdrop {
+  opacity: 0;
+  transition-duration: var(--zoom-close);
+  transition-timing-function: var(--ease-out);
 }
 
 @starting-style {
@@ -516,9 +524,10 @@ footer {
   transition: transform var(--zoom-slide) var(--ease-out);
 }
 
-.zoom:has(> input:nth-of-type(2):checked) .track { --at: 1; }
-.zoom:has(> input:nth-of-type(3):checked) .track { --at: 2; }
-.zoom:has(> input:nth-of-type(4):checked) .track { --at: 3; }
+/* opening at a picture jumps straight to it; only moving between pictures slides */
+.zoom.instant .track {
+  transition: none;
+}
 
 .slide {
   flex: 0 0 100%;
@@ -560,20 +569,12 @@ footer {
   text-wrap: balance;
 }
 
-/* the arrows and the count stay where they are; only the current picture's are there */
+/* the arrows and the count stay where they are; viewer.js keeps the count current */
 .nav {
   display: contents;
 }
 
-.nav > * {
-  visibility: hidden;
-}
-
-:checked + .nav > * {
-  visibility: visible;
-}
-
-.nav label {
+.nav button {
   position: absolute;
   /* the whole strip beside the picture clicks; the arrow sits midway, level with the picture */
   top: calc(2 * var(--gap-y) + var(--row));
@@ -582,14 +583,29 @@ footer {
   width: var(--pic-x);
   display: grid;
   place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   font-size: 1.25rem;
   cursor: pointer;
   user-select: none;
   transition: color var(--duration) var(--ease);
 }
 
-.nav label:hover {
+.nav button:hover {
   color: var(--hover-ink);
+}
+
+.nav button:focus-visible {
+  outline: none;
+}
+
+.nav button:focus-visible span {
+  outline: var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: var(--radius);
 }
 
 .prev {
@@ -611,7 +627,7 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
   /* only the fade is left: nothing rises or blurs */
-  .zoom[open] *:is(.count, .zoom-close span, .nav label, .slide img, .slide figcaption) {
+  .zoom[open] *:is(.count, .zoom-close span, .nav button, .slide img, .slide figcaption) {
     animation-name: enter-fade;
   }
 
