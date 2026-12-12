@@ -8,8 +8,8 @@
 // The look and every animation stay in style.css; this only moves state around.
 
 (() => {
-  // a little over --zoom-close, in case transitionend never comes (reduced motion, hidden tab)
-  const CLOSE_FALLBACK_MS = 320;
+  // a little over --zoom-close (260ms), in case transitionend never comes (reduced motion, hidden tab)
+  const CLOSE_FALLBACK_MS = 360;
 
   // style.css hands keyboard focus over to .focused below once this has run
   document.documentElement.classList.add("js");

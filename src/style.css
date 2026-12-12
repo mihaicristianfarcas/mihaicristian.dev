@@ -59,7 +59,7 @@
   --peek-lift: 0.4rem;
 
   /* a picture opened from there */
-  --zoom-close: 220ms;
+  --zoom-close: 260ms;
   --zoom-slide: 420ms;
   /* the viewer is one fixed grid: edge, gap, count and close, gap, picture, gap,
      caption, gap, edge; and across: edge, gap, arrow, gap, picture, gap, arrow,
@@ -467,6 +467,19 @@ footer {
 .zoom[open] *:is(.nav button, .slide img) { --i: 1; }
 .zoom[open] .slide figcaption { --i: 2; }
 
+/* and leaves the way it came, quicker and all at once: each part sinks back and blurs while the
+   whole view fades (viewer.js adds .closing, waits for the fade, then closes it) */
+.zoom[open].closing *:is(.count, .zoom-close span, .nav button, .slide img, .slide figcaption) {
+  animation: leave var(--zoom-close) ease-in both;
+}
+
+@keyframes leave {
+  to {
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+}
+
 .zoom::backdrop {
   background: var(--bg);
   opacity: 0;
@@ -638,6 +651,10 @@ footer {
   /* only the fade is left: nothing rises or blurs */
   .zoom[open] *:is(.count, .zoom-close span, .nav button, .slide img, .slide figcaption) {
     animation-name: enter-fade;
+  }
+
+  .zoom[open].closing *:is(.count, .zoom-close span, .nav button, .slide img, .slide figcaption) {
+    animation: none;
   }
 
   .track {
