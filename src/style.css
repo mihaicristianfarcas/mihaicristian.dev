@@ -311,7 +311,9 @@ footer {
     bottom: calc(100% + var(--peek-lift));
     display: flex;
     height: var(--peek-height);
-    overflow: hidden;
+    /* clip, not hidden: a hidden box can still be scrolled, and focusing a picture that's
+       still rising would scroll the line and make every picture jump */
+    overflow: clip;
     pointer-events: none;
   }
 
@@ -373,9 +375,14 @@ footer {
     outline-offset: -2px;
   }
 
-  /* and rise one after another (and stay while one of them is open) */
+  /*
+   * and rise one after another (and stay while one of them is open). on the keyboard, viewer.js
+   * marks the project .focused while focus is anywhere inside it: :has(:focus-visible) alone lets go
+   * for an instant between two elements, which restarts the rise and makes the pictures stutter
+   */
   .project:hover .peek > a,
-  .project:has(:focus-visible) .peek > a,
+  .project.focused .peek > a,
+  :root:not(.js) .project:has(:focus-visible) .peek > a,
   .project:has(.zoom[open]) .peek > a {
     transform: none;
     transition: transform var(--peek-rise) var(--ease-out) calc(var(--k) * 60ms);
@@ -385,7 +392,8 @@ footer {
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
   .peek > a,
   .project:hover .peek > a,
-  .project:has(:focus-visible) .peek > a,
+  .project.focused .peek > a,
+  :root:not(.js) .project:has(:focus-visible) .peek > a,
   .project:has(.zoom[open]) .peek > a {
     transform: none;
     transition: opacity 200ms var(--ease);
@@ -396,7 +404,8 @@ footer {
   }
 
   .project:hover .peek > a,
-  .project:has(:focus-visible) .peek > a,
+  .project.focused .peek > a,
+  :root:not(.js) .project:has(:focus-visible) .peek > a,
   .project:has(.zoom[open]) .peek > a {
     opacity: 1;
   }

@@ -11,9 +11,22 @@
   // a little over --zoom-close, in case transitionend never comes (reduced motion, hidden tab)
   const CLOSE_FALLBACK_MS = 320;
 
+  // style.css hands keyboard focus over to .focused below once this has run
+  document.documentElement.classList.add("js");
+
   for (const project of document.querySelectorAll(".project")) {
     const dialog = project.querySelector("dialog.zoom");
     if (!dialog) continue;
+
+    // keep the pictures up while keyboard focus moves around inside the project (title, pictures,
+    // links, viewer); let them down only once it leaves. moving from one element to the next has
+    // an instant with neither focused, and a CSS-only rule restarts the rise there
+    project.addEventListener("focusin", (e) => {
+      if (e.target.matches(":focus-visible")) project.classList.add("focused");
+    });
+    project.addEventListener("focusout", (e) => {
+      if (!project.contains(e.relatedTarget)) project.classList.remove("focused");
+    });
 
     const links = [...project.querySelectorAll(".peek > a")];
     const slides = [...dialog.querySelectorAll(".slide")];
