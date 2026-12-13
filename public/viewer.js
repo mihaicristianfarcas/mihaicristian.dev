@@ -1,8 +1,11 @@
 // A project's pictures, opened over the page at the one clicked.
 //
 // Without this file every picture is a plain link to its full-size image. With it:
+//   - every picture is fetched once the page has loaded, and a project's are decoded as soon as
+//     the pointer or focus reaches it, so the viewer never opens on a picture still arriving
 //   - a click opens the project's one viewer at that picture
 //   - the arrows (on screen, or the arrow keys) move between pictures
+//   - Tab goes round the viewer's buttons and never leaves it for the browser's own bar
 //   - close, Esc or a click outside fades it out first, then closes it, in every browser
 //     (CSS alone can't keep a closing <dialog> on screen in Safari and Firefox)
 // The look and every animation stay in style.css; this only moves state around.
@@ -13,6 +16,17 @@
 
   // style.css hands keyboard focus over to .focused below once this has run
   document.documentElement.classList.add("js");
+
+  // the thumbnails and the full pictures are lazy in the HTML, so a visit without this file only
+  // downloads what it shows. with it, they all come right after the page itself, thumbnails first
+  const fetchAll = () => {
+    for (const img of document.querySelectorAll(".peek img, .zoom img")) img.loading = "eager";
+  };
+  if (document.readyState === "complete") fetchAll();
+  else addEventListener("load", fetchAll, { once: true });
+
+  // the viewer that's open, and how to move around it; at most one at a time
+  let current = null;
 
   for (const project of document.querySelectorAll(".project")) {
     const dialog = project.querySelector("dialog.zoom");
@@ -30,9 +44,30 @@
 
     const links = [...project.querySelectorAll(".peek > a")];
     const slides = [...dialog.querySelectorAll(".slide")];
+    const pictures = slides.map((slide) => slide.querySelector("img"));
     const count = dialog.querySelector(".count");
+    const prev = dialog.querySelector(".prev");
+    const next = dialog.querySelector(".next");
+    const closeButton = dialog.querySelector(".zoom-close");
+    // Tab's order: the arrows, then close (where the viewer starts), then round again
+    const controls = [prev, next, closeButton];
     const total = slides.length;
     let at = 0;
+    let opening = false;
+
+    // resolves once every picture is decoded and ready to paint (or has failed, and its thumbnail
+    // stands in). cheap to ask again: a decoded picture resolves at once
+    const ready = () =>
+      Promise.all(
+        pictures.map((img) => {
+          img.loading = "eager";
+          return img.decode().catch(() => {});
+        }),
+      );
+
+    // a pointer heading for the pictures, or focus reaching them, gets them decoding before the click
+    project.addEventListener("pointerenter", ready);
+    project.addEventListener("focusin", ready);
 
     const show = (i) => {
       at = (i + total) % total;
@@ -61,24 +96,48 @@
       timer = setTimeout(done, CLOSE_FALLBACK_MS);
     };
 
+    const viewer = {
+      dialog,
+      prev: () => show(at - 1),
+      next: () => show(at + 1),
+      // Tab and Shift-Tab step through the buttons and wrap at either end, like the rest of the
+      // page does in a loop; from anywhere else (the page itself, after the browser's bar) they
+      // come back in at the first or the last
+      tab: (back) => {
+        const k = controls.indexOf(document.activeElement);
+        const to = k === -1 ? (back ? controls.length - 1 : 0) : k + (back ? -1 : 1);
+        controls[(to + controls.length) % controls.length].focus();
+      },
+      // focus that came back to the page without landing on a button goes to close, where it started
+      refocus: () => {
+        if (!controls.includes(document.activeElement)) closeButton.focus();
+      },
+    };
+
     links.forEach((link, i) => {
-      link.addEventListener("click", (e) => {
+      link.addEventListener("click", async (e) => {
         // cmd/ctrl/shift-click still opens the image itself
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
+        if (dialog.open || opening) return;
+        // open only once the pictures can paint whole: never a thumbnail sharpening into the picture
+        opening = true;
+        await ready();
+        opening = false;
         // land on the picture clicked without sliding past the others
         dialog.classList.add("instant");
         show(i);
         dialog.showModal();
+        current = viewer;
         requestAnimationFrame(() =>
           requestAnimationFrame(() => dialog.classList.remove("instant")),
         );
       });
     });
 
-    dialog.querySelector(".prev").addEventListener("click", () => show(at - 1));
-    dialog.querySelector(".next").addEventListener("click", () => show(at + 1));
-    dialog.querySelector(".zoom-close").addEventListener("click", close);
+    prev.addEventListener("click", viewer.prev);
+    next.addEventListener("click", viewer.next);
+    closeButton.addEventListener("click", close);
 
     // Esc: fade out like the close button instead of vanishing
     dialog.addEventListener("cancel", (e) => {
@@ -86,14 +145,29 @@
       close();
     });
 
-    dialog.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        show(at - 1);
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        show(at + 1);
-      }
+    dialog.addEventListener("close", () => {
+      if (current === viewer) current = null;
     });
   }
+
+  // on the document, not the viewer: they still work when focus has slipped out of it to the page
+  document.addEventListener("keydown", (e) => {
+    if (!current || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "Tab") {
+      e.preventDefault();
+      current.tab(e.shiftKey);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      current.prev();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      current.next();
+    }
+  });
+
+  // coming back from the browser's address bar, Safari can give the page focus without putting it
+  // on anything. the browser settles where focus lands after this event, so look once it has
+  addEventListener("focus", () => {
+    if (current) setTimeout(() => current?.refocus());
+  });
 })();

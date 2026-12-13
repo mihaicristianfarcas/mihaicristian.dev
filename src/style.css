@@ -99,6 +99,13 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* the page behind an open viewer stays where it was: the wheel, the trackpad and touch have
+   nothing to scroll. the gutter keeps the page from shifting where scrollbars take up room */
+html:has(.zoom[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 body {
   background: var(--bg);
   color: var(--ink);
@@ -442,7 +449,7 @@ footer {
   --pic-x: calc(2 * var(--gap-x) + var(--zoom-arrow));
   /* the text above and below the picture keeps to the page's column, at its text edges */
   --col-x: max(var(--zoom-gap), 50cqw - var(--measure) / 2 + 1.5rem);
-  /* the pictures either side stay laid out, so they load before they slide in */
+  /* the pictures either side stay laid out, so they're painted before they slide in */
   overflow: visible;
   /* it shows at once and its parts make the page's entrance; it fades as a whole to close */
   opacity: 0;
@@ -570,7 +577,7 @@ footer {
   width: min(var(--pic-w), var(--pic-h) * var(--r, 1.6));
   height: auto;
   border-radius: var(--radius);
-  /* the thumbnail is already here, so it stands in until the full picture arrives */
+  /* viewer.js opens it only once the full picture is decoded; the thumbnail stands in if it fails */
   background: var(--border) var(--ph, none) center top / cover no-repeat;
   box-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 12px 40px rgb(0 0 0 / 12%);
 }
