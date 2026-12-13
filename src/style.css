@@ -443,6 +443,10 @@ footer {
   --cap: calc(2 * var(--row));
   --pic-w: min(100cqw - 4 * var(--zoom-gap) - 2 * var(--zoom-arrow), (100cqh - 4 * var(--zoom-gap) - var(--row) - var(--cap)) * 1.6, var(--zoom-max));
   --pic-h: calc(var(--pic-w) / 1.6);
+  /* rounded like a thumbnail scaled up, and then a third less, since the same proportion looks
+     rounder this big: --radius (3px) over a thumbnail's width (--peek-height x 1.6 = 115.2px),
+     times 2/3. CSS can't divide one length by another everywhere yet, so they're numbers here */
+  --pic-radius: calc(var(--pic-w) * 2 / 115.2);
   /* whatever room is left over is shared out evenly between the gaps */
   --gap-y: calc((100cqh - var(--row) - var(--pic-h) - var(--cap)) / 4);
   --gap-x: calc((100cqw - 2 * var(--zoom-arrow) - var(--pic-w)) / 4);
@@ -576,7 +580,7 @@ footer {
   /* as big as the box lets it be, whatever its shape (--r is its width over height) */
   width: min(var(--pic-w), var(--pic-h) * var(--r, 1.6));
   height: auto;
-  border-radius: var(--radius);
+  border-radius: var(--pic-radius);
   /* viewer.js opens it only once the full picture is decoded; the thumbnail stands in if it fails */
   background: var(--border) var(--ph, none) center top / cover no-repeat;
   box-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 12px 40px rgb(0 0 0 / 12%);
