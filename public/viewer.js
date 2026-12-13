@@ -4,7 +4,8 @@
 //   - every picture is fetched once the page has loaded, and a project's are decoded as soon as
 //     the pointer or focus reaches it, so the viewer never opens on a picture still arriving
 //   - a click opens the project's one viewer at that picture
-//   - the arrows (on screen, or the arrow keys) move between pictures
+//   - the arrows (on screen, or the arrow keys) move between pictures, and round the ends the
+//     way they're going: past the last, the first comes in from the right, like any next one
 //   - Tab goes round the viewer's buttons and never leaves it for the browser's own bar
 //   - close, Esc or a click outside fades it out first, then closes it, in every browser
 //     (CSS alone can't keep a closing <dialog> on screen in Safari and Firefox)
@@ -13,6 +14,8 @@
 (() => {
   // a little over --zoom-close (260ms), in case transitionend never comes (reduced motion, hidden tab)
   const CLOSE_FALLBACK_MS = 360;
+  // the same for --zoom-slide (420ms), the slide round an end
+  const WRAP_FALLBACK_MS = 520;
 
   // style.css hands keyboard focus over to .focused below once this has run
   document.documentElement.classList.add("js");
@@ -49,6 +52,7 @@
     const prev = dialog.querySelector(".prev");
     const next = dialog.querySelector(".next");
     const closeButton = dialog.querySelector(".zoom-close");
+    const track = dialog.querySelector(".track");
     // Tab's order: the arrows, then close (where the viewer starts), then round again
     const controls = [prev, next, closeButton];
     const total = slides.length;
@@ -69,14 +73,49 @@
     project.addEventListener("pointerenter", ready);
     project.addEventListener("focusin", ready);
 
-    const show = (i) => {
+    // where the track is put without sliding there
+    const jump = (pos) => {
+      dialog.classList.add("instant");
+      dialog.style.setProperty("--at", pos);
+      track.getBoundingClientRect(); // commits the jump before the slide comes back
+      dialog.classList.remove("instant");
+    };
+
+    // a slide round an end still under way: undone at once by what comes next, or once it's there
+    let wrap = null;
+    const settle = () => {
+      if (!wrap) return;
+      const { slide, timer, onEnd } = wrap;
+      wrap = null;
+      clearTimeout(timer);
+      track.removeEventListener("transitionend", onEnd);
+      // the picture goes back to its place and the track with it, in the same frame: nothing moves
+      slide.style.transform = "";
+      jump(at);
+    };
+
+    // pos is where the track goes: -1 and total are the ends' far sides, where the picture at the
+    // other end stands in for the slide over (it's moved there just for it)
+    const show = (i, pos = i) => {
+      settle();
       at = (i + total) % total;
-      dialog.style.setProperty("--at", at);
+      if (pos !== at) {
+        const slide = slides[at];
+        slide.style.transform = `translate3d(${(pos - at) * 100}%, 0, 0)`;
+        const onEnd = (e) => {
+          if (e.target === track && e.propertyName === "transform") settle();
+        };
+        track.addEventListener("transitionend", onEnd);
+        wrap = { slide, onEnd, timer: setTimeout(settle, WRAP_FALLBACK_MS) };
+      }
+      dialog.style.setProperty("--at", pos);
       count.textContent = `${at + 1} / ${total}`;
       // only the current picture and its caption are there for screen readers
       slides.forEach((slide, k) => {
         slide.inert = k !== at;
       });
+      // with no slide (reduced motion), there's nothing to wait for
+      if (wrap && getComputedStyle(track).transitionDuration === "0s") settle();
     };
 
     const close = () => {
@@ -98,8 +137,8 @@
 
     const viewer = {
       dialog,
-      prev: () => show(at - 1),
-      next: () => show(at + 1),
+      prev: () => show(at - 1, at - 1),
+      next: () => show(at + 1, at + 1),
       // Tab and Shift-Tab step through the buttons and wrap at either end, like the rest of the
       // page does in a loop; from anywhere else (the page itself, after the browser's bar) they
       // come back in at the first or the last
