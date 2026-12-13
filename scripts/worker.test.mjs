@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { createHash } from "node:crypto";
 import worker from "../worker/index.js";
+import { SCROLL_RESTORE_HASH, SCROLL_RESTORE_JS } from "../worker/scroll-restore.js";
 
 const env = (status = 200, contentType = "text/html; charset=utf-8") => ({
   ASSETS: {
@@ -113,4 +115,12 @@ test("404 responses keep status and avoid long caching", async () => {
   );
   assert.equal(res.status, 404);
   assert.equal(res.headers.get("Cache-Control"), null);
+});
+
+// the page's one inline script, which puts the scroll back on reload, runs only if the CSP names its hash
+test("the CSP lets the inline scroll-restore script run, by its current hash", async () => {
+  const hash = `sha256-${createHash("sha256").update(SCROLL_RESTORE_JS).digest("base64")}`;
+  assert.equal(SCROLL_RESTORE_HASH, hash, `worker/scroll-restore.js: set SCROLL_RESTORE_HASH to "${hash}"`);
+  const res = await worker.fetch(new Request("https://mihaicristian.dev/"), env());
+  assert.match(res.headers.get("Content-Security-Policy") ?? "", new RegExp(`script-src 'self' '${hash.replace(/[+/=]/g, "\\$&")}'`));
 });

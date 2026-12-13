@@ -1,3 +1,5 @@
+import { SCROLL_RESTORE_HASH } from "./scroll-restore.js";
+
 const PROJECT_REDIRECTS = new Map([
   ["/projects/helio", "https://helio.mihaicristian.dev/"],
   ["/projects/pingpong", "https://helio.mihaicristian.dev/"],
@@ -47,7 +49,7 @@ export default {
 
     headers.set(
       "Content-Security-Policy",
-      "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; require-trusted-types-for 'script'",
+      `default-src 'none'; script-src 'self' '${SCROLL_RESTORE_HASH}'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; require-trusted-types-for 'script'`,
     );
     headers.set("Cross-Origin-Opener-Policy", "same-origin");
     headers.set("X-Content-Type-Options", "nosniff");

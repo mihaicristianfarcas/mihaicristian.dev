@@ -13,6 +13,8 @@ const SITE_URL = "https://mihaicristian.dev";
 const SITE_NAME = "Mihai-Cristian Farcaș";
 const X_HANDLE = "@mihaicristianf";
 
+import { SCROLL_RESTORE_JS } from "../worker/scroll-restore.js";
+
 const root = resolve(import.meta.dirname, "..");
 const srcDir = resolve(root, "src");
 const writingDir = resolve(srcDir, "writing");
@@ -297,10 +299,10 @@ function renderShell({
     <meta name="twitter:description" content="${escapeHtml(description)}" />
     <script type="application/ld+json">${jsonLd}</script>
     <style>${css}</style>
+    ${SCROLL_RESTORE}
   </head>
   <body>
     <main>${body}</main>
-    ${SCROLL_RESTORE}
   </body>
 </html>
 `;
@@ -314,12 +316,8 @@ cpSync(pubDir, distDir, {
   filter: (src) => !src.endsWith(".DS_Store"),
 });
 
-// Where a reload or Back lands, put back by the page itself before its first paint, at the end
-// of <body> so everything above it is laid out. Left to the browser, Safari paints the top first
-// and jumps there ~50 ms later (so the name, the one thing that doesn't fade in, flashes), and a
-// scroll or a focus change before that jump cancels it, leaving the page at the top. A fresh
-// visit still starts at the top (or at its #fragment).
-const SCROLL_RESTORE = `<script>(()=>{try{const k="scroll:"+location.pathname,n=performance.getEntriesByType("navigation")[0],y=sessionStorage.getItem(k);history.scrollRestoration="manual";if(y!==null&&n&&(n.type==="reload"||n.type==="back_forward"))scrollTo(0,+y);addEventListener("pagehide",()=>sessionStorage.setItem(k,scrollY))}catch{}})()</script>`;
+// put back where a reload or Back lands, before the first paint: see worker/scroll-restore.js
+const SCROLL_RESTORE = `<script>${SCROLL_RESTORE_JS}</script>`;
 
 // 2. Build root HTML pages (index + 404)
 const css = minifyCss(readFileSync(resolve(srcDir, "style.css"), "utf8"));
@@ -331,7 +329,7 @@ for (const page of ["index.html", "404.html"]) {
     `<style>${css}</style>`,
   );
   html = minifyJsonLd(html);
-  html = html.replace("</body>", `${SCROLL_RESTORE}\n  </body>`);
+  html = html.replace("</head>", `  ${SCROLL_RESTORE}\n  </head>`);
   const outPath = resolve(distDir, page);
   writeFileSync(outPath, html, "utf8");
   const kb = (Buffer.byteLength(html, "utf8") / 1024).toFixed(2);

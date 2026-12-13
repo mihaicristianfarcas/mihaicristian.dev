@@ -99,6 +99,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* a reload or Back stays hidden until it's back where it was (worker/scroll-restore.js) */
+html.restoring {
+  visibility: hidden;
+}
+
 /* the page behind an open viewer stays where it was: the wheel, the trackpad and touch have
    nothing to scroll. the gutter keeps the page from shifting where scrollbars take up room */
 html:has(.zoom[open]) {
