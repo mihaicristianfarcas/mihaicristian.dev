@@ -673,6 +673,29 @@ footer {
   }
 }
 
+.writing-list {
+  list-style: none;
+  padding: 0;
+}
+
+.writing-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1.25rem;
+}
+
+.writing-list li + li {
+  margin-top: var(--space-row);
+}
+
+.writing-list time,
+.post-meta {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
 /* ==========================================================================
    articles & footer
    ========================================================================== */
