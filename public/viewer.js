@@ -302,20 +302,24 @@
   }
 
   // on a touchscreen, where nothing hovers, the project at the middle of the window stands in for the
-  // one under the mouse. it goes up once it has held the middle for a moment, scrolling or not: a
-  // slow read down the page lifts each one in turn, and a flick past them doesn't set them all off
+  // one under the mouse. it goes up as soon as it gets there while the page moves at reading pace, so
+  // a slow read down the page lifts each one in turn, and a flick past them doesn't set them all off
   const touch = matchMedia("(hover: none)");
   // where the eye is while reading, from the top of the window
   const READING_LINE = 0.5;
   // a project farther from that line than this (in windows) is too far off to count as looked at
   const REACH = 0.2;
-  // how long a project has to hold the line before its pictures rise (or the line has to be clear
-  // of them all before they go down)
-  const DWELL_MS = 160;
+  // faster than this (px/ms), the page is being flicked past rather than read
+  const READING_SPEED = 1.2;
+  // a flick that stops dead under a finger sends no slower scroll after it, and scrollend isn't
+  // everywhere yet: this long after the last scroll event, the page counts as at rest
+  const REST_MS = 100;
   let near = null;
-  let next = null;
-  let waiting = 0;
   let frame = 0;
+  let resting = 0;
+  let lastY = scrollY;
+  let lastT = performance.now();
+  let speed = 0;
 
   const mark = (project) => {
     if (project === near) return;
@@ -345,21 +349,27 @@
     return best;
   };
 
-  // the one picked waits out the dwell; picked again meanwhile, it keeps its place in the wait
   const look = () => {
     frame = 0;
     // the page doesn't scroll under an open viewer, and its own project stays up
     if (current) return;
-    const project = pick();
-    if (project === next) return;
-    clearTimeout(waiting);
-    next = project;
-    if (project === near) return;
-    waiting = setTimeout(() => mark(next), DWELL_MS);
+    const t = performance.now();
+    // smoothed over a few frames, so one uneven frame doesn't pass for a flick
+    if (t > lastT) speed = (speed + Math.abs(scrollY - lastY) / (t - lastT)) / 2;
+    lastY = scrollY;
+    lastT = t;
+    if (speed <= READING_SPEED) mark(pick());
+  };
+
+  const rest = () => {
+    speed = 0;
+    frame ||= requestAnimationFrame(look);
   };
 
   const later = () => {
     frame ||= requestAnimationFrame(look);
+    clearTimeout(resting);
+    resting = setTimeout(rest, REST_MS);
   };
   addEventListener("scroll", later, { passive: true });
   addEventListener("resize", later);
