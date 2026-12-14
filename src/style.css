@@ -611,12 +611,15 @@ footer {
   z-index: 2;
   display: flex;
   pointer-events: none;
-  transform: translate3d(calc(var(--at, 0) * -100%), 0, 0);
+  /* --drag is how far a finger has pulled it (viewer.js), 0 otherwise */
+  transform: translate3d(calc(var(--at, 0) * -100% + var(--drag, 0px)), 0, 0);
   transition: transform var(--zoom-slide) var(--ease-out);
 }
 
-/* opening at a picture jumps straight to it; only moving between pictures slides */
-.zoom.instant .track {
+/* opening at a picture jumps straight to it, and a finger moves it directly; only moving between
+   pictures slides */
+.zoom.instant .track,
+.zoom.dragging .track {
   transition: none;
 }
 
@@ -714,6 +717,27 @@ footer {
   z-index: 3;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
+}
+
+/*
+ * on a touchscreen a sideways swipe goes between pictures (viewer.js), so the arrows give their room
+ * to the picture, which reaches nearly from edge to edge. a vertical pan and a pinch stay the
+ * browser's, so a picture can be zoomed into to read it; while it is, the swipe stands aside
+ */
+@media (hover: none) {
+  .zoom {
+    --zoom-arrow: 0px;
+    --pic-w: min(100cqw - var(--zoom-gap), (100cqh - 4 * var(--zoom-gap) - var(--row) - var(--cap)) * 1.6, var(--zoom-max));
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .zoom.zoomed {
+    touch-action: auto;
+  }
+
+  .nav button {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

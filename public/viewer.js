@@ -8,6 +8,8 @@
 //   - a click opens the project's one viewer at that picture
 //   - the arrows (on screen, or the arrow keys) move between pictures, and round the ends the
 //     way they're going: past the last, the first comes in from the right, like any next one
+//   - on a touchscreen, where there are no arrows, a sideways swipe does the same: the pictures
+//     follow the finger, and let go far or fast enough the next one comes, or they spring back
 //   - Tab goes round the viewer's buttons and never leaves it for the browser's own bar
 //   - close, Esc or a click outside fades it out first, then closes it, in every browser
 //     (CSS alone can't keep a closing <dialog> on screen in Safari and Firefox)
@@ -18,6 +20,13 @@
   const CLOSE_FALLBACK_MS = 360;
   // the same for --zoom-slide (420ms), the slide round an end
   const WRAP_FALLBACK_MS = 520;
+  // a finger has to go this far sideways (px), and more sideways than down, before it's a swipe
+  const SWIPE_START = 8;
+  // let go past this share of the window's width, or quicker than this (px/ms), and it goes on
+  const SWIPE_DISTANCE = 0.2;
+  const SWIPE_SPEED = 0.4;
+  // the tap a swipe ends in isn't one: it would put the viewer away
+  const SWIPE_CLICK_MS = 400;
 
   // style.css hands keyboard focus over to .focused below once this has run
   document.documentElement.classList.add("js");
@@ -149,15 +158,104 @@
       // page does in a loop; from anywhere else (the page itself, after the browser's bar) they
       // come back in at the first or the last
       tab: (back) => {
-        const k = controls.indexOf(document.activeElement);
-        const to = k === -1 ? (back ? controls.length - 1 : 0) : k + (back ? -1 : 1);
-        controls[(to + controls.length) % controls.length].focus();
+        // the arrows aren't there on a touchscreen
+        const shown = controls.filter((c) => c.checkVisibility?.() ?? true);
+        const k = shown.indexOf(document.activeElement);
+        const to = k === -1 ? (back ? shown.length - 1 : 0) : k + (back ? -1 : 1);
+        shown[(to + shown.length) % shown.length]?.focus();
       },
       // focus that came back to the page without landing on a button goes to close, where it started
       refocus: () => {
         if (!controls.includes(document.activeElement)) closeButton.focus();
       },
     };
+
+    // a swipe: where and when it started, how far it's come, and whether it's a swipe yet
+    let swipe = null;
+    let swipedAt = 0;
+    // the picture round an end, moved in beside this one for a swipe toward it
+    let beside = null;
+
+    // round an end, the picture coming in has to be moved to the side the finger's pulling from,
+    // just as show() moves it for a slide round the end
+    const putBeside = (dir) => {
+      const k = dir > 0 && at === total - 1 ? 0 : dir < 0 && at === 0 ? total - 1 : -1;
+      const slide = slides[k] ?? null;
+      if (slide === beside) return;
+      if (beside) beside.style.transform = "";
+      beside = slide;
+      if (beside) beside.style.transform = `translate3d(${(at + dir - k) * 100}%, 0, 0)`;
+    };
+
+    const endSwipe = (go) => {
+      const { dir } = swipe;
+      swipe = null;
+      swipedAt = performance.now();
+      // the transition comes back and --drag goes in the same frame: the track slides from where
+      // the finger left it
+      dialog.classList.remove("dragging");
+      dialog.style.setProperty("--drag", "0px");
+      if (go) {
+        // show() moves the picture round an end to just where it's already been put
+        beside = null;
+        if (dir > 0) viewer.next();
+        else viewer.prev();
+      } else putBeside(0);
+    };
+
+    dialog.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" || !e.isPrimary || total < 2) return;
+      if (dialog.classList.contains("closing") || dialog.classList.contains("zoomed")) return;
+      swipe = { x: e.clientX, y: e.clientY, id: e.pointerId, dx: 0, dir: 0, on: false, t: e.timeStamp };
+    });
+
+    dialog.addEventListener("pointermove", (e) => {
+      if (!swipe || e.pointerId !== swipe.id) return;
+      const dx = e.clientX - swipe.x;
+      const dy = e.clientY - swipe.y;
+      if (!swipe.on) {
+        if (Math.abs(dy) > SWIPE_START && Math.abs(dy) >= Math.abs(dx)) return (swipe = null);
+        if (Math.abs(dx) <= SWIPE_START) return;
+        swipe.on = true;
+        // a slide round an end still under way is finished at once, so the finger moves what it sees
+        settle();
+        dialog.classList.add("dragging");
+        dialog.setPointerCapture(e.pointerId);
+      }
+      // speed over the last moment, not the whole swipe: a slow pull let go with a flick still goes
+      const dt = Math.max(e.timeStamp - swipe.t, 1);
+      swipe.speed = (dx - swipe.dx) / dt;
+      swipe.t = e.timeStamp;
+      swipe.dx = dx;
+      // pulling left brings the next one in from the right
+      swipe.dir = dx < 0 ? 1 : -1;
+      putBeside(swipe.dir);
+      dialog.style.setProperty("--drag", `${dx}px`);
+    });
+
+    const letGo = (e) => {
+      if (!swipe || e.pointerId !== swipe.id) return;
+      if (!swipe.on) return (swipe = null);
+      const { dx, speed = 0 } = swipe;
+      const far = Math.abs(dx) > innerWidth * SWIPE_DISTANCE;
+      // a flick counts only the way the finger is still pulling
+      const quick = Math.abs(speed) > SWIPE_SPEED && Math.sign(speed) === Math.sign(dx);
+      endSwipe(e.type === "pointerup" && (far || quick));
+    };
+    dialog.addEventListener("pointerup", letGo);
+    dialog.addEventListener("pointercancel", letGo);
+
+    // the click a swipe ends on lands on close, under the pictures: it mustn't put them away
+    dialog.addEventListener(
+      "click",
+      (e) => {
+        if (performance.now() - swipedAt < SWIPE_CLICK_MS) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true,
+    );
 
     links.forEach((link, i) => {
       link.addEventListener("click", async (e) => {
@@ -246,6 +344,16 @@
   // a reload or Back puts the scroll back after the page has loaded, without always firing scroll
   if (document.readyState === "complete") later();
   else addEventListener("load", later, { once: true });
+
+  // a picture pinched bigger is the browser's to pan around: the swipe stands aside (style.css
+  // gives the gestures back to it) until it's back to its own size
+  const markZoomed = () => {
+    const zoomed = (visualViewport?.scale ?? 1) > 1.01;
+    for (const dialog of document.querySelectorAll("dialog.zoom")) {
+      dialog.classList.toggle("zoomed", zoomed);
+    }
+  };
+  visualViewport?.addEventListener("resize", markZoomed);
 
   // on the document, not the viewer: they still work when focus has slipped out of it to the page
   document.addEventListener("keydown", (e) => {
