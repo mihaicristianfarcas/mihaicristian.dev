@@ -3,6 +3,8 @@
 // Without this file every picture is a plain link to its full-size image. With it:
 //   - every picture is fetched once the page has loaded, and a project's are decoded as soon as
 //     the pointer or focus reaches it, so the viewer never opens on a picture still arriving
+//   - on a touchscreen, where nothing hovers, the project the reader stops scrolling at is marked
+//     .near, and its pictures rise as they would under the mouse
 //   - a click opens the project's one viewer at that picture
 //   - the arrows (on screen, or the arrow keys) move between pictures, and round the ends the
 //     way they're going: past the last, the first comes in from the right, like any next one
@@ -30,6 +32,9 @@
 
   // the viewer that's open, and how to move around it; at most one at a time
   let current = null;
+
+  // each project with pictures, and how to get them decoding ahead of a tap
+  const decoders = new Map();
 
   for (const project of document.querySelectorAll(".project")) {
     const dialog = project.querySelector("dialog.zoom");
@@ -72,6 +77,7 @@
     // a pointer heading for the pictures, or focus reaching them, gets them decoding before the click
     project.addEventListener("pointerenter", ready);
     project.addEventListener("focusin", ready);
+    decoders.set(project, ready);
 
     // where the track is put without sliding there
     const jump = (pos) => {
@@ -188,6 +194,58 @@
       if (current === viewer) current = null;
     });
   }
+
+  // on a touchscreen, stopping on a project stands in for hovering it. the pictures change only once
+  // the scroll has come to rest, so a flick down the page doesn't set every project's off in turn
+  const touch = matchMedia("(hover: none)");
+  // where the eye is while reading, from the top of the window
+  const READING_LINE = 0.4;
+  // a project farther from that line than this (in windows) is too far off to count as stopped at
+  const REACH = 0.3;
+  // a little longer than the gap between two scroll events, so a scroll still under way isn't taken
+  // for one that's over (scrollend isn't everywhere yet)
+  const SETTLE_MS = 120;
+  let near = null;
+  let settling = 0;
+
+  const mark = (project) => {
+    if (project === near) return;
+    near?.classList.remove("near");
+    near = project;
+    if (!near) return;
+    near.classList.add("near");
+    decoders.get(near)?.();
+  };
+
+  // the one project nearest the reading line: 0 off while the line runs through it
+  const pick = () => {
+    if (!touch.matches) return mark(null);
+    // the page doesn't scroll under an open viewer, and its own project stays up
+    if (current) return;
+    const line = innerHeight * READING_LINE;
+    let best = null;
+    let bestOff = innerHeight * REACH;
+    for (const project of decoders.keys()) {
+      const { top, bottom } = project.getBoundingClientRect();
+      const off = Math.max(top - line, line - bottom, 0);
+      if (off < bestOff) {
+        best = project;
+        bestOff = off;
+      }
+    }
+    mark(best);
+  };
+
+  const later = () => {
+    clearTimeout(settling);
+    settling = setTimeout(pick, SETTLE_MS);
+  };
+  addEventListener("scroll", later, { passive: true });
+  addEventListener("resize", later);
+  touch.addEventListener("change", pick);
+  // a reload or Back puts the scroll back after the page has loaded, without always firing scroll
+  if (document.readyState === "complete") later();
+  else addEventListener("load", later, { once: true });
 
   // on the document, not the viewer: they still work when focus has slipped out of it to the page
   document.addEventListener("keydown", (e) => {
