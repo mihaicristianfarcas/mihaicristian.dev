@@ -442,6 +442,11 @@ footer {
   .project + .project {
     margin-top: var(--peek-room);
   }
+
+  /* the project whose pictures are up lights its title, as the mouse does over it */
+  .project.near h3 a {
+    color: var(--hover-ink);
+  }
 }
 
 /* where the section's name sits over its projects rather than beside them (see mobile, below) */
