@@ -194,7 +194,7 @@
       // the transition comes back and --drag goes in the same frame: the track slides from where
       // the finger left it
       dialog.classList.remove("dragging");
-      dialog.style.setProperty("--drag", "0px");
+      track.style.setProperty("--drag", "0px");
       if (go) {
         // show() moves the picture round an end to just where it's already been put
         beside = null;
@@ -230,7 +230,8 @@
       // pulling left brings the next one in from the right
       swipe.dir = dx < 0 ? 1 : -1;
       putBeside(swipe.dir);
-      dialog.style.setProperty("--drag", `${dx}px`);
+      // on the track itself: set on the viewer, every part of it would have its style worked out again
+      track.style.setProperty("--drag", `${dx}px`);
     });
 
     const letGo = (e) => {
