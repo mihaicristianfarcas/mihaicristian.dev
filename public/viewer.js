@@ -271,6 +271,13 @@
         dialog.classList.add("instant");
         show(i);
         dialog.showModal();
+        // focus starts on close (autofocus), and Safari rings it however the viewer was opened.
+        // opened by a click or a tap (a key's click has no detail), it's put there again without the
+        // ring; it has to let go first, since focusing what's already focused changes nothing
+        if (e.detail > 0) {
+          closeButton.blur();
+          closeButton.focus({ focusVisible: false });
+        }
         current = viewer;
         requestAnimationFrame(() =>
           requestAnimationFrame(() => dialog.classList.remove("instant")),
