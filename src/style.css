@@ -395,6 +395,15 @@ footer {
 /* hover only where there's a real pointer: a tap leaves :hover stuck on a touchscreen */
 @media (hover: hover) and (pointer: fine) {
   /*
+   * here the line covers the project above's two lines of text, so its top lands just under that
+   * project's title: half the hair under it splits the gaps evenly, title's foot to pictures and
+   * pictures to the next title's tops, as the room kept between projects on a touchscreen does
+   */
+  :root {
+    --peek-lift: 0.2rem;
+  }
+
+  /*
    * once they're up, the pointer can go over to them (across the hair between) and they stay; down,
    * they're clipped away, so they can't catch it
    */
