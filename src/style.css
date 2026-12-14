@@ -747,6 +747,29 @@ footer {
   .nav button {
     display: none;
   }
+
+  /* a phone has to redraw a blurred picture every frame, and a picture this big costs it frames:
+     there the parts only rise and fade in, and sink and fade out */
+  .zoom[open] *:is(.count, .zoom-close span, .nav button, .slide img, .slide figcaption) {
+    animation-name: enter-rise;
+  }
+
+  .zoom[open].closing *:is(.count, .zoom-close span, .nav button, .slide img, .slide figcaption) {
+    animation-name: leave-sink;
+  }
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes leave-sink {
+  to {
+    transform: translateY(8px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
