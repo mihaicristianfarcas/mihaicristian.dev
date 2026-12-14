@@ -3,8 +3,8 @@
 // Without this file every picture is a plain link to its full-size image. With it:
 //   - every picture is fetched once the page has loaded, and a project's are decoded as soon as
 //     the pointer or focus reaches it, so the viewer never opens on a picture still arriving
-//   - on a touchscreen, where nothing hovers, the project the reader stops scrolling at is marked
-//     .near, and its pictures rise as they would under the mouse
+//   - on a touchscreen, where nothing hovers, the project held at the middle of the window is
+//     marked .near, and its pictures rise (and its title lights up) as they would under the mouse
 //   - a click opens the project's one viewer at that picture
 //   - the arrows (on screen, or the arrow keys) move between pictures, and round the ends the
 //     way they're going: past the last, the first comes in from the right, like any next one
@@ -301,18 +301,21 @@
     });
   }
 
-  // on a touchscreen, stopping on a project stands in for hovering it. the pictures change only once
-  // the scroll has come to rest, so a flick down the page doesn't set every project's off in turn
+  // on a touchscreen, where nothing hovers, the project at the middle of the window stands in for the
+  // one under the mouse. it goes up once it has held the middle for a moment, scrolling or not: a
+  // slow read down the page lifts each one in turn, and a flick past them doesn't set them all off
   const touch = matchMedia("(hover: none)");
   // where the eye is while reading, from the top of the window
-  const READING_LINE = 0.4;
-  // a project farther from that line than this (in windows) is too far off to count as stopped at
-  const REACH = 0.3;
-  // a little longer than the gap between two scroll events, so a scroll still under way isn't taken
-  // for one that's over (scrollend isn't everywhere yet)
-  const SETTLE_MS = 120;
+  const READING_LINE = 0.5;
+  // a project farther from that line than this (in windows) is too far off to count as looked at
+  const REACH = 0.2;
+  // how long a project has to hold the line before its pictures rise (or the line has to be clear
+  // of them all before they go down)
+  const DWELL_MS = 160;
   let near = null;
-  let settling = 0;
+  let next = null;
+  let waiting = 0;
+  let frame = 0;
 
   const mark = (project) => {
     if (project === near) return;
@@ -323,32 +326,44 @@
     decoders.get(near)?.();
   };
 
-  // the one project nearest the reading line: 0 off while the line runs through it
+  // the one project nearest the reading line, counting the room its pictures rise into above it, so
+  // the projects meet with no gap between them: 0 off while the line runs through it
   const pick = () => {
-    if (!touch.matches) return mark(null);
-    // the page doesn't scroll under an open viewer, and its own project stays up
-    if (current) return;
+    if (!touch.matches) return null;
     const line = innerHeight * READING_LINE;
     let best = null;
     let bestOff = innerHeight * REACH;
     for (const project of decoders.keys()) {
       const { top, bottom } = project.getBoundingClientRect();
-      const off = Math.max(top - line, line - bottom, 0);
+      const peek = project.querySelector(".peek")?.getBoundingClientRect().top ?? top;
+      const off = Math.max(Math.min(top, peek) - line, line - bottom, 0);
       if (off < bestOff) {
         best = project;
         bestOff = off;
       }
     }
-    mark(best);
+    return best;
+  };
+
+  // the one picked waits out the dwell; picked again meanwhile, it keeps its place in the wait
+  const look = () => {
+    frame = 0;
+    // the page doesn't scroll under an open viewer, and its own project stays up
+    if (current) return;
+    const project = pick();
+    if (project === next) return;
+    clearTimeout(waiting);
+    next = project;
+    if (project === near) return;
+    waiting = setTimeout(() => mark(next), DWELL_MS);
   };
 
   const later = () => {
-    clearTimeout(settling);
-    settling = setTimeout(pick, SETTLE_MS);
+    frame ||= requestAnimationFrame(look);
   };
   addEventListener("scroll", later, { passive: true });
   addEventListener("resize", later);
-  touch.addEventListener("change", pick);
+  touch.addEventListener("change", later);
   // a reload or Back puts the scroll back after the page has loaded, without always firing scroll
   if (document.readyState === "complete") later();
   else addEventListener("load", later, { once: true });

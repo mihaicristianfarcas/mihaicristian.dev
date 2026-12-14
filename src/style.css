@@ -317,7 +317,7 @@ footer {
 
 /*
  * with a mouse they rise on hover; on a touchscreen, where nothing hovers, viewer.js marks .near the one
- * project the reader has stopped scrolling at, and its pictures rise the same way
+ * project held at the middle of the window, and its pictures rise the same way
  */
 @media (hover: hover) and (pointer: fine), (hover: none) {
   .peek {
