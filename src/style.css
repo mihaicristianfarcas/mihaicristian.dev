@@ -425,7 +425,8 @@ footer {
 /*
  * on a touchscreen all four fit across the project, however narrow (4 pictures at 16:10 and 3 gaps),
  * and the room they rise into is kept free: they come up of their own accord there, so they mustn't
- * cover the project above or the section's name
+ * cover the project above. the section's name keeps its usual gap to the first project, like every
+ * other section's, and that project's pictures rise over the name, into the room between sections
  */
 @media (hover: none) {
   .row-body:has(> .project) {
@@ -446,17 +447,6 @@ footer {
   /* the project whose pictures are up lights its title, as the mouse does over it */
   .project.near h3 a {
     color: var(--hover-ink);
-  }
-}
-
-/* where the section's name sits over its projects rather than beside them (see mobile, below) */
-@media (hover: none) and (max-width: 640px) {
-  .row:has(> .row-body > .project) > h2 {
-    margin-bottom: 0;
-  }
-
-  .row-body > .project:first-child {
-    margin-top: var(--peek-room);
   }
 }
 
