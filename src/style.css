@@ -277,32 +277,38 @@ footer {
    work & writing list
    ========================================================================== */
 
-.project + .project {
+.project + .project,
+.contrib + .contrib {
   margin-top: var(--space-item);
 }
 
-.project p {
+.project p,
+.contrib p {
   margin-top: 0.25rem;
   color: var(--ink-muted);
 }
 
 /* the whole project is its title's link; the links in its line stay their own */
-.project {
+.project,
+.contrib {
   position: relative;
 }
 
-.project h3 a::after {
+.project h3 a::after,
+.contrib h3 a::after {
   content: "";
   position: absolute;
   inset: 0;
 }
 
-.project p a {
+.project p a,
+.contrib p a {
   position: relative;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .project:hover h3 a {
+  .project:hover h3 a,
+  .contrib:hover h3 a {
     color: var(--hover-ink);
   }
 }
