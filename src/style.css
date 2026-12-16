@@ -37,15 +37,17 @@
   --weight-medium: 500;
 
   /* layout & rhythm */
-  --measure: 680px;
-  --gutter-label: 112px;
+  --measure: 42.5rem;
+  --gutter-label: 7rem;
   --gutter-gap: 2.25rem;
-  --space-section: 3.5rem;
+  /* further apart than projects are on a touchscreen, where they keep room between them for their
+     pictures, so each name reads as its own list's rather than the one above's */
+  --space-section: 5.5rem;
   --space-item: 1.5rem;
   --space-row: 0.65rem;
 
   /* shape & motion */
-  --radius: 3px;
+  --radius: 0.1875rem;
   --duration: 140ms;
   --ease: ease;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -97,6 +99,18 @@
 html {
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
+}
+
+/* on desktop the whole page is a fifth larger. every size is in rem, so it grows as one and lines
+   stay about as long; a window narrower than the column (--measure, 42.5rem) grows it only as far
+   as the column still fits */
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    font-size: clamp(100%, 100vw / 42.5, 120%);
+    /* a section's first project raises its pictures into the gap over it: their height and the hair
+       above and below, so they sit as far from the text over them as from their own title */
+    --space-section: calc(var(--peek-height) + 2 * var(--peek-lift));
+  }
 }
 
 /* a reload or Back stays hidden until it's back where it was (worker/scroll-restore.js) */
@@ -357,6 +371,12 @@ footer {
     transition: transform var(--peek-fall) var(--ease-in-out) calc(var(--k) * 30ms);
   }
 
+  /* the last one's gap runs on past the line's end, so a line of text that reaches the column's edge
+     doesn't show beside it */
+  .peek > :last-child {
+    padding-right: 1rem;
+  }
+
   .peek > :nth-child(2) { --k: 1; }
   .peek > :nth-child(3) { --k: 2; }
   .peek > :nth-child(4) { --k: 3; }
@@ -512,9 +532,9 @@ footer {
   --pic-w: min(100cqw - 4 * var(--zoom-gap) - 2 * var(--zoom-arrow), (100cqh - 4 * var(--zoom-gap) - var(--row) - var(--cap)) * 1.6, var(--zoom-max));
   --pic-h: calc(var(--pic-w) / 1.6);
   /* rounded like a thumbnail scaled up, and then a third less, since the same proportion looks
-     rounder this big: --radius (3px) over a thumbnail's width (--peek-height x 1.6 = 115.2px),
+     rounder this big: --radius (0.1875rem) over a thumbnail's width (--peek-height x 1.6 = 7.2rem),
      times 2/3. CSS can't divide one length by another everywhere yet, so they're numbers here */
-  --pic-radius: calc(var(--pic-w) * 2 / 115.2);
+  --pic-radius: calc(var(--pic-w) * 0.125 / 7.2);
   /* whatever room is left over is shared out evenly between the gaps */
   --gap-y: calc((100cqh - var(--row) - var(--pic-h) - var(--cap)) / 4);
   --gap-x: calc((100cqw - 2 * var(--zoom-arrow) - var(--pic-w)) / 4);
@@ -879,17 +899,8 @@ footer {
 
 @media (max-width: 640px) {
   :root {
-    --space-section: 2.75rem;
     --space-item: 1.6rem;
     --space-row: 0.85rem;
-  }
-
-  /* a touchscreen keeps room between projects for their pictures (above), so sections stay further
-     apart than that, and each name still reads as its own list's rather than the one above's */
-  @media (hover: none) {
-    :root {
-      --space-section: 5.5rem;
-    }
   }
 
   main {
