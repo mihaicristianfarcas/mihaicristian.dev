@@ -361,11 +361,11 @@ const posts = existsSync(writingDir)
       .sort((a, b) => b.date.localeCompare(a.date))
   : [];
 
-function renderTopbar(active = "") {
+function renderTopbar(active = "", currentPage = false) {
   return `<header class="topbar">
         <a class="topbar-home" href="/">Mihai-Cristian Farcaș</a>
         <nav class="topnav" aria-label="links">
-          <a href="/writing/"${active === "writing" ? ' aria-current="page"' : ""}>writing</a>
+          <a href="/writing/"${active === "writing" ? ` aria-current="${currentPage ? "page" : "true"}"` : ""}>writing</a>
           <a href="https://x.com/mihaicristianf" target="_blank" rel="noopener noreferrer me">x</a>
           <a href="https://github.com/mihaicristianfarcas" target="_blank" rel="noopener noreferrer me">github</a>
           <a href="https://www.linkedin.com/in/mihai-cristian-farca%C8%99-6660542a6/" target="_blank" rel="noopener noreferrer me">linkedin</a>
@@ -416,7 +416,7 @@ const writingIndexHtml = renderShell({
     ],
   },
   body: `
-      ${renderTopbar("writing")}
+      ${renderTopbar("writing", true)}
       <h1 class="sr-only">writing</h1>
       ${byYear
         .map(
@@ -494,7 +494,7 @@ for (let idx = 0; idx < posts.length; idx++) {
       ],
     },
     body: `
-      ${renderTopbar()}
+      ${renderTopbar("writing")}
       <article class="post row">
         <time class="post-meta" datetime="${post.date}">${formatDateShort(post.date)}</time>
         <div class="row-body">

@@ -33,6 +33,7 @@
   --text-size: 0.9375rem;
   --leading: 1.68;
   --tracking: -0.011em;
+  --tracking-tight: -0.014em;
   --weight-regular: 400;
   --weight-medium: 500;
 
@@ -44,7 +45,6 @@
      pictures, so each name reads as its own list's rather than the one above's */
   --space-section: 5.5rem;
   --space-item: 1.5rem;
-  --space-row: 0.65rem;
 
   /* shape & motion */
   --radius: 0.1875rem;
@@ -175,7 +175,7 @@ h1,
 h3,
 strong {
   font-weight: var(--weight-medium);
-  letter-spacing: -0.014em;
+  letter-spacing: var(--tracking-tight);
 }
 
 h2 {
@@ -194,7 +194,7 @@ p + p {
 a {
   color: var(--ink);
   font-weight: var(--weight-medium);
-  letter-spacing: -0.014em;
+  letter-spacing: var(--tracking-tight);
   text-decoration: none;
   border-radius: var(--radius);
   transition: color var(--duration) var(--ease);
@@ -225,9 +225,10 @@ a:focus-visible {
   letter-spacing: var(--tracking);
 }
 
-.topnav a[aria-current="page"] {
+.topnav a[aria-current] {
   color: var(--ink);
   font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-tight);
 }
 
 .topnav a:hover,
@@ -247,20 +248,21 @@ a:focus-visible {
   flex-wrap: wrap;
 }
 
+/* the same voice as the homepage's h1, wherever its link sits */
+.topbar-home {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-tight);
+}
+
 .topnav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1rem;
 }
 
-.lede {
-  margin-top: 1.5rem;
-  color: var(--ink-muted);
-}
-
 section,
-article.post,
-footer {
+article.post {
   margin-top: var(--space-section);
 }
 
@@ -821,7 +823,7 @@ footer {
 }
 
 .writing-list li + li {
-  margin-top: var(--space-row);
+  margin-top: var(--space-item);
 }
 
 .writing-list time,
@@ -832,12 +834,13 @@ footer {
 }
 
 /* ==========================================================================
-   articles & footer
+   articles
    ========================================================================== */
 
 .read-time {
   color: var(--ink-muted);
   font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking);
 }
 
 .prose {
@@ -850,6 +853,7 @@ footer {
 .prose h3 {
   color: var(--ink);
   font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-tight);
 }
 
 .prose h2 {
@@ -865,6 +869,12 @@ footer {
   padding-left: 1rem;
   border-left: 1px solid var(--border);
   color: var(--ink-muted);
+}
+
+.prose hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
 }
 
 .prose ol,
@@ -889,10 +899,6 @@ footer {
   flex-wrap: wrap;
 }
 
-footer {
-  color: var(--ink-muted);
-}
-
 /* ==========================================================================
    mobile
    ========================================================================== */
@@ -900,7 +906,7 @@ footer {
 @media (max-width: 640px) {
   :root {
     --space-item: 1.6rem;
-    --space-row: 0.85rem;
+    --space-label: 0.65rem;
   }
 
   main {
@@ -912,7 +918,7 @@ footer {
   }
 
   .topbar {
-    gap: 0.65rem 1.25rem;
+    gap: var(--space-label) 1.25rem;
   }
 
   .row {
@@ -922,7 +928,7 @@ footer {
   .row > h2,
   .post > .post-meta {
     display: block;
-    margin-bottom: 0.65rem;
+    margin-bottom: var(--space-label);
   }
 }
 
